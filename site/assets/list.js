@@ -13,7 +13,7 @@ function apply(save = true) {
   const w = norm(q.value).split(' ').filter(Boolean);
   let n = 0;
   for (const c of cards) {
-    const hit = (!style || c.style === style) && (!theme || c.theme === theme) && w.every(x => c.key.includes(x));
+    const hit = (style ? c.style === style : c.style !== 'gacha') && (!theme || c.theme === theme) && w.every(x => c.key.includes(x));
     c.el.hidden = !hit; n += hit;
   }
   for (const s of [...all('main section'), ...kinds]) s.hidden = !s.querySelector('.card:not([hidden])');

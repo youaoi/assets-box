@@ -44,7 +44,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if git cat-file -e "$BASE^{commit}" 2>/dev/null && git diff --quiet "$BASE...HEAD" -- site tools/web_props.py '*/scripts/web.py' '*/style.json' '*/license.json' '*/references/*.md' .github; then echo "サイトの変更なし"; exit 0; fi
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null && git diff --quiet "$BASE...HEAD" -- site tools/web_props.py '*/scripts/web.py' '*/style.json' '*/license.json' '*/references/*.md' '*/gacha-daishi' .github; then echo "サイトの変更なし"; exit 0; fi
           echo "made=1" >> "$GITHUB_OUTPUT"
           git config core.sparseCheckoutCone false
           git sparse-checkout add '*.webp' '*.glb.gz'

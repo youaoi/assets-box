@@ -20,6 +20,7 @@ SITE = os.path.dirname(os.path.abspath(__file__))
 SHARE = os.path.join("..", ".github", "images", "share.jpg")     # 一覧を共有したときの絵。tools/narabi.py が作る
 sys.path[:0] = [SITE, os.path.join(os.path.dirname(SITE), "tools")]
 from _common import ROOT, botsu, metas, styles  # noqa: E402
+from gacha import PX, daishi  # noqa: E402
 
 FONT = "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"
 SHORT = "素材カタログ"      # ホーム画面と、共有したときの題名に付ける短い名前
@@ -96,6 +97,21 @@ def collect_botsu(cfg, items, shelves):
             if t["after"]:
                 t["after"].setdefault("before", []).append(t)
             out.append(t)
+    return out
+
+
+def collect_gacha(items, shelves):
+    """ガチャの台紙の一覧。素材の件数と catalog.json には入れない。台紙のないテーマは、何も出ないだけ。"""
+    out, byid = [], {t["id"]: t for t in items}
+    for h in shelves:
+        for c, d, ng, _note in daishi(h["id"]):
+            if ng:
+                sys.exit(f"{h['id']}/gacha-daishi/{c}: " + "、".join(ng))
+            g = {"id": c, "title": h["names"][c], "rel": f"{h['id']}/gacha-daishi", "style": h["id"], "tai": [byid[x] for x in d["tai"] if x in byid], "maru": d["maru"], "bytes": d["bytes"], "key": d["png"][:10], "lic": h["lic"]}
+            out.append(g)
+            for t in items:
+                if t["style"] == h["id"] and t["group"] == c:
+                    t["gacha"] = g
     return out
 
 
@@ -207,6 +223,18 @@ def card(t, up, eager=False):
             f'<span>{esc(t["title"])}{sub}</span></a></li>')
 
 
+def mini(g, up):
+    """見出しの横に置く、台紙の小さい絵。"""
+    return f'<a class="mini" href="{up}gacha/{g["id"]}/" aria-label="{esc(g["title"])}のガチャの台紙"><img src="{up}gacha/{g["id"]}/{"mini" if g.get("small") else "l"}.webp?v={g["key"]}" alt="" width="168" height="168" loading="lazy" decoding="async"><span><i>ガチャの</i>台紙</span></a>'
+
+
+def gacha_card(g, up):
+    src, q = f'{up}gacha/{g["id"]}/', f'?v={g["key"]}'
+    small = f' srcset="{src}s.webp{q} 360w, {src}m.webp{q} 720w, {src}l.webp{q} 1440w" sizes="(max-width: 560px) 32vw, 220px"' if g.get("small") else ""
+    return (f'<li class="card dai" data-id="{g["id"]}" data-key="{esc(" ".join(["ガチャ 台紙", *(t["title"] for t in g["tai"])]))}"><a href="{src}"><img src="{src}{"s" if g.get("small") else "l"}.webp{q}"{small} alt="" width="360" height="360" loading=lazy decoding="async">'
+            f'<span>{esc(g["title"])}<small>{esc(g["maru"])}</small></span></a></li>')
+
+
 def credit_line(lic):
     return f"{lic['style']} © {lic['author']} / {lic['name']} ({lic['url']})"
 
@@ -224,7 +252,7 @@ def footer(shelves):
     return f'<footer><ul>{rows}</ul><p>使うときは、著者名とライセンスを表示してください。書き方の例: <span class="eg">{esc(line)}</span></p></footer>'
 
 
-def index_page(cfg, items, shelves, v, base, bad=0):
+def index_page(cfg, items, shelves, v, base, bad=0, gacha=()):
     def chip(kind, k, label, n, on, small=""):
         return f'<button type="button" data-{kind}="{k}" aria-pressed="{"true" if on else "false"}"><b>{esc(label)}</b> <small>{esc(small) + " " if small else ""}{n}</small></button>'
     tabs = chip("style", "", "すべて", len(items), True, "全部で")
@@ -233,6 +261,8 @@ def index_page(cfg, items, shelves, v, base, bad=0):
         gs = groups_of(items, h)
         mine = sum(len(g[2]) for g in gs)
         tabs += chip("style", h["id"], h["id"], mine, False, h["label"])
+        if any(g["style"] == h["id"] for g in gacha):
+            tabs += chip("style", "gacha", "ガチャの台紙", f"{sum(g['style'] == h['id'] for g in gacha)}枚", False)
         if len(gs) > 1:
             chips += f'<div class="chips" role="group" aria-label="{esc(h["label"])}の分け方" data-for="{h["id"]}" hidden>' + chip("theme", "", "すべて", mine, True) + "".join(
                 chip("theme", g, name, len(ts), False) for g, name, ts in gs) + "</div>"
@@ -243,8 +273,11 @@ def index_page(cfg, items, shelves, v, base, bad=0):
                 cards.append(card(t, "", eager=n < 8))
                 n += 1
             sid = f'h-{h["id"]}-{g}'
-            body.append(f'<section data-theme="{g}" aria-labelledby="{sid}"><h3 id="{sid}">{esc(name)}</h3><ul class="shelf">{"".join(cards)}</ul></section>')
+            body.append(f'<section data-theme="{g}" aria-labelledby="{sid}"><div class="sec"><h3 id="{sid}">{esc(name)}</h3>{mini(ts[0]["gacha"], "") if ts[0].get("gacha") else ""}</div><ul class="shelf">{"".join(cards)}</ul></section>')
         secs.append(f'<div class="kind" data-style="{h["id"]}"><header><h2>{esc(h["label"])}</h2><p><a href="https://github.com/{cfg["repository"]}/tree/{cfg["branch"]}/{h["id"]}">{esc(h["id"])}</a> © {esc(h["lic"]["author"])} / {lic_link(h["lic"])}</p></header>{"".join(body)}</div>')
+    if gacha:       # 「すべて」には出さず、ボタンを押したときだけ出す
+        secs.append(f'<div class="kind" data-style="gacha" hidden><header><h2>ガチャの台紙</h2><p>木のおもちゃを、テーマごとに1枚にまとめた正方形の絵です。© {esc(gacha[0]["lic"]["author"])} / {lic_link(gacha[0]["lic"])}</p></header>'
+                    f'<section data-theme="" aria-label="ガチャの台紙"><ul class="shelf dais">{"".join(gacha_card(g, "") for g in gacha)}</ul></section></div>')
     body = f"""<header class="top">
 <h1>{esc(cfg["title"])}</h1>
 <p>{ku(cfg["lead"])}</p>
@@ -408,7 +441,7 @@ def item_page(cfg, t, items, shelf, words, v, base):
 <p><a href="https://github.com/{repo}/tree/{br}/{t["rel"]}">GitHub のフォルダを開く</a></p></section>
 </div>
 </main>
-{f'<section class="near" aria-labelledby="near"><h2 id="near">{"ほかのボツ: " if bad else "ほかの"}{esc(t["theme"])}</h2><ul class="shelf">{"".join(card(x, up) for x in near)}</ul></section>' if near else ""}
+{f'<section class="near" aria-labelledby="near"><div class="sec"><h2 id="near">{"ほかのボツ: " if bad else "ほかの"}{esc(t["theme"])}</h2>{mini(t["gacha"], up) if t.get("gacha") else ""}</div><ul class="shelf">{"".join(card(x, up) for x in near)}</ul></section>' if near else ""}
 {footer([shelf])}
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>"""
     what = t["tokucho"].rstrip("。") or "大きさは" + "、".join(f"{n}{x}" for n, _s, x in size) if t["tokucho"] or size else ""
@@ -417,6 +450,31 @@ def item_page(cfg, t, items, shelf, words, v, base):
     name = t["title"] + ("（ボツ）" if bad else "")
     img = (f"{path}share.jpg{q}", 1200, 630, f'{t["title"]}の絵') if t.get("share") else (f"{path}thumb.webp{q}", 480, 480, f'{t["title"]}の絵')
     return page(cfg, f'{name}｜{cfg["title"]}', desc, body, up, v, base, path, img, ["item.js"], "botsu" if bad else "", f"{name}｜{SHORT}", index=not bad)
+
+
+def gacha_page(cfg, g, gacha, shelf, v, base):
+    """台紙 1 枚のページ。大きく見て、保存して、載っているおもちゃへ行ける。"""
+    up, q, path = "../../", f"?v={g['key']}", f"gacha/{g['id']}/"
+    repo, br, n = cfg["repository"], cfg["branch"], len(g["tai"])
+    near = [x for x in gacha if x is not g and x["style"] == g["style"]]
+    i = [x for x in gacha if x["style"] == g["style"]].index(g)
+    near = near[i:] + near[:i]
+    body = f"""<header class="bar"><a href="{up}?style=gacha">ガチャの台紙の一覧</a></header>
+<main class="item gacha">
+<div class="sheet"><img src="l.webp{q}" alt="{esc(g["title"])}のガチャの台紙。{esc("、".join(t["title"] for t in g["tai"]))}が載っています" width="1440" height="1440"></div>
+<div class="panel">
+<div class="name"><h1>{esc(g["title"])}</h1><p>ガチャの台紙 {esc(g["maru"])}</p></div>
+<section><h2>ファイル</h2><div class="dls"><a class="dl" href="https://github.com/{repo}/raw/{br}/{g["rel"]}/{g["id"]}.png"><b>台紙を保存</b><span>PNG {PX}×{PX}、{mb(g["bytes"])}</span></a></div></section>
+<section><h2>ライセンス</h2><p>{lic_link(g["lic"])}、著者名は {esc(g["lic"]["author"])} です。使うときは次の1行を表示してください。</p>
+<p class="credit" id="credit">{esc(credit_line(g["lic"]))}</p></section>
+</div>
+</main>
+<section class="near" aria-labelledby="on"><h2 id="on">載っているおもちゃ（{n}体）</h2><ul class="shelf">{"".join(card(t, up) for t in g["tai"])}</ul></section>
+{f'<section class="near" aria-labelledby="near"><h2 id="near">ほかの台紙</h2><ul class="shelf dais">{"".join(gacha_card(x, up) for x in near[:6])}</ul></section>' if near else ""}
+{footer([shelf])}"""
+    img = (f"{path}share.jpg{q}", 1200, 630, f'{g["title"]}のガチャの台紙') if g.get("small") else (f"{path}l.webp{q}", 1440, 1440, f'{g["title"]}のガチャの台紙')
+    desc = f'木のおもちゃ「{g["title"]}」{g["maru"]}を1枚にまとめた、正方形のガチャの台紙です。{"、".join(t["title"] for t in g["tai"][:5])}など。{g["lic"]["name"]} © {g["lic"]["author"]}'
+    return page(cfg, f'{g["title"]}のガチャの台紙｜{cfg["title"]}', desc, body, up, v, base, path, img, share=f'{g["title"]}のガチャの台紙｜{SHORT}')
 
 
 def lost_page(cfg, v, base, has):
@@ -432,7 +490,7 @@ def lost_page(cfg, v, base, has):
     return page(cfg, f'ページが見つかりません｜{cfg["title"]}', "このページは見つかりませんでした。素材カタログから探してください。", body, top, v, index=False)
 
 
-def outside(out, cfg, items, base):
+def outside(out, cfg, items, base, gacha=()):
     """ホーム画面用の名札（manifest）、サイトマップ、robots.txt。ボツのカタログは検索に出さないので、サイトマップにも入れない。"""
     icons = [{"src": f"assets/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any"} for n in (192, 512)] + [{"src": "assets/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8") as f:       # 場所は、このファイルから見た書き方。/assets-box/ の下でもずれない
@@ -441,12 +499,12 @@ def outside(out, cfg, items, base):
     if base:
         with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                    + "".join(f"<url><loc>{esc(base + p)}</loc></url>\n" for p in [""] + [f"items/{t['id']}/" for t in items]) + "</urlset>\n")
+                    + "".join(f"<url><loc>{esc(base + p)}</loc></url>\n" for p in [""] + [f"items/{t['id']}/" for t in items] + [f"gacha/{g['id']}/" for g in gacha]) + "</urlset>\n")
         with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
             f.write(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
 
 
-def check_pages(out, items, base):
+def check_pages(out, items, base, gacha=()):
     """全ページで、題名・説明・共有の絵がそろい、絵とアイコンが実在するかを見る。外れたら組み立てを止める。"""
     bad, seen = [], {}
     need = ["og:type", "og:site_name", "og:locale", "og:title", "og:description"] + (["og:url", "og:image", "og:image:width", "og:image:height", "og:image:alt", "twitter:card"] if base else [])
@@ -478,9 +536,14 @@ def check_pages(out, items, base):
                             bad.append(f"{rel}: 共有の絵の大きさが {im.size} で、書いた値と違う")
                 if meta["og:url"] + "index.html" != base + rel:
                     bad.append(f"{rel}: og:url が場所と違う {meta['og:url']}")
+    for g in gacha:             # 台紙から載っている体へ、体と見出しから台紙へ、互いにつながっているか
+        s = text(out, "gacha", g["id"], "index.html")
+        bad += [f"gacha/{g['id']}: {t['id']} へのリンクがない" for t in g["tai"] if f'href="../../items/{t["id"]}/"' not in s]
+        bad += [f"gacha/{g['id']}/{n} がない" for n in ("l.webp", *(("s.webp", "m.webp", "mini.webp", "share.jpg") if g.get("small") else ())) if not os.path.isfile(os.path.join(out, "gacha", g["id"], n))]
+        bad += [f"一覧から gacha/{g['id']} へのリンクが足りない" for _ in [0] if text(out, "index.html").count(f'href="gacha/{g["id"]}/"') != 2]
     bad += [f"assets/{n} がない" for n in ICONS if not os.path.isfile(os.path.join(out, "assets", n))]
     bad += [f"manifest の {i['src']} がない" for i in load(out, "manifest.webmanifest")["icons"] if not os.path.isfile(os.path.join(out, i["src"]))]
-    if base and text(out, "sitemap.xml").count("<loc>") != len(items) + 1:
+    if base and text(out, "sitemap.xml").count("<loc>") != len(items) + len(gacha) + 1:
         bad.append("サイトマップの件数が違う")
     if bad:
         sys.exit("ページの点検で外れた所があります:\n  " + "\n  ".join(bad[:20]))
@@ -505,10 +568,10 @@ def check_web(t):
         sys.exit(f"{t['rel']}/web/web.json: 値の形が決まりに外れています（動き・色・数・source）")
 
 
-def pictures(out, ts):
+def pictures(out, ts, gacha=()):
     """一覧用の小さい絵と、共有したときに出る横長の絵（share.jpg）を作る（Pillow がある所だけ。ないときは、いつもの絵を使う）。"""
     try:
-        from PIL import Image, ImageDraw
+        from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
     except ImportError:
         print("注意: Pillow がないので、一覧用の小さい絵と、共有用の横長の絵を作りません")
         return
@@ -527,6 +590,16 @@ def pictures(out, ts):
             for x in range(-60, 1240, 60):
                 d.polygon([(x, 26), (x + 26, 0), (x + 56, 0), (x + 30, 26)], fill="#f1d7cf")
         im.save(dest, "jpeg", quality=84, optimize=True, progressive=True)
+    for g in gacha:
+        d = os.path.join(out, "gacha", g["id"])
+        im = Image.open(os.path.join(d, "l.webp")).convert("RGB")
+        for n, px, q in (("m", 720, 78), ("s", 360, 76), ("mini", 168, 76)):
+            im.resize((px, px), Image.LANCZOS).save(os.path.join(d, n + ".webp"), "webp", quality=q, method=6)
+        # 共有の絵: 台紙を切らずにまん中へ置き、左右は台紙をぼかして暗くした物で埋める
+        back = ImageEnhance.Brightness(im.crop((0, 342, 1440, 1098)).resize((1200, 630)).filter(ImageFilter.GaussianBlur(28))).enhance(.7)
+        back.paste(im.resize((630, 630), Image.LANCZOS), (285, 0))
+        back.save(os.path.join(d, "share.jpg"), "jpeg", quality=84, optimize=True, progressive=True)
+        g["small"] = True
     bad = [t for t in ts if t.get("dir")]
     load_ = lambda t: Image.open(os.path.join(out, t.get("dir", "items"), t["id"], "thumb.webp")).convert("RGBA")  # noqa: E731
     if bad:
@@ -583,6 +656,7 @@ def main():
     cfg = load(SITE, "config.json")
     items, shelves = collect(cfg)
     bad = collect_botsu(cfg, items, shelves)
+    gacha = [] if a.only else collect_gacha(items, shelves)
     if a.only:
         items = [t for t in items if t["id"] in a.only.split(",")]
     shelves = [h for h in shelves if any(t["style"] == h["id"] for t in items)]
@@ -606,13 +680,19 @@ def main():
         t["paper"] = paper(t["data"].get("tone") or next(iter(t["data"]["colors"].values()))["main"])
         dest = os.path.join(out, t.get("dir", "items"), t["id"])
         shutil.copytree(os.path.join(ROOT, t["rel"], "web"), dest, ignore=shutil.ignore_patterns("web.json"))
-    pictures(out, items + bad)
+    for g in gacha:
+        os.makedirs(os.path.join(out, "gacha", g["id"]))
+        shutil.copy(os.path.join(ROOT, g["rel"], "web", g["id"] + ".webp"), os.path.join(out, "gacha", g["id"], "l.webp"))
+    pictures(out, items + bad, gacha)
     base = a.base_url.rstrip("/") + "/" if a.base_url else ""
     for t in items + bad:
         with open(os.path.join(out, t.get("dir", "items"), t["id"], "index.html"), "w", encoding="utf-8") as f:
             f.write(item_page(cfg, t, bad if t.get("dir") else items, next(h for h in shelves if h["id"] == t["style"]), w, v, base))
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(index_page(cfg, items, shelves, v, base, len(bad)))
+        f.write(index_page(cfg, items, shelves, v, base, len(bad), gacha))
+    for g in gacha:
+        with open(os.path.join(out, "gacha", g["id"], "index.html"), "w", encoding="utf-8") as f:
+            f.write(gacha_page(cfg, g, gacha, next(h for h in shelves if h["id"] == g["style"]), v, base))
     if bad:
         with open(os.path.join(out, "botsu", "index.html"), "w", encoding="utf-8") as f:
             f.write(botsu_page(cfg, items, bad, shelves[:1], v, base))
@@ -620,9 +700,9 @@ def main():
     shutil.copy(os.path.join(SITE, SHARE), os.path.join(out, "assets"))
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
         f.write(lost_page(cfg, v, base, next((t["id"] for t in items if t["id"] == "hakaba_obake"), "")))
-    outside(out, cfg, items, base)
+    outside(out, cfg, items, base, gacha)
     fonts(out)
-    check_pages(out, items, base)
+    check_pages(out, items, base, gacha)
     with open(os.path.join(out, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump({"license": {h["id"]: h["lic"] for h in shelves}, "styles": [{"id": h["id"], "label": h["label"], "groups": {g: name for g, name, _ in groups_of(items, h)}} for h in shelves],
                    "items": [{"id": t["id"], "title": t["title"], "style": t["style"], "group": t["group"], "path": t["rel"],
@@ -632,7 +712,7 @@ def main():
     for dp, _dn, fn in os.walk(out):
         files += len(fn)
         size += sum(os.path.getsize(os.path.join(dp, x)) for x in fn)
-    print(f"{len(items)} 点" + (f"とボツ {len(bad)} 点" if bad else "") + f"、{files} ファイル、{size / 1e6:.1f} MB")
+    print(f"{len(items)} 点" + (f"とボツ {len(bad)} 点" if bad else "") + (f"、台紙 {len(gacha)} 枚" if gacha else "") + f"、{files} ファイル、{size / 1e6:.1f} MB")
     if size > 900e6:
         sys.exit("サイトが 900 MB を超えました（GitHub Pages の上限は 1 GB）")
 

@@ -117,6 +117,7 @@ def main():
         ng |= bool(tool("check_asset.py", *sorted(dirs)))
     ng |= bool(tool("check.py", "--only", *sorted(dirs)))
     ng |= bool(tool("botsu.py"))
+    ng |= bool(tool("gacha.py"))
     if a.write and fixed and ng:
         print("::warning::決まりに外れる素材があるので、直した物は main に足しませんでした")
     elif a.write and fixed:
