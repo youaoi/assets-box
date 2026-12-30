@@ -102,6 +102,8 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .play:empty { display: none; }
 .cap { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 14px; pointer-events: none; padding: 0 12px; }
 .zoom { position: absolute; top: 12px; right: 12px; display: grid; gap: 6px; }
+.turn { position: absolute; right: 12px; bottom: 40px; min-height: 52px; padding: 4px 22px; font-size: 18px; font-weight: 800; background: var(--on); border-color: var(--on); color: var(--on-ink); }
+.turn[aria-disabled=true] { opacity: .55; cursor: default; }
 .zoom button { width: 48px; padding: 0; font-size: 15px; }
 .panel { padding-bottom: 24px; max-width: 620px; }
 .panel section { padding-top: 24px; }

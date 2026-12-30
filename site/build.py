@@ -400,12 +400,21 @@ def prop_parts(t):
     data = {"model": "model.glb.gz" + q, "view": d["view"], "ground": d["ground"], "first": "", "unit": t["unit"], "maps": {k: f"{k}.webp{q}" for k in d["maps"]},
             "versions": {s: {"albedo": f"albedo{'-' + s if s else ''}.webp{q}"} for s, _ in skins}}
     facts.insert(0, ("三角形", f'{d["triangles"]:,}<small>上限 {t["limit"]:,}</small>'))
+    if t.get("capsule"):                                           # ガチャの台: シリーズを選ぶと、台紙と、あれば本体の色も替わる
+        c, own = t["capsule"], {g["id"]: f"{t['id']}-{g['id'].replace('_', '-')}" for g in t["daishi"]}
+        cq = f"?v={c['key']}"
+        data["capsule"] = {"model": f"../{c['id']}/model.glb.gz{cq}", "arm": f"../{c['id']}/arm.webp{cq}", "albedo": [f"../{c['id']}/albedo-{s}.webp{cq}" for s in c["data"]["skins"] if s]}
+        data["first"], colored = d["daishi"], any(s in d["skins"] for s in own.values())
+        data["versions"] = {g["id"]: {"albedo": f"albedo{'-' + own[g['id']] if own[g['id']] in d['skins'] else ''}.webp{q}", "daishi": f"../../gacha/{g['id']}/l.webp?v={g['key']}"} for g in t["daishi"]}
+        facts.insert(1, ("動き", f'{len(d["moves"])}<small>つまみとカプセル</small>'))
+        return data, segment("シリーズ", [(g["id"], g["title"]) for g in t["daishi"]], d["daishi"], "選ぶと、台紙と本体の色が替わります。" if colored else "選ぶと、台紙が替わります。本体の色は1つです。"), facts, [(t["id"] + ".glb", "3Dモデル")], name, "材質の絵"
     return data, segment("色ちがい", skins), facts, [(t["id"] + ".glb", "3Dモデル")], name, "材質の絵"
 
 
-def segment(label, vers):
-    seg = "".join(f'<button type="button" data-v="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(name)}</button>' for i, (k, name) in enumerate(vers))
-    return f'<section><h2>{label}</h2><div class="seg" id="ver">{seg}</div></section>' if len(vers) > 1 else ""
+def segment(label, vers, first=None, note=""):
+    first = first or (vers[0][0] if vers else "")
+    seg = "".join(f'<button type="button" data-v="{k}" aria-pressed="{"true" if k == first else "false"}">{esc(name)}</button>' for k, name in vers)
+    return f'<section><h2>{label}</h2>{f"<p>{note}</p>" if note else ""}<div class="seg" id="ver">{seg}</div></section>' if len(vers) > 1 else ""
 
 
 def item_page(cfg, t, items, shelf, words, v, base):
@@ -437,7 +446,7 @@ def item_page(cfg, t, items, shelf, words, v, base):
 <canvas id="cv" tabindex="0" role="img" aria-label="{esc(t["title"])}の3D。矢印キーで回し、＋と−のキーで拡大と縮小ができます"></canvas>
 {'<p class="ruler" id="ruler" aria-hidden="true" hidden><i></i><span></span></p>' if t["unit"] else ""}
 <p class="cap" id="cap" role="status">3Dを読み込んでいます</p>
-<div class="zoom"><button type="button" id="zin" aria-label="拡大">＋</button><button type="button" id="zout" aria-label="縮小">−</button><button type="button" id="zre" aria-label="向きと大きさを戻す">戻す</button></div></div>"""
+<div class="zoom"><button type="button" id="zin" aria-label="拡大">＋</button><button type="button" id="zout" aria-label="縮小">−</button><button type="button" id="zre" aria-label="向きと大きさを戻す">戻す</button></div>{'<button type="button" class="turn" id="mawasu">まわす</button>' if t.get("capsule") else ""}</div>"""
     else:
         stage = f'<div class="stage flat"><img src="image.webp{q}" alt="{esc(t["title"])}"></div>'
     body = f"""<header class="bar">{back}</header>
@@ -463,7 +472,7 @@ def item_page(cfg, t, items, shelf, words, v, base):
 {footer([shelf], False)}
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>"""
     what = t["tokucho"].rstrip("。") or "大きさは" + "、".join(f"{n}{x}" for n, _s, x in size) if t["tokucho"] or size else ""
-    todo = "採用しなかった理由も載せています。" if bad else "動きと色替えを試して、そのままダウンロードできます。" if data and "form" not in d and len(d["clips"]) > 1 else "3Dで回して見て、そのままダウンロードできます。" if data else "そのままダウンロードできます。"
+    todo = "採用しなかった理由も載せています。" if bad else "動きと色替えを試して、そのままダウンロードできます。" if data and "form" not in d and len(d["clips"]) > 1 else "Webでまわして、カプセルが出る動きを見られます。" if t.get("capsule") else "3Dで回して見て、そのままダウンロードできます。" if data else "そのままダウンロードできます。"
     desc = f'{shelf["label"]}「{t["title"]}」（{t["theme"]}）。{what + "。" if what else ""}{todo}{t["lic"]["name"]} © {t["lic"]["author"]}'
     name = t["title"] + ("（ボツ）" if bad else "")
     img = (f"{path}share.jpg{q}", 1200, 630, f'{t["title"]}の絵') if t.get("share") else (f"{path}thumb.webp{q}", 480, 480, f'{t["title"]}の絵')
@@ -629,6 +638,15 @@ def check_pages(out, items, base, gacha=()):
     print(f"ページの点検 {len(seen)} 件、題名・説明・共有の絵・アイコンよし")
 
 
+def web_key(d):
+    """web/ の中身の印。元のファイルが同じでも、変換の仕方が変われば、アドレスも変わる（古い控えが使われない）。"""
+    h = hashlib.sha256()
+    for f in sorted(os.listdir(d)):
+        with open(os.path.join(d, f), "rb") as fh:
+            h.update(hashlib.sha256(fh.read()).digest())
+    return h.hexdigest()[:10]
+
+
 def check_web(t):
     """web.json の値は、そのまま HTML と JS に入る。形が外れた物は、組み立てを止める。"""
     d, hexc = t["data"], re.compile(r"[0-9a-f]{6}")
@@ -636,7 +654,7 @@ def check_web(t):
         ids = d.get("skins", []) + d.get("maps", [])
         good = d["form"] in ("pbr", "image") and hexc.fullmatch(d["tone"]) and isinstance(d["triangles"], int) and re.fullmatch(r"\d+x\d+", d["texture"]) and re.fullmatch(r"[0-9a-f]+", d["source"]) \
             and all(re.fullmatch(r"[a-z0-9_-]*", x) for x in ids) and all(isinstance(x, (int, float)) for x in d.get("view", [])) and isinstance(d.get("ground", True), bool) \
-            and all(isinstance(x, (int, float)) for p in d.get("parts", []) for x in p["size"])
+            and all(isinstance(x, (int, float)) for p in d.get("parts", []) for x in p["size"]) and all(re.fullmatch(r"\w+", x) for x in [*d.get("moves", []), d.get("daishi", "x")])
         return None if good else sys.exit(f"{t['rel']}/web/web.json: 値の形が決まりに外れています")
     ok = all(re.fullmatch(r"\w+", c) for c in d["clips"]) and d["colors"]
     for c in d["colors"].values():
@@ -755,10 +773,16 @@ def main():
     for t in items + bad:
         t["data"] = load(ROOT, t["rel"], "web", "web.json")
         check_web(t)
-        t["key"] = t["data"]["source"][:10]
+        t["key"] = web_key(os.path.join(ROOT, t["rel"], "web"))
         t["paper"] = paper(t["data"].get("tone") or next(iter(t["data"]["colors"].values()))["main"])
         dest = os.path.join(out, t.get("dir", "items"), t["id"])
         shutil.copytree(os.path.join(ROOT, t["rel"], "web"), dest, ignore=shutil.ignore_patterns("web.json"))
+    capsule = next((t for t in items if t["id"] == "gacha-capsule"), None)
+    for t in items:
+        if "roll" in t["data"].get("moves", []) and capsule and gacha:    # 台紙がそろっているときだけ、まわせる
+            if t["data"]["daishi"] not in [g["id"] for g in gacha]:
+                sys.exit(f"{t['rel']}: 初めに貼る台紙がありません（{t['data']['daishi']}。style.json の web_parts の daishi）")
+            t["capsule"], t["daishi"] = capsule, gacha
     for g in gacha:
         os.makedirs(os.path.join(out, "gacha", g["id"]))
         shutil.copy(os.path.join(ROOT, g["rel"], KARUI, g["id"] + ".webp"), os.path.join(out, "gacha", g["id"], "l.webp"))

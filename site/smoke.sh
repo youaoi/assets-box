@@ -105,6 +105,29 @@ for id in bear cpu_robot zataku-table toy-tile-tray stained-lamp; do
   echo "$id の 3D: $s"; [ "$s" = 'data-state="ready"' ]
 done
 
+# ガチャの台: 「まわす」を続けて何度押しても 1 回だけ動き、途中でシリーズを替えても最後まで動き、もう一度まわせる
+cat > "$site/_sp_gacha.html" <<'HTML'
+<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;width:390px;height:844px}</style><iframe></iframe><script>
+const f = document.querySelector('iframe'), wait = t => new Promise(r => setTimeout(r, t)), bad = [];
+(async () => {
+  for (const id of ['gacha-block', 'gacha-window', 'gacha-dome']) {
+    await new Promise(r => { f.onload = r; f.src = './items/' + id + '/'; });
+    const d = f.contentDocument, until = async t => { for (let i = 0; i < 100 && !t(); i++) await wait(100); return t(); };
+    const b = d.getElementById('mawasu'), cap = d.getElementById('cap'), end = () => cap.textContent === 'カプセルが出ました' && !b.hasAttribute('aria-disabled');
+    if (!await until(() => d.getElementById('stage').dataset.state === 'ready') || !b || b.hidden || b.disabled) { bad.push(id + ' 始まらない'); continue; }
+    if (d.querySelectorAll('#ver button').length < 18 || d.querySelectorAll('#ver [aria-pressed=true]').length !== 1) bad.push(id + ' シリーズ');
+    b.click(); b.click(); await wait(300); b.click();
+    if (b.getAttribute('aria-disabled') !== 'true') bad.push(id + ' 押しても動かない');
+    const to = d.querySelector('#ver [aria-pressed=false]'); to.click();
+    if (!await until(() => !b.hasAttribute('aria-disabled')) || to.getAttribute('aria-pressed') !== 'true') bad.push(id + ' 途中の貼り替え');
+    b.click(); if (!await until(end)) bad.push(id + ' 2 回目');
+  }
+  document.body.dataset.sp = bad.length ? 'NG ' + bad.join('、') : 'まわすよし';
+})();
+</script>
+HTML
+s=$(chrome --virtual-time-budget=90000 --dump-dom "$u/_sp_gacha.html" | grep -o 'data-sp="[^"]*"' || true); echo "ガチャの台: $s"; [ "$s" = 'data-sp="まわすよし"' ]
+
 # まとめて保存（zip）: まとめた物を、別の道具で開いて中身を比べる
 z=$(mktemp -d)
 node --input-type=module -e '

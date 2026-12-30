@@ -14,11 +14,11 @@
   }
  ],
  "view": [
-  32,
-  13
+  -24,
+  10
  ],
  "ground": true,
- "tone": "a1adc8",
+ "tone": "778dad",
  "skins": [
   "",
   "gacha-block-hakaba",
@@ -43,6 +43,11 @@
  "maps": [
   "arm"
  ],
+ "moves": [
+  "turn",
+  "roll"
+ ],
+ "daishi": "shinkai",
  "files": [
   "albedo-gacha-block-hakaba.webp",
   "albedo-gacha-block-junkfood.webp",

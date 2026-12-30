@@ -8,7 +8,8 @@ tools/init_meta.py が、取り込みのときに自動で呼ぶ。元のファ�
   web/thumb.webp      斜めから見た小さな絵（透明な地）
   web/web.json        元のファイルの指紋（source）と、実物から数えた値（三角形・大きさ）。指紋が元と違えば、表示用が古い（tools/check_asset.py が見る）
 形のない素材（材質の絵）は、image.webp と thumb.webp だけを作る。
-style.json の web_parts: hide＝見せない部品、at＝部品の置き場 {名前: [x, y, z]}（ない部品は右へ並べる）、names＝大きさを書くときの日本語名、with＝ひとまとめに測る相手、together＝部品を glb の置き場のまま組んで、1 つの物として見せる素材"""
+style.json の web_parts: hide＝見せない部品、at＝部品の置き場 {名前: [x, y, z]}（ない部品は右へ並べる）、names＝大きさを書くときの日本語名、with＝ひとまとめに測る相手、together＝部品を glb の置き場のまま組んで、1 つの物として見せる素材
+動きのある素材（ガチャの台）は、部品を glb の置き場のまま組み、部品ごとの骨と動きを残す。layer＝別に描く部品（daishi＝台紙を貼る面、glass＝透明の板。ほかは main）、daishi＝初めに貼る台紙"""
 import argparse
 import concurrent.futures as cf
 import gzip
@@ -27,6 +28,8 @@ from PIL import Image  # noqa: E402
 from _common import ROOT, embedded_images, web_source  # noqa: E402
 
 COLOR_MAX, DATA_MAX = 1024, 512    # 長い辺の上限。色と、それ以外
+DAISHI = "Potteri-wood-toys/gacha-daishi/1024"    # 台紙の軽い絵（tools/gacha.py が作る）
+LAYERS = ["main", "daishi", "glass"]    # 描く順。glass は透けるので最後
 LAMP = np.array([-.45, 1., .9]) / np.linalg.norm([-.45, 1., .9])
 
 
@@ -74,8 +77,24 @@ def sizes(parts, rule):
     return out
 
 
-def glb_of(P, N, U, F, asset):
-    """部品を 1 つにまとめた、絵のない glb。著作権の表記（asset）は残す。"""
+def moving(j, body, parts, layer):
+    """動きのある素材だけ: 部品ごとの骨（頂点は、自分の部品の骨だけについて動く）と、動きと、描く順の組。形のない置き場も骨に残す（ほかの物を付けて動かすため）。"""
+    if any("children" in n or "rotation" in n or "scale" in n for n in j["nodes"]):
+        raise ValueError("動きのある素材の部品は、親子にせず、回転と拡大のない置き場だけにしてください")
+    names = [n["name"] for n in j["nodes"]]
+    nodes = [{"name": n["name"], "translation": n.get("translation", [0, 0, 0])} for n in j["nodes"]]
+    inv = np.tile(np.eye(4), (len(nodes), 1, 1))
+    for i, n in enumerate(j["nodes"]):
+        if "mesh" in n:                                            # 頂点は組み上がった位置で持っているので、骨の置き場のぶんを戻す
+            inv[i, 3, :3] = -np.array(nodes[i]["translation"])
+    joint = np.concatenate([np.full(len(p[1]), names.index(p[0])) for p in parts])
+    kind = np.concatenate([np.full(len(p[4]), LAYERS.index(layer.get(p[0], "main"))) for p in parts])
+    clips = [(a["name"], [(c["target"]["node"], c["target"]["path"], *(W.accessor(j, body, a["samplers"][c["sampler"]][x]) for x in ("input", "output"))) for c in a["channels"]]) for a in j["animations"]]
+    return {"nodes": nodes, "inv": inv, "joint": joint, "kind": kind, "clips": clips}
+
+
+def glb_of(P, N, U, F, asset, mv=None):
+    """部品を 1 つにまとめた、絵のない glb。著作権の表記（asset）は残す。mv（moving の答え）があれば、骨と動きも入れ、描く順の組ごとに三角形を分ける。"""
     cols = [(P.astype("<f4"), 5126, "VEC3"), (N.astype("<f4"), 5126, "VEC3"), (U.astype("<f4"), 5126, "VEC2"),
             (F.reshape(-1, 1).astype("<u2" if len(P) < 65536 else "<u4"), 5123 if len(P) < 65536 else 5125, "SCALAR")]
     body, views, acc = bytearray(), [], []
@@ -88,13 +107,38 @@ def glb_of(P, N, U, F, asset):
     body += b"\0" * (-len(body) % 4)
     j = {"asset": asset, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0}], "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(body)}],
          "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2}, "indices": 3}]}]}
+    if mv:
+        def add(a, ct, ty, **more):
+            views.append({"buffer": 0, "byteOffset": len(body), "byteLength": a.nbytes})
+            acc.append({"bufferView": len(views) - 1, "componentType": ct, "count": len(a), "type": ty, **more})
+            body.extend(a.tobytes() + b"\0" * (-a.nbytes % 4))
+            return len(acc) - 1
+        at = {**j["meshes"][0]["primitives"][0]["attributes"], "JOINTS_0": add(np.pad(mv["joint"][:, None], ((0, 0), (0, 3))).astype("u1"), 5121, "VEC4"),
+              "WEIGHTS_0": add(np.tile(np.array([255, 0, 0, 0], "u1"), (len(P), 1)), 5121, "VEC4", normalized=True)}
+        prims, first, wide = [], 0, cols[3][0].itemsize
+        for k in sorted(set(mv["kind"])):                          # 三角形は組の順に並べてある（convert）
+            c = int((mv["kind"] == k).sum()) * 3
+            acc.append({"bufferView": 3, "byteOffset": first * wide, "componentType": cols[3][1], "count": c, "type": "SCALAR"})
+            prims.append({"attributes": at, "indices": len(acc) - 1, "material": len(prims)})
+            first += c
+        n = len(mv["nodes"])
+        j["materials"] = [{"name": LAYERS[k]} for k in sorted(set(mv["kind"]))]
+        j["meshes"] = [{"primitives": prims}]
+        j["nodes"] = mv["nodes"] + [{"mesh": 0, "skin": 0}]
+        j["scenes"] = [{"nodes": list(range(n + 1))}]
+        j["skins"] = [{"joints": list(range(n)), "inverseBindMatrices": add(mv["inv"].reshape(n, 16).astype("<f4"), 5126, "MAT4")}]
+        j["animations"] = []
+        for name, chans in mv["clips"]:
+            sam = [{"input": add(t.astype("<f4"), 5126, "SCALAR", min=[float(t.min())], max=[float(t.max())]), "output": add(v.astype("<f4"), 5126, "VEC4" if path == "rotation" else "VEC3")} for _i, path, t, v in chans]
+            j["animations"].append({"name": name, "samplers": sam, "channels": [{"sampler": i, "target": {"node": c[0], "path": c[1]}} for i, c in enumerate(chans)]})
+        j["buffers"] = [{"byteLength": len(body)}]
     t = json.dumps(j, ensure_ascii=False, separators=(",", ":")).encode()
     t += b" " * (-len(t) % 4)
     return struct.pack("<4sIIII", b"glTF", 2, 28 + len(t) + len(body), len(t), 0x4E4F534A) + t + struct.pack("<II", len(body), 0x004E4942) + bytes(body)
 
 
-def look(tex, P, U, F):
-    """材質の見え方。サイトの 3D（site/assets/item.js の PBR）と同じ式。片方を変えたら両方を直す。"""
+def look(tex, P, U, F, kind=None, pic=None):
+    """材質の見え方。サイトの 3D（site/assets/item.js の PBR）と同じ式。片方を変えたら両方を直す。kind は三角形ごとの組、pic は台紙の絵。"""
     e1, e2 = P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]
     d1, d2 = U[F[:, 1]] - U[F[:, 0]], U[F[:, 2]] - U[F[:, 0]]
     det = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]
@@ -105,6 +149,9 @@ def look(tex, P, U, F):
     def shade(uv, n, v, tri):
         a = W.linear(W.sample(tex["albedo"], uv))
         ao, r, m = W.sample(tex["arm"], uv).T[:, :, None]
+        if pic is not None:                                        # 台紙の面
+            p = (kind[tri] == 1)[:, None]
+            a, ao, r, m = np.where(p, W.linear(W.sample(pic, uv)), a), np.where(p, 1, ao), np.where(p, .6, r), np.where(p, 0, m)
         if "normal" in tex:
             q = W.sample(tex["normal"], uv) * 2 - 1
             t, b = T[tri], B[tri]
@@ -122,6 +169,19 @@ def look(tex, P, U, F):
         c = a * (1 - m) * (ao * (.56 + .16 * n[:, 1:2]) + .5 * nl) + np.minimum(D * f0 * nl, 1.5) + fr * sky * ao
         return c + (W.linear(W.sample(tex["emission"], uv)) if "emission" in tex else 0)
     return shade
+
+
+def glazed(img, P, N, U, F, kind, **view):
+    """透明の板を、描き終えた絵の上に重ねる。濃さの式は site/assets/item.js の glass と同じ。"""
+    def shade(uv, n, v, tri):
+        h = (LAMP + v) / np.linalg.norm(LAMP + v)
+        f = .05 + .42 * (1 - (n @ v).clip(0, 1)) ** 2.5 + .5 * (n @ h).clip(0, 1) ** 160
+        return np.repeat((f * (kind[tri] == 2)).clip(0, 1)[:, None] ** 2.2, 3, 1)
+    f = np.asarray(W.render(P, N, U, F, shade, **view, shadow=False), float)
+    f, a = f[:, :, :1] * f[:, :, 3:] / 255 ** 2, np.asarray(img, float)
+    al = a[:, :, 3:] / 255
+    out = f + al * (1 - f)
+    return Image.fromarray(np.concatenate([(255 * f + a[:, :, :3] * al * (1 - f)) / out.clip(1e-6), out * 255], 2).round().astype("u1"))
 
 
 def view_of(P, kind):
@@ -172,7 +232,10 @@ def convert(src, force=False):
         glb = read(n + ".glb")
         j, body = W.parse(glb)
         whole = n in rule.get("together", [])
-        if whole:                                                  # 札や看板のように、部品が初めから組み上がっている素材
+        moves = bool(j.get("animations"))
+        if moves:
+            rule = {**rule, "hide": [x for x in rule.get("hide", []) if x not in rule["layer"]]}
+        if whole or moves:                                         # 札や看板のように、部品が初めから組み上がっている素材
             ns = [x["name"] for x in j["nodes"] if "mesh" in x]
             rule = {**rule, "at": dict.fromkeys(ns, [0, 0, 0]), "with": dict.fromkeys(ns, ns[0])}
         emb, parts = embedded_images(j, body), parts_of(j, body, rule)
@@ -181,9 +244,12 @@ def convert(src, force=False):
         for p in parts:
             F.append(p[4] + k)
             k += len(p[1])
-        F = np.concatenate(F)
+        F, mv = np.concatenate(F), moving(j, body, parts, rule["layer"]) if moves else None
+        if mv:
+            order = np.argsort(mv["kind"], kind="stable")
+            F, mv["kind"] = F[order], mv["kind"][order]
         with open(os.path.join(tmp, "model.glb.gz"), "wb") as f:
-            f.write(gzip.compress(glb_of(P, N, U, F, j["asset"]), 9, mtime=0))
+            f.write(gzip.compress(glb_of(P, N, U, F, j["asset"], mv), 9, mtime=0))
         skins = {"": emb["albedo"]}
         for f in sorted(os.listdir(src)):
             if f.endswith("_albedo.png") and f != n + "_albedo.png":
@@ -193,15 +259,24 @@ def convert(src, force=False):
         maps = {k: small(emb[e], DATA_MAX) for k, e in (("arm", "ao-roughness-metallic"), ("normal", "normal"), ("emission", "emission")) if e in emb}
         for k, im in maps.items():
             save(im, k + ".webp", quality=88 if k == "normal" else 82)
-        view, ground = view_of(P, "wall-art" if whole else meta["kind"])
+        view, ground = ([-24, 10], True) if moves else view_of(P, "wall-art" if whole else meta["kind"])    # 台は、つまみと口のある正面を、左寄りから見る
         tex = {k: np.asarray(im, float) / 255 for k, im in {"albedo": small(skins[""], COLOR_MAX), **maps}.items()}
-        img = W.render(P, N, U, F, look(tex, P, U, F), yaw=view[0], pitch=view[1], foot=.88 if ground else None, shadow=ground)
+        eye = {"yaw": view[0], "pitch": view[1], "foot": .88 if ground else None}
+        if mv:                                                     # 台紙を貼り、透明の板を重ねる
+            pic = small(open(os.path.join(ROOT, DAISHI, rule["daishi"][n] + ".webp"), "rb").read(), 512)
+            solid = F[mv["kind"] < 2]
+            img = W.render(P, N, U, solid, look(tex, P, U, solid, mv["kind"], np.asarray(pic, float) / 255), **eye)
+            img = glazed(img, P, N, U, F, mv["kind"], **eye)
+        else:
+            img = W.render(P, N, U, F, look(tex, P, U, F), **eye, shadow=ground)
         img.save(os.path.join(tmp, "thumb.webp"), "webp", quality=84, method=4)
         px = np.asarray(img).reshape(-1, 4)
         px = px[px[:, 3] > 250][:, :3]
         data = {"source": mark, "form": "pbr", "triangles": sum(j["accessors"][p["indices"]]["count"] // 3 for m in j["meshes"] for p in m["primitives"]),
                 "texture": "x".join(map(str, Image.open(io.BytesIO(emb["albedo"])).size)), "parts": sizes(parts, rule), "view": view, "ground": ground,
                 "tone": "%02x%02x%02x" % tuple(int(v) for v in px.mean(0)), "skins": list(skins), "maps": list(maps)}
+        if mv:
+            data.update(moves=[c for c, _ in mv["clips"]], daishi=rule["daishi"][n])
     data["files"] = sorted(os.listdir(tmp))
     with open(os.path.join(tmp, "web.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
