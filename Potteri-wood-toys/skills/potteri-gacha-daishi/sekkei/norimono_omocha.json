@@ -1,0 +1,14 @@
+{
+ "category": "norimono_omocha",
+ "kata": "kapuseru",
+ "mado": 133,
+ "tsume": 1.6,
+ "oo": 1.08,
+ "ushiro": [[16, 24], [44, 14], [92, 20], [138, 12], [166, 28], [12, 66], [170, 70], [20, 112], [52, 126], [92, 120], [130, 128], [162, 112]],
+ "hikari": "hiru",
+ "daimei": {"gyo": [["乗り物と", 0.9], ["おもちゃ"]], "f": "potta", "yose": "zure", "okuri": 0.98, "futosa": 2.6, "iro": ["ffe95a", "ffb820", "8a2420", "fff3dc"]},
+ "iro": {"sora": ["bfe6ec", "d8f0ee", "eef8f2"], "karada": "d8453a", "karada2": "c43a32", "fuchi": "f6e8cc", "kapu": ["e8605a", "f0b43c", "4a9ac0", "6ab05a", "e8843c", "8a6ac0", "38a8a0"], "fuda": ["2f3a58", "ffffff"], "maru": ["2f5a8a", "ffffff", "ffffff"]},
+ "enkei": [
+  ["naname", {"al": 0.5, "ch": 20}]
+ ]
+}

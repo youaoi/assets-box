@@ -1,0 +1,17 @@
+{
+ "category": "junkfood",
+ "kata": "chirashi",
+ "hikari": "hiru",
+ "fuchidori": [1.3, "ffffff"],
+ "roll": 15,
+ "daimei": {"gyo": [["真夜中の", 0.8], ["ジャンク", 1.05], ["フード", 1.2]], "f": "rock", "kana": 1.0, "katamuki": -5, "okuri": 1.0, "iro": ["fff6c0", "ffc83a", "e8302a", "3a0e2a"]},
+ "iro": {"sora": ["ff5a4a", "ff6a3e", "ff8a2e"], "fuda": ["3a0e2a", "ffffff"], "maru": ["2a8a9a", "ffffff", "ffffff"]},
+ "enkei": [
+  ["hosha", {"x": 90, "y": 90, "col": "ffd23a", "al": 0.75, "n": 18}],
+  ["ami", {"col": "c8203a", "al": 0.35, "x": 0, "y": 0, "r": 130}],
+  ["ami", {"col": "c8203a", "al": 0.35, "x": 180, "y": 180, "r": 130}],
+  ["maru", {"x": 90, "y": 90, "r": 50, "col": "fff0a0", "col2": "ffd84a", "hikari_": 0.5, "mura": 0.2}],
+  ["tobichiri", {"cols": ["ffffff", "fff0a0", "2a8a9a"], "n": 46, "seed": 3}]
+ ],
+ "tai": {"junkfood_burger": {"namae": "ふてぶてバーガー"}, "junkfood_chicken": {"namae": "骨つきチキン"}, "junkfood_donut": {"namae": "一つ目ドーナツ"}, "junkfood_hotdog": {"namae": "ホットドッグ犬"}, "junkfood_ice": {"namae": "溶けかけアイス"}, "junkfood_pizza": {"namae": "リーゼントピザ"}, "junkfood_popcorn": {"namae": "アフロコーン"}, "junkfood_ramen": {"namae": "カップめんダコ"}}
+}

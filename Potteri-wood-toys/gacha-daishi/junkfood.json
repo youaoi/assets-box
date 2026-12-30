@@ -1,0 +1,68 @@
+{
+ "category": "junkfood",
+ "daimei": "真夜中のジャンクフード",
+ "kata": "chirashi",
+ "kata_mei": "散らし",
+ "kazu": 10,
+ "omocha": [
+  {
+   "id": "junkfood_burger",
+   "namae": "ふてぶてしいバーガー",
+   "fuda": "ふてぶてバーガー"
+  },
+  {
+   "id": "junkfood_chicken",
+   "namae": "骨つきフライドチキンのトリ",
+   "fuda": "骨つきチキン"
+  },
+  {
+   "id": "junkfood_donut",
+   "namae": "ひとつ目ドーナツ",
+   "fuda": "一つ目ドーナツ"
+  },
+  {
+   "id": "junkfood_fries",
+   "namae": "逆立ちポテト",
+   "fuda": "逆立ちポテト"
+  },
+  {
+   "id": "junkfood_hotdog",
+   "namae": "ホットドッグの犬",
+   "fuda": "ホットドッグ犬"
+  },
+  {
+   "id": "junkfood_ice",
+   "namae": "溶けかけのアイス",
+   "fuda": "溶けかけアイス"
+  },
+  {
+   "id": "junkfood_pizza",
+   "namae": "リーゼントのピザ",
+   "fuda": "リーゼントピザ"
+  },
+  {
+   "id": "junkfood_popcorn",
+   "namae": "爆発アフロのポップコーン",
+   "fuda": "アフロコーン"
+  },
+  {
+   "id": "junkfood_ramen",
+   "namae": "カップめんダコ",
+   "fuda": "カップめんダコ"
+  },
+  {
+   "id": "junkfood_soda",
+   "namae": "ソーダのゾウ",
+   "fuda": "ソーダのゾウ"
+  }
+ ],
+ "maru": "全10種",
+ "px": 2160,
+ "author": "youaoi",
+ "license": "CC-BY-SA-4.0",
+ "kensa": {
+  "ng": 0,
+  "chui": 2,
+  "shitagaki": false
+ }
+}

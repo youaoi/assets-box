@@ -1,0 +1,68 @@
+{
+ "category": "yokai",
+ "daimei": "捨てられた道具の妖怪",
+ "kata": "michi",
+ "kata_mei": "道",
+ "kazu": 10,
+ "omocha": [
+  {
+   "id": "yokai_biwa",
+   "namae": "琵琶の付喪神",
+   "fuda": "琵琶"
+  },
+  {
+   "id": "yokai_chochin",
+   "namae": "提灯お化け",
+   "fuda": "提灯お化け"
+  },
+  {
+   "id": "yokai_denden",
+   "namae": "でんでん太鼓の妖怪",
+   "fuda": "でんでん太鼓"
+  },
+  {
+   "id": "yokai_denwa",
+   "namae": "黒電話の付喪神",
+   "fuda": "黒電話"
+  },
+  {
+   "id": "yokai_geta",
+   "namae": "化け下駄",
+   "fuda": "化け下駄"
+  },
+  {
+   "id": "yokai_hasami",
+   "namae": "古ばさみの妖怪",
+   "fuda": "古ばさみ"
+  },
+  {
+   "id": "yokai_houki",
+   "namae": "ほうきの妖怪",
+   "fuda": "ほうき"
+  },
+  {
+   "id": "yokai_kasa",
+   "namae": "からかさお化け",
+   "fuda": "からかさお化け"
+  },
+  {
+   "id": "yokai_kyusu",
+   "namae": "急須の付喪神",
+   "fuda": "急須"
+  },
+  {
+   "id": "yokai_terebi",
+   "namae": "古テレビの付喪神",
+   "fuda": "古テレビ"
+  }
+ ],
+ "maru": "全10種",
+ "px": 2160,
+ "author": "youaoi",
+ "license": "CC-BY-SA-4.0",
+ "kensa": {
+  "ng": 0,
+  "chui": 1,
+  "shitagaki": false
+ }
+}

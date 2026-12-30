@@ -1,0 +1,22 @@
+{
+ "category": "shinkai",
+ "kata": "jokei",
+ "hikari": "umi",
+ "daimei": {"gyo": [["深海の異形", 30.3, 90]], "f": "dela", "y": 9, "kana": 0.95, "iro": ["eafcff", "7ad8e4", "12385a", "06182c"]},
+ "iro": {"sora": ["2a86a4", "14507a", "0c2c50"], "yuka": "7a98a0", "yuka_ue": "8aa6a4", "fuda": ["06182c", "ffffff"], "maru": ["e86a4a", "ffffff", "c0f4f8"]},
+ "enkei": [
+  ["kosen", {"col": "c8f6fa", "al": 0.35, "n": 9, "hiro": 0.8}],
+  ["yama", {"cols": ["1a4e74", "123c60"], "taka": 26, "seed": 1}],
+  ["awa", {"n": 46}]
+ ],
+ "kabe": ["iwa", ["8fa3a0", "80949a", "a2b4b0"]],
+ "dougu": [
+  {"d": "entotsu", "x": -2.95, "z": -2.3, "h": 1.7, "col": "6a6474"},
+  {"d": "kaisou", "x": 3.05, "z": -2.2, "h": 2.2, "n": 5},
+  {"d": "sango", "x": 2.4, "z": -3.0, "h": 1.1, "col": "d8707a"},
+  {"d": "sango", "x": -2.3, "z": -3.1, "h": 0.9, "col": "e0a04a", "seed": 2},
+  {"d": "sango", "x": -2.85, "dan": 0, "z": -0.25, "h": 0.5, "n": 4, "col": "c86a90", "seed": 3},
+  {"d": "kaisou", "x": 2.85, "dan": 0, "z": -0.25, "h": 0.6, "n": 3, "seed": 2}
+ ],
+ "tai": {"shinkai_blob": {"namae": "ニュウドウカジカ"}, "shinkai_gusoku": {"namae": "グソクムシ"}, "shinkai_ryugu": {"namae": "リュウグウノツカイ"}}
+}

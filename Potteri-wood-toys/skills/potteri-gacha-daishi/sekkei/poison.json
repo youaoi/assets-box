@@ -1,0 +1,20 @@
+{
+ "category": "poison",
+ "kata": "zukan",
+ "hikari": "yoru",
+ "ookiku": ["hyoumon"],
+ "masu_hikari": 0.16,
+ "daimei": {"gyo": [["毒をもつ", 1.05], ["生き物と植物"]], "f": "reggae", "kana": 0.95, "okuri": 0.98, "iro": ["f0ffb0", "a0e03a", "4a1a66", "1c0e30"], "futosa": 2.6},
+ "dai_h": 47,
+ "iro": {"sora": ["24103c", "3c1c58", "24103c"], "waku": "1a0a2c", "masu": ["7a4a9a", "5a7a3a", "a04a7a", "3a6a8a", "8a6a30"], "fuda": ["1c0e30", "f0ffd0"], "maru": ["9ad83a", "1c0e30", "1c0e30"]},
+ "fuda": "moji",
+ "enkei": [
+  ["naname", {"col": "9ad83a", "al": 0.1, "ch": 18}],
+  ["ami", {"col": "c06af0", "al": 0.35, "x": 0, "y": 0, "r": 120}]
+ ],
+ "lamp": 0.8,
+ "dougu": [
+  {"d": "kinoko", "mm": [14, 46], "h": 0.7, "r": 0.4, "kasa": "a04ac0", "akari": "b46ae0"},
+  {"d": "bin", "mm": [168, 46], "h": 0.6, "r": 0.17, "col": "9ae04a"}
+ ]
+}

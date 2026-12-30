@@ -22,6 +22,7 @@
 | `sculta-usage` | 硬い形を Sculta v0.5.1 で書いて Blender の仕上げへ渡す流れ（Sculta 本体は同梱しない） |
 | `potteri-wood-toys` | 木のおもちゃ（アバターの駒）を新しく作る・直す・色を替える。実体は `Potteri-wood-toys/skills/potteri-wood-toys/`（`.claude/skills/` からはリンク） |
 | `potteri-wood-toys-lite` | 骨なし・600 三角形以下の軽い木のおもちゃ（CPU の席のロボットなど）を作る・直す。実体は `Potteri-wood-toys-lite/skills/potteri-wood-toys-lite/` |
+| `potteri-gacha-daishi` | 木のおもちゃのカテゴリから、ゲーム内のガチャの台紙（正方形の絵。`Potteri-wood-toys/gacha-daishi/`）を作る・直す。実体は `Potteri-wood-toys/skills/potteri-gacha-daishi/` |
 | `asset-license-check` | 自作か外部かの仕分け、本体の台帳に書く行、公開前の点検 |
 
 ## 道具（`tools/`。Python 標準ライブラリだけ。Blender は要らない）

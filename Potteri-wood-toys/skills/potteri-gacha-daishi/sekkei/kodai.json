@@ -1,0 +1,23 @@
+{
+ "category": "kodai",
+ "kata": "nidan",
+ "obi_y": 75,
+ "obi_h": 23,
+ "ue": ["tsubo", "sphinx", "taiyo"],
+ "hikari": "hiru",
+ "lamp": 0.6,
+ "daimei": {"gyo": [["古代文明の謎の神像"]], "f": "reggae", "kana": 0.95, "kata": "massugu", "iro": ["ffe05a", "f28a24", "4a1a10", "fff0cc"], "futosa": 2.6, "naga": 0.8},
+ "iro": {"sora": ["3f98ac", "a8d4c0", "fbe8b0"], "yuka": "a87c4c", "dai": "d8b880", "masu": ["e6cc98", "dcbc84"], "obi": ["7a3a26", "f0c060"], "fuda": ["4a2a1c", "ffffff"], "maru": ["c2503a", "ffffff", "fff6e0"]},
+ "enkei": [
+  ["hosha", {"x": 90, "y": 56, "col": "fff6c8", "al": 0.35, "n": 24}],
+  ["maru", {"x": 90, "y": 36, "r": 26, "col": "fff6c8", "col2": "ffe08a"}],
+  ["pyramid", {"ps": [[30, 74, 40], [150, 74, 40]], "cols": ["e2b878", "cf9c5c"]}]
+ ],
+ "dougu": [
+  {"d": "hashira", "mm": [9, 84], "z": -1.6, "h": 2.5, "col": "e4cc98"},
+  {"d": "hashira", "mm": [171, 84], "z": -1.6, "h": 2.5, "col": "e4cc98", "seed": 2},
+  {"d": "taimatsu", "mm": [62, 76], "z": -1.2, "h": 1.0},
+  {"d": "taimatsu", "mm": [118, 76], "z": -1.2, "h": 1.0}
+ ],
+ "tai": {"kodai_dandan": {"namae": "段々ピラミッド"}, "kodai_tsubo": {"namae": "ジャッカルのつぼ"}}
+}

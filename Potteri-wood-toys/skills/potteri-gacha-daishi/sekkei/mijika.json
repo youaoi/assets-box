@@ -1,0 +1,18 @@
+{
+ "category": "mijika",
+ "kata": "shugo",
+ "hikari": "hiru",
+ "shashin": "shiro",
+ "daimei": {"gyo": [["身近な動物"]], "f": "potta", "shitate": "usui", "iro": ["d2552e", "b83e22", "ffffff", "ffffff"], "futosa": 2.0},
+ "iro": {"tsukue": ["c89a6a"], "sora": ["7cc0e0", "b4e0ec", "eaf6ec"], "dai": ["f0c49a", "a9d4cc", "a4c872"], "dan_fuchi": "fffaf0", "waku": "fdfaf2", "teepu": "8fd0c0", "fuda": ["5a3a26", "ffffff"], "maru": ["3f8a5a", "ffffff", "ffffff"]},
+ "tsukue": [["tate", {"col": "a87a4c", "al": 0.5, "ch": 22}], ["shimi", {"col": "7a4a20", "al": 0.25, "cell": 60}]],
+ "kageri": 0.22,
+ "sora_y": 90,
+ "enkei": [
+  ["kumo", {"ps": [[34, 34, 34], [146, 28, 34]], "al": 0.95}],
+  ["mori", {"cols": ["8fc07a", "74aa66"], "taka": 26, "hari": false}]
+ ],
+ "dougu": [
+  {"d": "hata", "mm": [90, 12], "z": -2.6, "w": 5.3, "tare": 0.08, "n": 15, "cols": ["cf6a58", "e8b45c", "6f9cb0", "8fae72"]}
+ ]
+}

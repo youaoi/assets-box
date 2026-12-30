@@ -1,0 +1,68 @@
+{
+ "category": "shinkai",
+ "daimei": "深海の異形",
+ "kata": "jokei",
+ "kata_mei": "情景",
+ "kazu": 10,
+ "omocha": [
+  {
+   "id": "shinkai_blob",
+   "namae": "ニュウドウカジカ",
+   "fuda": "ニュウドウカジカ"
+  },
+  {
+   "id": "shinkai_demenigisu",
+   "namae": "デメニギス",
+   "fuda": "デメニギス"
+  },
+  {
+   "id": "shinkai_fukuro",
+   "namae": "フクロウナギ",
+   "fuda": "フクロウナギ"
+  },
+  {
+   "id": "shinkai_gusoku",
+   "namae": "ダイオウグソクムシ",
+   "fuda": "グソクムシ"
+  },
+  {
+   "id": "shinkai_mendako",
+   "namae": "メンダコ",
+   "fuda": "メンダコ"
+  },
+  {
+   "id": "shinkai_namako",
+   "namae": "センジュナマコ",
+   "fuda": "センジュナマコ"
+  },
+  {
+   "id": "shinkai_onikinme",
+   "namae": "オニキンメ",
+   "fuda": "オニキンメ"
+  },
+  {
+   "id": "shinkai_ryugu",
+   "namae": "リュウグウノツカイ",
+   "fuda": "リュウグウノツカイ"
+  },
+  {
+   "id": "shinkai_scaly",
+   "namae": "スケーリーフット",
+   "fuda": "スケーリーフット"
+  },
+  {
+   "id": "shinkai_tube",
+   "namae": "チューブワーム",
+   "fuda": "チューブワーム"
+  }
+ ],
+ "maru": "全10種",
+ "px": 2160,
+ "author": "youaoi",
+ "license": "CC-BY-SA-4.0",
+ "kensa": {
+  "ng": 0,
+  "chui": 2,
+  "shitagaki": false
+ }
+}

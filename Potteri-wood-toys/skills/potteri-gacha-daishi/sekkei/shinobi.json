@@ -1,0 +1,27 @@
+{
+ "category": "shinobi",
+ "kata": "jokei",
+ "hikari": "yoru",
+ "lamp": 1.0,
+ "daimei": {"gyo": [["忍びの里", 37.6]], "f": "potta", "y": 7, "iro": ["ffd45a", "f08a2a", "fff6e0", "1a2148"]},
+ "iro": {"sora": ["141b40", "26356f", "5d6cab"], "yuka": "7b7a4e", "yuka_ue": "6d8a4c", "fuda": ["141b40", "ffffff"], "maru": ["d8432f", "ffffff", "fff1c9"]},
+ "enkei": [
+  ["hoshi"],
+  ["maru", {"x": 90, "y": 50, "r": 40}],
+  ["yama", {"cols": ["2b3a72", "1f2b58"], "taka": 12, "seed": 4}],
+  ["suyari"]
+ ],
+ "kabe": ["ishi", ["8b94a8", "76819a", "9a9fae", "69748f"]],
+ "dougu": [
+  {"d": "take", "x": -3.35, "z": -2.0, "h": 6, "seed": 0},
+  {"d": "take", "x": -3.05, "z": -2.8, "h": 6, "col": "6f8f48", "seed": 1},
+  {"d": "take", "x": 3.35, "z": -2.0, "h": 6, "seed": 3},
+  {"d": "take", "x": 3.08, "z": -2.8, "h": 6, "col": "6f8f48", "seed": 4},
+  {"d": "chochin", "mm": [21, 66], "z": -1.4},
+  {"d": "kusa", "x": -2.85, "z": -0.3, "dan": 0, "h": 0.3},
+  {"d": "kusa", "x": 2.85, "z": -0.3, "dan": 0, "h": 0.3, "seed": 2}
+ ],
+ "tai": {"shinobi_komuso": {"namae": "化け虚無僧"}, "shinobi_yamori": {"namae": "石垣ヤモリ", "yaw": -46}, "shinobi_maruta": {"namae": "変わり身丸太"}, "shinobi_onigiri": {"namae": "兵糧おにぎり"}},
+ "haji": 3,
+ "narabi": [["maruta", "yamori", "niguruma", "yashiki", "minarai"], ["onigiri", "kemuridama", "komuso", "namazu", "choro"]]
+}

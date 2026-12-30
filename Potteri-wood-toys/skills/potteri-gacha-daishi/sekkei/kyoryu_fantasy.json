@@ -1,0 +1,25 @@
+{
+ "category": "kyoryu_fantasy",
+ "kata": "shuyaku",
+ "shujinko": "dragon",
+ "hikari": "yuu",
+ "daimei": {"gyo": [["恐竜と"], ["空想の"], ["けもの", 1.15]], "f": "dela", "yose": "zure", "iro": ["ffe44a", "ff7426", "46204a", "fff3dc"]},
+ "maru_xy": [160.5, 20],
+ "shu": [125, 113, 92, 96],
+ "iro": {"sora": ["3a2a6a", "c0607a", "f8b86a"], "yuka": "8a6a5c", "yuka_ue": "6f8a58", "fuda": ["46204a", "ffffff"], "maru": ["2f8a86", "ffffff", "fff0c8"]},
+ "chihei": 126,
+ "sora_y": 128,
+ "enkei": [
+  ["hosha", {"x": 125, "y": 66, "col": "ffe0a0", "al": 0.28, "n": 22}],
+  ["hoshi", {"n": 40, "y1": 50}],
+  ["yama", {"cols": ["8a4a6c", "6a3a5e"], "taka": 38, "togari": 1}],
+  ["kiri", {"col": "ffc890", "al": 0.5, "h": 26}]
+ ],
+ "dougu": [
+  {"d": "ki_hari", "mm": [20, 128], "z": -2.4, "h": 1.9, "ha": "4f7a5a"},
+  {"d": "ki_hari", "mm": [44, 124], "z": -2.6, "h": 1.4, "ha": "5f8a5a", "seed": 2},
+  {"d": "kessho", "mm": [62, 124], "z": -1.6, "h": 0.8, "r": 0.12, "col": "7fc0c8", "akari": "6ad0dc"},
+  {"d": "kessho", "mm": [174, 122], "z": -1.6, "h": 0.9, "r": 0.12, "col": "c08ad0", "akari": "d08af0", "seed": 2}
+ ],
+ "tai": {"crystal_golem": {"namae": "クリスタルゴーレム"}}
+}
