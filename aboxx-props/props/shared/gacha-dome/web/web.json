@@ -1,5 +1,5 @@
 {
- "source": "9d600f2b14eba36463c93da649c364c09de517cf0673e8ea6beb37a41ebdb9e5",
+ "source": "6178702a001e10d89c1b61f5eaf083b13b920affc9d4bd4c8bf42c8575c59e21",
  "form": "pbr",
  "triangles": 6170,
  "texture": "512x512",
@@ -29,7 +29,6 @@
   "turn",
   "roll"
  ],
- "daishi": "uchu",
  "files": [
   "albedo.webp",
   "arm.webp",
