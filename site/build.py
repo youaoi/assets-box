@@ -247,7 +247,7 @@ def botsu_page(cfg, items, bad, shelves, v, base):
 <div class="kind" data-style="">{secs}</div>
 </main>
 {footer(shelves)}"""
-    return page(cfg, f'ボツのカタログ | {cfg["title"]}', lead, body, "../", v, "", base and base + "botsu/", ["list.js"], "botsu")
+    return page(cfg, f'ボツのカタログ | {cfg["title"]}', lead, body, "../", v, base and base + f"botsu/{bad[0]['id']}/thumb.webp", base and base + "botsu/", ["list.js"], "botsu")
 
 
 def why_section(t):
