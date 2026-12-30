@@ -158,17 +158,23 @@ def check_glb(dp, glb, meta, style, errs, warns):
         errs.append(f"材質が {len(j.get('materials', []))} 個（決まりは {lim['materials']} 個）")
     if len(j.get("skins", [])) > lim["skins"]:
         errs.append("skin がある")
-    if len(j.get("animations", [])) > lim["animations"]:
+    ugoki, yoi = sorted(x.get("name", "") for x in j.get("animations", [])), lim.get("animations_only_for", {}).get(meta["name"])
+    if yoi is not None:                         # 動きを持ってよいと決めた素材は、決めた名前の動きが全部あって、ほかにないこと
+        if ugoki != sorted(yoi):
+            errs.append(f"動きが決まりと違う: glb {ugoki} / 決まり {sorted(yoi)}")
+    elif len(ugoki) > lim["animations"]:
         errs.append("animation がある")
     ext = set(j.get("extensionsUsed", [])) - set(lim["extensions_used"])
     if ext:
         errs.append(f"許していない拡張: {sorted(ext)}")
     mn, mx = [1e9] * 3, [-1e9] * 3
-    for me in j["meshes"]:
+    oki = {j["nodes"][i]["mesh"]: j["nodes"][i].get("translation", [0, 0, 0])     # 部品の置き場。部品ごとの原点を持つ素材（ガチャの台など）で要る
+           for i in j["scenes"][j.get("scene", 0)]["nodes"] if "mesh" in j["nodes"][i]}
+    for k, me in enumerate(j["meshes"]):
         for p in me["primitives"]:
-            a = j["accessors"][p["attributes"]["POSITION"]]
+            a, t = j["accessors"][p["attributes"]["POSITION"]], oki.get(k, [0, 0, 0])
             for i in range(3):
-                mn[i], mx[i] = min(mn[i], a["min"][i]), max(mx[i], a["max"][i])
+                mn[i], mx[i] = min(mn[i], a["min"][i] + t[i]), max(mx[i], a["max"][i] + t[i])
     ext_m = max(mx[i] - mn[i] for i in range(3))
     if ext_m > lim["extent_max_m"]:
         errs.append(f"外形の最大 {ext_m:.2f} m が上限 {lim['extent_max_m']} m を超える")

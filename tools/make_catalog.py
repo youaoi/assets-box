@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import ROOT, botsu, metas, styles  # noqa: E402
 
-KIND = {"fitting": "扉・額・鏡", "furniture": "家具", "lamp": "灯り", "rug": "敷物", "wall-art": "奥の壁の絵", "shelf-frame": "棚の枠", "toy-stand": "遊ぶ棚の台と駒", "texture": "テクスチャ", "toy": "おもちゃ"}
+KIND = {"fitting": "扉・額・鏡", "furniture": "家具", "lamp": "灯り", "rug": "敷物", "wall-art": "奥の壁の絵", "shelf-frame": "棚の枠", "toy-stand": "遊ぶ棚の台と駒", "gacha": "ガチャの台", "texture": "テクスチャ", "toy": "おもちゃ"}
 rows, tot = [], 0
 CATS = {}
 for st in styles():

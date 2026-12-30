@@ -1,0 +1,48 @@
+{
+ "source": "49b8041fe397bcc1e12870cf1bf9b01d1ff73fe1f7f0f546d0622097f27f15b4",
+ "form": "pbr",
+ "triangles": 1008,
+ "texture": "256x256",
+ "parts": [
+  {
+   "name": "",
+   "size": [
+    0.075,
+    0.072,
+    0.075
+   ]
+  }
+ ],
+ "view": [
+  32,
+  13
+ ],
+ "ground": true,
+ "tone": "e0cca2",
+ "skins": [
+  "",
+  "gacha-capsule-aka",
+  "gacha-capsule-ao",
+  "gacha-capsule-daidai",
+  "gacha-capsule-ki",
+  "gacha-capsule-mido",
+  "gacha-capsule-mura",
+  "gacha-capsule-pin"
+ ],
+ "maps": [
+  "arm"
+ ],
+ "files": [
+  "albedo-gacha-capsule-aka.webp",
+  "albedo-gacha-capsule-ao.webp",
+  "albedo-gacha-capsule-daidai.webp",
+  "albedo-gacha-capsule-ki.webp",
+  "albedo-gacha-capsule-mido.webp",
+  "albedo-gacha-capsule-mura.webp",
+  "albedo-gacha-capsule-pin.webp",
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "thumb.webp"
+ ]
+}

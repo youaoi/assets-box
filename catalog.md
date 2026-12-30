@@ -3,7 +3,7 @@
 `tools/make_catalog.py` が各素材の `meta.json` から作る一覧です。**手で直さず、meta.json を直して作り直します。**
 「本体の台帳」は、ASOBI BOXX（仮）のアプリ本体の素材台帳の §5 の表の行番号です。画像の大きさは色（albedo）・AO/粗さ/金属（ao）・凹凸（normal）・発光（emission）の順です。
 
-素材 226 件、合計 896.0 MB（glb と画像。生成スクリプトは含まない）。
+素材 230 件、合計 897.0 MB（glb と画像。生成スクリプトは含まない）。
 
 ## Potteri-wood-toys の分け方
 
@@ -256,5 +256,9 @@
 | [`kotatsu-ai`](aboxx-props/props/porcelain/kotatsu-ai/) | 藍のこたつ | — | aboxx-props | 家具 | porcelain | table | 4668 | albedo 1024x1024 / ao 512x512 / normal 512x512 | 2.56 | 2026-12-26 | `kotatsu.py（形は kotatsu.sculta）` | 使用中（ポーセリンの机だけ） | — | 20 |
 | [`standing-mirror`](aboxx-props/props/retired/standing-mirror/) | 木の全身鏡 | — | aboxx-props | 家具 | porcelain, ash, sage, charcoal | mirror | 1684 | albedo 512x512 / ao 256x256 / normal 256x256 | 0.66 | 2026-12-26 | `mirror.py（形は mirror.sculta）` | 使用していない（fit-* に替わった） | — | 20 |
 | [`fit-sage`](aboxx-props/props/sage/fit-sage/) | セージの扉・額・鏡 | — | aboxx-props | 扉・額・鏡 | sage | door+sign+mirror | 1166 | albedo 512x512 / ao 512x512 | 1.31 | 2026-12-27 | `fit.py` | 使用中（扉・額・鏡） | — | 20 |
+| [`gacha-block`](aboxx-props/props/shared/gacha-block/) | ガチャの台（横長ブロック） | — | aboxx-props | ガチャの台 | — | gacha/stack | 3505 | albedo 512x512 / ao 512x512 | 0.28 | 2026-12-30 | `gacha.py` | 未採用（保管のみ） | — | 0 |
+| [`gacha-capsule`](aboxx-props/props/shared/gacha-capsule/) | ガチャのカプセル | — | aboxx-props | ガチャの台 | — | gacha/capsule | 1008 | albedo 256x256 / ao 256x256 | 0.06 | 2026-12-30 | `gacha.py` | 未採用（保管のみ） | — | 0 |
+| [`gacha-dome`](aboxx-props/props/shared/gacha-dome/) | ガチャの台（まるカプセル） | — | aboxx-props | ガチャの台 | — | gacha/single | 6170 | albedo 512x512 / ao 512x512 | 0.38 | 2026-12-30 | `gacha.py` | 未採用（保管のみ） | — | 0 |
+| [`gacha-window`](aboxx-props/props/shared/gacha-window/) | ガチャの台（まど上） | — | aboxx-props | ガチャの台 | — | gacha/single | 3634 | albedo 512x512 / ao 512x512 | 0.24 | 2026-12-30 | `gacha.py` | 未採用（保管のみ） | — | 0 |
 | [`shelf-walnut`](aboxx-props/props/shared/shelf-walnut/) | 胡桃の棚 | — | aboxx-props | 棚の枠 | porcelain, ash, sage, charcoal | shelf | 1682 | albedo 1024x1024 / ao 512x512 / normal 512x512 | 2.98 | 2026-12-27 | `shelf_walnut.py` | 使用中（既存 4 部屋の棚の枠） | — | 23 |
 | [`zabuton-ai`](aboxx-props/props/shared/zabuton-ai/) | 座布団 | — | aboxx-props | 家具 | hinoki, fuji | seat/extra | 3760 | albedo 512x512 / ao 256x256 / normal 256x256 | 1.59 | 2026-12-26 | `zabuton.py` | 使用中（ヒノキの座る物・フジの飾り） | — | 20 |

@@ -93,6 +93,7 @@ timeout 900 blender -b --factory-startup -P aboxx-props/source/fit.py -- <出力
 COLOR_PX=512 timeout 900 blender -b --factory-startup -P aboxx-props/source/zabuton.py -- <出力 .glb> ai
 timeout 900 blender -b --factory-startup -P aboxx-game-kits/source/shelf_props.py -- <出力フォルダ> toy-tile-tray
 python3 aboxx-props/source/make_grain.py <出力 .png>      # 机の木目。Blender は要らない
+python3 aboxx-props/source/gacha.py <出力フォルダ>         # ガチャの台 3 種とカプセル。Blender は要らない（numpy・Pillow と cc）
 ```
 
 - 使い方は各スクリプトの先頭、素材ごとの引数は `meta.json` の `generator.args` にあります。

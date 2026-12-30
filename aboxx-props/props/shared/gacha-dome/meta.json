@@ -1,0 +1,52 @@
+{
+  "name": "gacha-dome",
+  "title": "ガチャの台（まるカプセル）",
+  "kind": "gacha",
+  "rooms": [],
+  "slot": "gacha/single",
+  "created": "2026-12-30",
+  "generator": {
+    "script": "source/gacha.py",
+    "args": "<出力フォルダ> gacha-dome",
+    "sculta_shape": null,
+    "tool": "Python 3・numpy・Pillow と、陰の計算の C（source/kage.c）。Blender は使っていない",
+    "base_code": null,
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 6170,
+  "images": {
+    "albedo": "512x512",
+    "ao-roughness-metallic": "512x512"
+  },
+  "parts": [
+    "Body",
+    "Knob",
+    "Daishi",
+    "Capsules",
+    "Base",
+    "Dome"
+  ],
+  "files": {
+    "gacha-dome.glb": 293748,
+    "gacha-dome_albedo.png": 2132,
+    "gacha-dome_ao-roughness-metallic.png": 106162
+  },
+  "bytes": 402042,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [
+    "assets/props/gacha-dome.glb",
+    "assets/props/gacha-dome_albedo.png",
+    "assets/props/gacha-dome_ao-roughness-metallic.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own",
+  "note": "1 台で置く。Dome には透明の材質を貼る。Daishi・Glass・Dome は使う側で材質を貼る。使い方は GACHA.md",
+  "clips": [
+    "roll",
+    "turn"
+  ]
+}

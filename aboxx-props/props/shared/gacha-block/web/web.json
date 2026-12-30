@@ -1,0 +1,70 @@
+{
+ "source": "df5df5cebf7ff6127db192cfc7f448ef04d733755c832c2c8f268fa8554261c4",
+ "form": "pbr",
+ "triangles": 3505,
+ "texture": "512x512",
+ "parts": [
+  {
+   "name": "",
+   "size": [
+    0.735,
+    0.56,
+    0.465
+   ]
+  }
+ ],
+ "view": [
+  32,
+  13
+ ],
+ "ground": true,
+ "tone": "a1adc8",
+ "skins": [
+  "",
+  "gacha-block-hakaba",
+  "gacha-block-junkfood",
+  "gacha-block-kodai",
+  "gacha-block-kyoryu-fantasy",
+  "gacha-block-micro",
+  "gacha-block-mijika",
+  "gacha-block-mizube-mushi",
+  "gacha-block-mori",
+  "gacha-block-norimono-omocha",
+  "gacha-block-poison",
+  "gacha-block-punk",
+  "gacha-block-savanna",
+  "gacha-block-shinkai",
+  "gacha-block-shinobi",
+  "gacha-block-tori",
+  "gacha-block-uchu",
+  "gacha-block-yokai",
+  "gacha-block-yuenchi"
+ ],
+ "maps": [
+  "arm"
+ ],
+ "files": [
+  "albedo-gacha-block-hakaba.webp",
+  "albedo-gacha-block-junkfood.webp",
+  "albedo-gacha-block-kodai.webp",
+  "albedo-gacha-block-kyoryu-fantasy.webp",
+  "albedo-gacha-block-micro.webp",
+  "albedo-gacha-block-mijika.webp",
+  "albedo-gacha-block-mizube-mushi.webp",
+  "albedo-gacha-block-mori.webp",
+  "albedo-gacha-block-norimono-omocha.webp",
+  "albedo-gacha-block-poison.webp",
+  "albedo-gacha-block-punk.webp",
+  "albedo-gacha-block-savanna.webp",
+  "albedo-gacha-block-shinkai.webp",
+  "albedo-gacha-block-shinobi.webp",
+  "albedo-gacha-block-tori.webp",
+  "albedo-gacha-block-uchu.webp",
+  "albedo-gacha-block-yokai.webp",
+  "albedo-gacha-block-yuenchi.webp",
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "thumb.webp"
+ ]
+}

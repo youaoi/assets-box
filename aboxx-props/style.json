@@ -2,12 +2,13 @@
   "name": "aboxx-props",
   "summary": "丸みのあるおもちゃ調・疑似 3D・512px 前後の焼き込み PBR。1 素材 = glb 1 つ・材質 1 つ・画像は焼き込みの PNG",
   "license": {"spdx": "CC-BY-SA-4.0", "author": "youaoi", "attribution_required": true, "values": "license.json"},
-  "kinds": ["furniture", "lamp", "rug", "wall-art", "shelf-frame", "fitting", "texture"],
+  "kinds": ["furniture", "lamp", "rug", "wall-art", "shelf-frame", "fitting", "gacha", "texture"],
   "web": "../tools/web_props.py",
   "web_parts": {
-    "hide": ["Handle", "Shine"],
-    "at": {"Casing": [0, 0, 0], "Leaf": [0, 0, 0], "Frame": [2.5, 2.35, 0], "Mirror": [2.5, 0, 0.1]},
-    "with": {"Leaf": "Casing"},
+    "hide": ["Handle", "Shine", "Daishi", "Glass", "Dome"],
+    "at": {"Casing": [0, 0, 0], "Leaf": [0, 0, 0], "Frame": [2.5, 2.35, 0], "Mirror": [2.5, 0, 0.1],
+           "Body": [0, 0, 0], "Knob": [0, 0, 0], "Capsules": [0, 0, 0], "Base": [0, 0, 0], "Lid": [0, 0, 0], "Lower": [0, 0, 0], "Upper": [0, 0, 0]},
+    "with": {"Leaf": "Casing", "Knob": "Body", "Capsules": "Body", "Base": "Body", "Lid": "Body", "Upper": "Lower"},
     "names": {"Casing": "扉", "Frame": "額", "Mirror": "鏡"}
   },
   "limits": {
@@ -18,6 +19,7 @@
     "materials": 1,
     "skins": 0,
     "animations": 0,
+    "animations_only_for": {"gacha-block": ["roll", "turn"], "gacha-window": ["roll", "turn"], "gacha-dome": ["roll", "turn"]},
     "extensions_used": []
   },
   "images": {
