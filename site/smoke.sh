@@ -112,6 +112,8 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
 (async () => {
   for (const id of ['gacha-block', 'gacha-window', 'gacha-dome']) {
     await new Promise(r => { f.onload = r; f.src = './items/' + id + '/'; });
+    // この確認は時計を早回しにするので、画面の描き直しを待つ動きも、同じ時計で進める
+    f.contentWindow.requestAnimationFrame = g => f.contentWindow.setTimeout(() => g(f.contentWindow.performance.now()), 16);
     const d = f.contentDocument, until = async t => { for (let i = 0; i < 100 && !t(); i++) await wait(100); return t(); };
     const b = d.getElementById('mawasu'), cap = d.getElementById('cap'), end = () => cap.textContent === 'カプセルが出ました' && !b.hasAttribute('aria-disabled');
     if (!await until(() => d.getElementById('stage').dataset.state === 'ready') || !b || b.hidden || b.disabled) { bad.push(id + ' 始まらない'); continue; }
@@ -120,7 +122,7 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
     if (b.getAttribute('aria-disabled') !== 'true') bad.push(id + ' 押しても動かない');
     const to = d.querySelector('#ver [aria-pressed=false]'); to.click();
     if (!await until(() => !b.hasAttribute('aria-disabled')) || to.getAttribute('aria-pressed') !== 'true') bad.push(id + ' 途中の貼り替え');
-    b.click(); if (!await until(end)) bad.push(id + ' 2 回目');
+    b.click(); if (!await until(end)) bad.push(id + ' 2 回目（' + cap.textContent + '）');
   }
   document.body.dataset.sp = bad.length ? 'NG ' + bad.join('、') : 'まわすよし';
 })();
