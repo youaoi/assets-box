@@ -256,7 +256,7 @@ function measure() {
 
 // ---- 動き ----
 const press = (sel, on) => all(sel + ' button').forEach(b => b.setAttribute('aria-pressed', on(b)));
-function rest() { cancelAnimationFrame(raf); now = null; turned = 0; stand = pose(model, model.clips.stand, 0, P, N); home = view = frame(stand, P); press('#moves', () => false); draw(); }
+function rest() { cancelAnimationFrame(raf); now = null; turned = 0; stand = pose(model, model.clips.stand, 0, P, N); home = view = frame(stand, P); if (D.capsule) home.lo -= (home.hi - home.lo) * .14; press('#moves', () => false); draw(); }
 function play(k) {
   const clip = model.clips[k];
   if (!clip) return;

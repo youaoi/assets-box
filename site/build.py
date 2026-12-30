@@ -442,7 +442,7 @@ def item_page(cfg, t, items, shelf, words, v, base):
         back, link = f'<a href="{up}botsu/">ボツのカタログ</a>', f'{up}botsu/?theme={t["group"]}'
     rooms = "".join(f'<a href="{up}?style={t["style"]}&amp;q={quote(r)}">{esc(r)}の部屋</a>' for r in t["rooms"])
     if data:
-        stage = f"""<div class="stage" id="stage"><img class="poster" src="thumb.webp{q}" alt="{esc(t["title"])}" width="480" height="480">
+        stage = f"""<div class="stage{" gacha" if t.get("capsule") else ""}" id="stage"><img class="poster" src="thumb.webp{q}" alt="{esc(t["title"])}" width="480" height="480">
 <canvas id="cv" tabindex="0" role="img" aria-label="{esc(t["title"])}の3D。矢印キーで回し、＋と−のキーで拡大と縮小ができます"></canvas>
 {'<p class="ruler" id="ruler" aria-hidden="true" hidden><i></i><span></span></p>' if t["unit"] else ""}
 <p class="cap" id="cap" role="status">3Dを読み込んでいます</p>

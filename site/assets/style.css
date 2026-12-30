@@ -102,8 +102,9 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .play:empty { display: none; }
 .cap { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 14px; pointer-events: none; padding: 0 12px; }
 .zoom { position: absolute; top: 12px; right: 12px; display: grid; gap: 6px; }
-.turn { position: absolute; right: 12px; bottom: 40px; min-height: 52px; padding: 4px 22px; font-size: 18px; font-weight: 800; background: var(--on); border-color: var(--on); color: var(--on-ink); }
+.turn { position: absolute; right: 12px; bottom: 12px; min-height: 52px; padding: 4px 22px; font-size: 18px; font-weight: 800; background: var(--on); border-color: var(--on); color: var(--on-ink); }
 .turn[aria-disabled=true] { opacity: .55; cursor: default; }
+.gacha .cap { right: 128px; bottom: 24px; padding: 0 0 0 16px; text-align: left; }
 .zoom button { width: 48px; padding: 0; font-size: 15px; }
 .panel { padding-bottom: 24px; max-width: 620px; }
 .panel section { padding-top: 24px; }
@@ -184,6 +185,7 @@ summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
   .sheet { position: static; padding: 0 16px; }
   .sheet img { border-radius: 14px; }
   .stage { top: 0; height: 46vh; min-height: 280px; border-radius: 0; z-index: 1; }
+  .stage.gacha { height: 52vh; }
   .poster { padding: 0; }
   .panel { padding: 18px 16px 8px; max-width: none; }
   .cap { bottom: 6px; font-size: 13px; }
