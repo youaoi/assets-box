@@ -118,3 +118,26 @@ ok = z.testzip() is None and z.namelist() == ["a/台紙.txt", "a/b/0.bin", "a/ka
 print("zip のまとめ方", "よし" if ok else "NG")
 sys.exit(not ok)
 P
+
+# コピーのボタン: どの種類のページでも、押すと枠の文がそのまま写り、押しやすい大きさで、文字に重ならない
+cat > "$site/_sp_copy.html" <<'HTML'
+<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;width:390px;height:844px}</style><iframe></iframe><script>
+const f = document.querySelector('iframe'), wait = t => new Promise(r => setTimeout(r, t)), bad = []; let n = 0;
+(async () => {
+  for (const p of ['./', './botsu/', './items/bear/', './items/cpu_robot/', './items/zataku-table/', './items/toy-tile-tray/', './gacha/shinobi/', './botsu/shinobi_karakuri/']) {
+    await new Promise(r => { f.onload = r; f.src = p; }); await wait(400);
+    const w = f.contentWindow, d = w.document; let got;
+    Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async t => { got = t; } } });
+    d.querySelectorAll('details').forEach(e => { e.open = true; });
+    const all = [...d.querySelectorAll('[data-copy]')]; if (!all.length) bad.push(p + ' ボタンがない');
+    for (const b of all) {
+      const pre = d.getElementById(b.dataset.copy); b.click(); await wait(50); n++;
+      const r = b.getBoundingClientRect(), q = pre.getBoundingClientRect();
+      if (got !== pre.textContent || /&(amp|quot|lt|gt);/.test(got) || (b.dataset.copy === 'cli' && got.split('\n').length !== 2) || b.textContent !== 'コピーしました' || r.height < 44 || r.right > 390 || r.bottom > q.top + 1) bad.push(p + b.dataset.copy);
+    }
+  }
+  document.body.dataset.sp = bad.length ? 'NG ' + bad.join('、') : 'コピーよし（' + n + 'か所）';
+})();
+</script>
+HTML
+s=$(chrome --virtual-time-budget=60000 --dump-dom "$u/_sp_copy.html" | grep -o 'data-sp="[^"]*"' || true); echo "コピー: $s"; case "$s" in *コピーよし*) ;; *) exit 1;; esac
