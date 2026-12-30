@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """仕上がりの絵: 斜め48度。通常版 tsujo、作家性版 sakka。 python kensa/shot.py フォルダ id…"""
 import sys
 import bpy, math, numpy as np; from mathutils import Vector; from PIL import Image

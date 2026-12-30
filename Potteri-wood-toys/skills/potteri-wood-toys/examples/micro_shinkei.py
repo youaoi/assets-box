@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 神経細胞: 骨タイプ stand。顔レベル3。枝分かれした髪（樹状突起）の頭、玉をつないだ胴（さや）、根っこのような足先
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

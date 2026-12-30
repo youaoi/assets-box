@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ロケットだき虫。寄生体レベル5、ロケットレベル2。骨タイプ stand（ロケットは床、だきつく寄生体が頭、前の触手が腕）
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

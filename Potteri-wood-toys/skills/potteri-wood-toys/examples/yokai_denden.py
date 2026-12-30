@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # でんでん太鼓の妖怪。太鼓レベル0（真円）。骨タイプ stand。ひもと玉が腕。破れた皮につぎあて、下がり目
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

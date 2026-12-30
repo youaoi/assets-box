@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ヒヨコ。顔レベル3、体レベル4。骨タイプ stand（翼＝腕）。大きい頭の丸いひな。白木の卵のからをはいて、足だけ出す
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

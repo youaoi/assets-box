@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # シマウマ。顔レベル3、体レベル5。骨タイプ quad（4足）。白木の体に墨色の太い縞、縞の入った立つたてがみ、墨色の鼻先
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

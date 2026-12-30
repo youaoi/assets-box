@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """できている GLB を同じカメラと光で描く(色替えの確認用)。 python scripts/preview.py bear_blue.glb 出力の名前"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from potteri import *

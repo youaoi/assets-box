@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 観覧車: 骨タイプ round のかたい動き。輪とゴンドラが頭の骨で、首をかしげる代わりに輪が回る。目は軸の丸い顔。ゴンドラが1つ落ちて、1つは外れかけ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """おもちゃに人間と同じリグ（Godot の SkeletonProfileHumanoid と同じ骨の名前・親子・軸）を付ける。
 potteri の t.build(out, bones=骨タイプ, joints=…, bind=…) から呼ばれる。
 骨の座標はおもちゃと同じ（正面 -Y・右の手＝画面の左 -X・上 +Z）。左手側（+X）だけ書けば右は自動で対称になる。

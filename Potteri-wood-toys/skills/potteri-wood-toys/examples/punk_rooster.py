@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # モヒカンのニワトリ（ボーカル）。顔レベル3、体レベル5。骨タイプ stand（翼＝腕）。赤いとげのとさか、革ベスト、鋲の首輪、厚底ブーツ
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")]
 from punk_parts import *

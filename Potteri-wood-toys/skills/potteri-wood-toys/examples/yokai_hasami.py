@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 古ばさみの妖怪。レベル0（金物）。骨タイプ stand（刃が足）。持ち手の輪がぎょろ目のめがね、留め金が鼻
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

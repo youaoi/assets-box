@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 乗っとられた宇宙服。ヘルメットレベル3、体レベル5。骨タイプ stand。窓いっぱいの一つ目、そで口と頭から出る触手
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

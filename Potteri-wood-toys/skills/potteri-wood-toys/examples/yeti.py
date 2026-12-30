@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # イエティ。顔レベル3、体レベル5。骨タイプ stand。白い毛の大きな体、ぎざぎざの毛並み、青い顔と手足、長く太い腕、短い白木の角
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

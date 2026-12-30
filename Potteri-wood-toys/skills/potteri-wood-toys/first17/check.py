@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """出来た GLB の検査（bpy 不要）: 動き15個・最初と最後が休めの姿勢・床より下に出ない・急に飛ばない・三角形の数。元 GLB と形、UV、絵が同じか"""
 import json, struct, sys, numpy as np, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))

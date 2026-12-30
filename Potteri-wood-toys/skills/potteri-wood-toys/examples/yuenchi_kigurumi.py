@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 着ぐるみのうさぎ: 骨タイプ stand。体レベル5。うさぎの頭を脱いで小脇に抱え、首の穴から小さな中の人（黄色い子）がのぞく。頭は片耳が折れ、片目が×
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

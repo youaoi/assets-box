@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # オウム。顔レベル3、体レベル5。骨タイプ bird_perch。赤い体、白木の顔、大きなかぎ形のくちばし、冠羽、三色の翼、枝の下まで下がる長い尾
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

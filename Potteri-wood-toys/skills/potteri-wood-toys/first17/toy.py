@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 木のおもちゃ（はじめの17体）。正面 -Y、上 +Z、足元 z=0
 import bpy,bmesh,math,sys,os
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.join(HERE,'..','scripts')]

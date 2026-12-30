@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ベニテングタケ: 骨タイプ stand。体レベル5、かさレベル3。大きな赤いかさに白木のいぼ模様。顔は柄に付き、かさが頭の骨（お辞儀で帽子のように傾く）
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

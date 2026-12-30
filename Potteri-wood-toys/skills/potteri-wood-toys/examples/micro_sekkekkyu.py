@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 赤血球: 骨タイプ stand。硬くもちっとした円盤（真ん中がへこむ）が、水色の酸素の玉を右手で運ぶ。首がないのでまっすぐ
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """自作の家具: cc0-props（CC0。8ff0085）の形づくり craft_lib と材質 pbr_materials を使い、焼き込みと GLB 書き出しは自前で行う。
 使い方: 素材集（8ff008500de2a44dc28acbfc744adc57cdae3e16 の版）は vendor/cc0-props/ に写してある（無改変。vendor/cc0-props/README.md）。
   環境変数 CC0_PROPS_SRC があればその場所（pipeline/ を持つ dir）を使い、無ければ vendor/cc0-props を使う。

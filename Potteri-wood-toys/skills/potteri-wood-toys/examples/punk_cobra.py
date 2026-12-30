@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 鋲ベルトのコブラ（マネージャー）。顔レベル3。骨タイプ round（手足なし、首はまっすぐ）。とぐろに革の鋲ベルト3本、広げた首、紫のとげ髪
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")]
 from punk_parts import *

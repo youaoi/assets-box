@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 円盤ヤドカリ。体レベル3、円盤はろくろ挽き。骨タイプ stand（はさみ＝腕、足は床、円盤は背中）。空飛ぶ円盤を殻にする
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # リーゼントのピザ: 骨タイプ stand。具の面レベル0の厚い三角。太い耳（ふち）が前へせり出したリーゼントで、目に少しかぶさる。チーズがあごから垂れる
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

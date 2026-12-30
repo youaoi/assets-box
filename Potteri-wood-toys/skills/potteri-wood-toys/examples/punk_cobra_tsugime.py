@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """コブラのとぐろの継ぎ目に出る、細いぎざぎざの黒い線を消す（numpy と pillow だけ。bpy は不要）。punk_cobra.py が書き出しの最後に呼ぶ。
 原因: とぐろの下の段と上の段は、背中側で同じ道すじの管の端が重なっている。面がほぼ同じ所にあるので、互いの影が、交わる所に細い線で焼ける（shinkai_ryugu_kasanari.py の2つめの原因と同じ）。
 直し方: 継ぎ目の近くで、相手の管の面とほぼ同じ所（TIKA より近い）か、その中に隠れている画素の陰だけを、すぐ隣の、離れた所の明るさから塗り直す。

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """座布団。引数: <出力の .glb> <色の名前（COLORS）>。ふくらんだ綿入り・縁の縫い目・中央のとじ・四隅の房"""
 import sys, os, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

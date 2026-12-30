@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # カモ（マガモのオス）。顔レベル3、体レベル5。骨タイプ stand（翼＝腕）。緑の頭、白木の首輪、茶色の胸、平たい黄色のくちばし、青い差し色の翼、くるんと巻いた尾
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ゴーカート（バンパーカー）: 骨タイプ car のかたい動き。車体レベル2。ライトが目。片方のライトが飛び出し、集電の棒がぐにゃりと曲がる
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

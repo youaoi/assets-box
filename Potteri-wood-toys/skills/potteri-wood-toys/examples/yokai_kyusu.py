@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 急須の付喪神。体レベル5。骨タイプ stand（腕なし）。注ぎ口が鼻、持ち手がしっぽ、ふたが帽子。半分閉じた目で、ふきげん
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 乗っとられた人工衛星。箱レベル2。骨タイプ stand（太陽電池の板＝腕、触手＝足、皿形アンテナ＝頭）。箱の窓から一つ目
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

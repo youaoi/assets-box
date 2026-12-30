@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 青銅の仮面。顔レベル2、体レベル5。骨タイプ stand（硬い動き）。飛び出した筒の目、翼のような大耳、にんまり口、金の額かざり
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ハイエナ: 骨タイプ quad（4足）。顔レベル3、体レベル5。前が高く後ろが低い背中、丸い耳、こげ茶の鼻先とたてがみ、体のぶち
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

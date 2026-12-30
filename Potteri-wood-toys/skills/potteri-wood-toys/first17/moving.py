@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """動いている間の検査（全部の動き、全コマ）: 目が体に埋まる／離れるか、車輪が真円のままか、羽根が機体に当たるか。python moving.py x.glb…  （toys.py が書く x.lab.json を使う）"""
 import bpy, sys, json, os, numpy as np
 from mathutils import Vector

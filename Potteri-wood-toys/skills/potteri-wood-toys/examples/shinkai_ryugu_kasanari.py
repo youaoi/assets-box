@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """リュウグウノツカイの絵の重なりを直す（numpy と pillow だけ。bpy は不要）。shinkai_ryugu.py が書き出しの最後に呼ぶ。
 原因: とぐろは1本の管が2重に巻いているので、自動の展開では、上の段と下の段が絵の同じ場所に重なる。後から焼いた段の絵が、もう片方の段にも出る。
 もう1つ、とぐろの終わりと胴の始まりは同じ道すじの管で、面がほぼ同じ所にある。互いの影が、交わる所に細いぎざぎざの線で焼けていた。

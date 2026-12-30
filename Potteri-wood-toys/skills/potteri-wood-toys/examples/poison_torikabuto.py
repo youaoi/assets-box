@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # トリカブト: 骨タイプ stand（すその広い花びら＝胴、葉＝腕、かぶと形の花＝頭。足はない）。顔レベル3、体レベル5。紫のずきんを深くかぶった、花の修道士
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # シーツおばけ。レベル5。骨タイプ stand。だれかの寝具のシーツをかぶり、舌をぺろっと出す。頭の先はくるんと曲がり、すそから赤い靴が見える
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # マンドラゴラ: 骨タイプ stand。顔レベル3、体レベル5。二またの根が手足、頭に広い葉と紫の花。根のしわは塗り分け
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

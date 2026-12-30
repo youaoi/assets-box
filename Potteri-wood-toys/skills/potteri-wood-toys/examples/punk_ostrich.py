@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # とげ髪のダチョウ（キーボード）。顔レベル3、体レベル5。骨タイプ stand（翼＝腕）。長い首の先に、放射状に立てた黄緑のとげ髪。首に鋲のチョーカー、革ブーツ
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")]
 from punk_parts import *

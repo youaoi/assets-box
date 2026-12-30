@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ドラゴンコースター: 骨タイプ car。先頭車両の竜。顔レベル3、車体レベル2。片方の角が折れて木口が見え、後ろの車輪が1つだけ別の大きさ、背びれが1枚抜けている
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

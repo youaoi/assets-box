@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 鋲だらけのヤマアラシ（ギターテク）。骨タイプ quad。顔レベル3、体レベル5。背中一面の革色のとげは先だけ銀、鼻先は白木
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")]
 from punk_parts import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 古テレビの付喪神。箱レベル2（硬い）。骨タイプ stand。画面に、片目をつぶった顔が映る。曲がったアンテナが頭の骨で動く
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

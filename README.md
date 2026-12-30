@@ -95,6 +95,7 @@ https://github.com/youaoi/assets-box
 ### ライセンスの範囲
 
 - CC BY-SA 4.0 なのは、上の表の 4 つのフォルダです。素材のほか、中のスクリプト、文書、木のおもちゃのスキルで作った物にも付きます。くわしい説明は、各フォルダの `CREDITS.md` にあります（[木のおもちゃ](Potteri-wood-toys/CREDITS.md)、[軽い木のおもちゃ](Potteri-wood-toys-lite/CREDITS.md)、[家具と小物](aboxx-props/CREDITS.md)、[ゲームの素材](aboxx-game-kits/CREDITS.md)）。
+- Blender を動かすスクリプトだけは、GPL-3.0-or-later も選べます（ファイルの先頭に書いてあります）。
 - **ほかの人の物が 1 か所だけあります。** [`aboxx-props/source/vendor/cc0-props/`](aboxx-props/source/vendor/cc0-props/) のコード 2 本は、nayuengin さんの [CC0 PROPS](https://github.com/nayuengin/cc0-props) の写しで、CC0 1.0 のままです。家具と小物、ゲームの素材の土台に使いました。
 - 4 つのフォルダの外（`tools/`、`site/` など）には、利用の許諾を出していません。
 

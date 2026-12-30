@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ソーダのゾウ: 骨タイプ quad。倒れたカップが胴、ドームのふたが顔（レベル3）、曲がるストローが鼻、レモンの輪切りが耳
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # イモムシ: 骨タイプ stand（起こした前半分が胴と頭、小さい前足が腕。床の節は腰の骨、最後の節はしっぽの骨）。顔レベル3、節レベル3
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

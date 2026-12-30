@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # パンダカー（またがって乗る電動パンダ）: 骨タイプ car。顔レベル3、体レベル5。足の下に小さな車輪、首にハンドル、背中に鞍、わき腹に硬貨を入れる箱。片目のまわりの塗りがはげている
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

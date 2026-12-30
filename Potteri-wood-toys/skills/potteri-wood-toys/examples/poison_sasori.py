@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # サソリ: 骨タイプ stand（はさみ＝腕、足6本は床、しっぽは Tail）。頭レベル3、体レベル5。頭の上まで反り返った玉つなぎのしっぽ、橙の毒針、丸いはさみ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

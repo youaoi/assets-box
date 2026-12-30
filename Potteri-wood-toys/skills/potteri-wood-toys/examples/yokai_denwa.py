@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 黒電話の付喪神。胴レベル2（硬い）。骨タイプ stand（腕なし）。ダイヤルのまん中が一つ目、受話器が垂れ耳の頭、コードがしっぽ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

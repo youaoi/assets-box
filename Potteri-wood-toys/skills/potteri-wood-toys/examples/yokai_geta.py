@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 化け下駄。板はレベル0の角丸。骨タイプ quad（2枚の歯を左右に分けて4本の足にする）。鼻緒の前にカエルのような目が2つ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

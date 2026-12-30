@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ヤドクガエル: 骨タイプ quad。顔レベル3、体レベル5。青い体に黒いぶち、上に飛び出た目、大きい後ろ足、指先の丸い足
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

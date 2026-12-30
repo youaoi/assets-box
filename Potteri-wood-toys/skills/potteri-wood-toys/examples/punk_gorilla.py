@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 鋲リストバンドのゴリラ（用心棒）。顔レベル3、体レベル5。骨タイプ stand。床まで届く太い腕、だいだい色の角刈り、鋲の並ぶたすき、銀の鼻輪
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")]
 from punk_parts import *

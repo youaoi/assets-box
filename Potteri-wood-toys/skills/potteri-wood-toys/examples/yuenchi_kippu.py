@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # きっぷ売り場: 骨タイプ round のかたい動き。小屋レベル2。窓口からのびた舌のようなきっぷ、片目だけ閉じた眠そうな顔、しましまの傾いた屋根、折れた旗
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

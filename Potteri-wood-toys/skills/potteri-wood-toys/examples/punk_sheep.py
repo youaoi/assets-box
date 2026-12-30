@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 黒い巻き毛のヒツジ（ベース）。骨タイプ quad。顔レベル3、体レベル5。もこもこの黒い毛、桃色の前髪、うず巻きの角、銀の鼻輪、革ブーツ
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")]
 from punk_parts import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """遊園地と古代の神像の、書き出したあとの手入れ（numpy と pillow だけ。bpy は不要）。各 examples/<id>.py が書き出しの最後に呼ぶ。
 使い方: python examples/yuenchi_kodai_teire.py <出力フォルダ> <id>   … 8ファイル（GLB・base・zone・iro の2版）のうち、GLB・base・zone を書き換える。4コアで1分ほど（カエルは5分ほど）
 直す物（体ごとの決まりは、下の TEIRE）:

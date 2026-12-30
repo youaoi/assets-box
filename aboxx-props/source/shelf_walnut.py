@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """既存 4 部屋（ポーセリン・アッシュ・セージ・チャコール）の「遊ぶ」の棚の枠（本体の計画 §12）。胡桃の本棚。台は引き出し 3 つに真鍮のつまみ（まん中のつまみは、TOP の「遊ぶ」の札に隠れる割り）。
 使い方: CC0_PROPS_SRC=<素材集の版 8ff0085> blender -b --factory-startup -P shelf_walnut.py -- <出力フォルダ>
 寸法は TopRoom の棚と同じ（幅 2.9・高さ 2.55・奥行き 0.44、棚板 0.46／1.2／1.94。箱の並びと寄りの動きがこの寸法に依る）。背板と箱はアプリ側が置く。天板の面は 2.65（本の置き場）"""

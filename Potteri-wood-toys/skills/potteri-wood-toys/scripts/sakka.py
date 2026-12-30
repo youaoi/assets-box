@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """作家性版（作家の手跡）の部品。どれも絵だけを変え、形は変えない。塗りの端や継ぎ目は、部品のローカル座標 p(N,3) を受ける関数で表す"""
 import numpy as np
 from potteri import _h, noise, color

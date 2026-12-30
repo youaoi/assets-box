@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """軽いモデルの絵の1画素ごとに、位置・部品・向きを求める（絵の並びは変えない）"""
 import bpy,numpy as np,sys,os
 from scipy.ndimage import distance_transform_edt as D

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """ランタンの部屋（中国・茶館）の家具。使い方: blender -b --factory-startup -P lantern.py -- <出力フォルダ> [名前,...]（環境変数 CC0_PROPS_SRC。propkit.py の説明）"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

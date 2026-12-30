@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # キツネ: 骨タイプ quad（4足）。顔レベル3、体レベル5。とがり気味の鼻先、白いほお、先の黒い大きな耳、こげ茶の足、先の白い太いしっぽ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

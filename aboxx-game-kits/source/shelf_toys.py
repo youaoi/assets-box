@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """「遊ぶ」棚のモデルの試作（本体の計画）。A = 形はほぼ今のまま、質感だけ／B = 木の台・枠まで付ける。見た目と、画像の大きさの見比べ用で、アプリの素材はまだ出していない。
 使い方: CC0_PROPS_SRC=<素材集の版 8ff0085> blender -b --factory-startup -P shelf_toys.py -- <出力フォルダ> shot|furniture <絵柄のフォルダ> [assets/props]
         同 -- <出力フォルダ> bake stand:512（tray・reversi・peg、512・1024）／同 -- <出力フォルダ> sizes

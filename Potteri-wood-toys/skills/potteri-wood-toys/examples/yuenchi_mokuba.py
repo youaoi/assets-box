@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # メリーゴーラウンドの馬: 骨タイプ quad（4足）。顔レベル3、体レベル5。片目が取れて木のふたに×印、傾いたねじり棒、1本だけ付け替えた白木の足
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ミトコンドリア: 骨タイプ stand。体レベル2。エネルギー工場なので、力こぶのポーズ。お腹の窓に、ひだひだの内側が見える。首がないのでまっすぐ
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

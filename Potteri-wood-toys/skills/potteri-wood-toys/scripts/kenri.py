@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """生成物に、著者名とライセンスを付ける。numpy も bpy も要らない。値は、このスキルの license.json だけに書く。
 GLB: asset.copyright と asset.extras.license ／ _iro.json: license ／ フォルダ: <名前>_CREDITS.txt
 t.build と build17.py が自動で呼ぶ。後から付け直すとき: python kenri.py <フォルダ> <名前>…

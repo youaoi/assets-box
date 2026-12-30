@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ダイオウグソクムシ: 骨タイプ quad。顔レベル3。重なる殻5枚、白木の縁、ななめ前を向く大きい目、短い足、扇の尾
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

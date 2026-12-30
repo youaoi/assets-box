@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # がいこつ。顔レベル3、体は積み輪。骨タイプ stand。大きな頭、輪を重ねたあばら、頭のてっぺんに咲いた赤い花
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

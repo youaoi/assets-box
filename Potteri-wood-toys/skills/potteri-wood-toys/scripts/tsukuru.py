@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """短い設計データ（JSON）から、おもちゃを一気に作る。骨・動き・焼き込み・黒い影の直し・機械の検査・作家性まで、途中で止まらない。書き方は references/sekkei.md。
 使い方: python scripts/tsukuru.py <設計.json>… -o <出力フォルダ> [--dake id,id…]      通常版を作り、機械で調べ、残った体を 1 枚に並べる
         python scripts/tsukuru.py <設計.json>… -o <出力フォルダ> --sakka [id,id…]                      合格した体に作家性を足し、1 枚に並べる（id を省くと、機械の検査に残った全部）

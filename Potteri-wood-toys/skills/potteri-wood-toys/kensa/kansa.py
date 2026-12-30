@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """監査の道具（numpy と Pillow だけ。Blender は要らない）。基準は references/kansa.md。設計データから作るときは scripts/tsukuru.py が自動で呼ぶ。
 使い方: python kensa/kansa.py <段階> <おもちゃのファイルがあるフォルダ> <id>… [--toys <Potteri-wood-toys/toys>] [--out <絵の置き場>]
   段階  katachi … 形だけ。1 体 数秒

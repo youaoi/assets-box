@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """Potteri-wood-toys の色替え。numpy と pillow だけで動く（bpy は不要）。
 
 絵を2枚に分ける。

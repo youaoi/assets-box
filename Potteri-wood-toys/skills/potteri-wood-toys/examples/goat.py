@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ヤギ: 骨タイプ quad（4足）。顔レベル3、体レベル5。白い毛、後ろへ反った角、あごひげ、横に垂れた耳、短く立ったしっぽ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

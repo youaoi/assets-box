@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # クマムシ: 骨タイプ quad（いちばん前の対＝前足、いちばん後ろの対＝後ろ足、真ん中の2対は床に残す）。顔レベル3、体レベル5。ふくらんだ節が4つ、短い足8本、筒の口
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

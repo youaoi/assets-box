@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 三つ首の番犬。顔レベル3、体レベル5。骨タイプ quad。まん中は起きていて、左の首は居眠り中。黄色い首輪に骨の札、まゆの点で目が四つに見える
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

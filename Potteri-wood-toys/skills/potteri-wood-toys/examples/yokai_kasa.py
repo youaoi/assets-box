@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # からかさお化け。体レベル5。骨タイプ stand（足は1本で Hips）。すぼめた傘に大きな一つ目、べろ、一本足に下駄。白い輪は蛇の目、四角はつぎあて
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

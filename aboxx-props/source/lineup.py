@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """並べて撮る。引数: <出力 png> <幅> <高さ> <カメラ x,y,z> <注視 x,y,z> <glb:x:y:yaw> ..."""
 import bpy, sys, math
 from mathutils import Vector

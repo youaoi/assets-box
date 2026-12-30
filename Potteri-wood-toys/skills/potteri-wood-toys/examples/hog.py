@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # イノシシ: 骨タイプ quad（4足）。顔レベル3、体レベル5。前へ出た鼻、白い牙、頭から背中へ続くこげ茶のたてがみ、立った小さい耳
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """コタツ（胡桃の天板・綿入りの布団）。引数: <出力の .glb> <kotatsu.sculta から出した .glb> <布団の色の名前>
 布団は、角の丸い四角を外へ広げながら床まで垂らし、角と辺に折れ山、全体に縫い目の升のふくらみを付ける"""
 import sys, os, math, time

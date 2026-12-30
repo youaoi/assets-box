@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """17体の骨タイプ・付け根・部品の割り当て。python toys.py 出力先 入力…  （<id>.blend か <id>.glb）
 bind の値: '骨' / 'Left…'（x<0 の頂点は Right…）/ ('z'|'y', 骨A, 骨B, a, b) 座標 a→b で A から B へなめらかに / {骨: 重み}"""
 import bpy, sys, os, json

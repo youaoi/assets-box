@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """CPU ロボットの強さ4種類（簡単、普通、強い、最強）。形と UV は cpu_robot と同じで、絵だけが違う。
 python cpu_robot_tsuyosa.py <出力フォルダ> kantan|futsuu|tsuyoi|saikyou"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """部屋ごとの扉・扉の枠・額の縁・全身鏡（TOP の部屋。計画は 本体の計画）。1 部屋分を 1 つの GLB・1 枚の絵にまとめる（描く回数と画像を増やさない）。
 使い方: blender -b --factory-startup -P fit.py -- <出力フォルダ> [部屋[:焼くときの色の画像の辺],...]（環境変数 CC0_PROPS_SRC。propkit.py の説明）
 部品の名前と原点（TopRoom が名前で取り出す）:

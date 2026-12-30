@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ひとつ目ドーナツ: 骨タイプ stand。輪はレベル0、目玉は穴にはまった玉。目玉が頭の骨なので、見回すと穴の中で目だけが動く。右上はかじられた跡
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

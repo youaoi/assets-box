@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """全身鏡（枠を 2 本の柱で支える姿見）。引数: <出力の .glb> [<Sculta で作った形の .glb>]
 形は 2 通り: 引数 1 つ＝ここで Blender で作る／2 つ＝mirror.sculta から出した GLB を読む。材質・傾き・焼き込みは共通。
 寸法（m）は mirror.sculta と同じ: 枠 0.46×1.42・見付け 0.036・厚み 0.032／柱 0.03×0.034×1.0／足 0.42／軸の高さ 0.86"""

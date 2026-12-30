@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """おもちゃ 1 体の、Web 表示用の軽い版（web/ フォルダ）を作る。numpy と Pillow だけで動く（Blender もブラウザも要らない。1 体 1 秒ほど）。
 使い方: python3 scripts/web.py <素材のフォルダ>…        # 例 toys/mori/bear。元より新しければ何もしない（--force で作り直す）
 tools/init_toy.py と init_lite.py が、取り込みのときに自動で呼ぶ。元のファイルと同じコミットに入れる。

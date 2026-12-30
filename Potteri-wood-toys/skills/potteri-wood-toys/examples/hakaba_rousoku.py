@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # お供えのろうそく。レベル2。骨タイプ round。とけたろうがたれ、大きな炎が頭になる。目のある赤いろうそくと、取っ手つきの皿
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

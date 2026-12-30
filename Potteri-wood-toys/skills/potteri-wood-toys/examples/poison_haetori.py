@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ハエトリグサ: 骨タイプ stand（鉢＝腰、茎＝胴、葉＝腕、二枚貝のような口＝頭。足はない）。頭レベル2。大きく開いた赤い口、丸い歯、鉢植え
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 墓石。硬い体レベル2。骨タイプ stand の硬い動き。丸い頭の墓石に苔の帽子と双葉、額のひびと、読めない墓碑銘
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

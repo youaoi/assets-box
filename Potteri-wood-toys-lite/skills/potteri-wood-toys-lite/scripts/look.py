@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """GLB を並べて描く（確認用）。python look.py <出力.png> <見下ろす角度> <向き> <1体の px> a.glb b.glb …"""
 import math, os, sys
 import bpy

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """ゲーム（core/gfx/figure_pose.gd）と同じ名前・長さの動き。
 channels(名前, u, 硬い) が「頭をどれだけ下げる」などの共通の量を返し、drive(骨タイプ, …) が骨タイプごとの骨に割り当てる。
 角度は度。前へ＋、本人の左を向く＋、本人の左へ倒す＋。跳びは全高に対する割合。どの動きも休めの姿勢で始まり、終わる。"""

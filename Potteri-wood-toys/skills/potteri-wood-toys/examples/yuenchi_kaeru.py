@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # カエルのゴミ箱: 骨タイプ round。箱レベル2、ふたレベル3。大きく開いた口がごみの投入口で、ふた（頭の骨）がぱくぱく動く。片方の目玉が取れて、木口だけ残る
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

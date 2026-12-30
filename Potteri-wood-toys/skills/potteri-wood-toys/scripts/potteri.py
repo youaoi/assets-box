@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """Potteri-wood-toys: 木のおもちゃを作る共通エンジン。
 座標: 正面 -Y / 右 +X / 上 +Z / 足元 z=0。全高はおよそ 1.0。
 使い方は SKILL.md と examples/apple.py を参照。"""

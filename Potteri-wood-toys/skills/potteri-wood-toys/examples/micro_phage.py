@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # バクテリオファージ: 六角の頭（顔）、しま模様の筒、六本の折れた足。骨タイプ jelly（足＝腕と足の骨）。硬い殻なのでレベル0
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

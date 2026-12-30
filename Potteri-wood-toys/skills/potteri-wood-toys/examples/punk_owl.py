@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ドラムに乗るミミズク（ドラマー）。顔レベル3、体レベル5。骨タイプ bird_perch（枝のかわりに大太鼓）。目のまわりの白塗りと黒いくま取り、長い羽角、両手にばち
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")]
 from punk_parts import *

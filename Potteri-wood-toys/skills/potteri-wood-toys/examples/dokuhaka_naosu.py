@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """毒とお墓のおもちゃのうち4体の、形と焼き込みの乱れを直す（numpy と pillow だけ。bpy は不要）。各おもちゃのスクリプトが書き出しの最後に呼ぶ。
 hakaba_banken  首輪が、隠れた面を消す処理と三角形を減らす処理で裂け、正面から中が見えていた。16角のきれいな輪に置きかえる（上と下はふた）
 poison_kinoko  つばの下のふちに、細い三角の焼きむらが黒い点で出ていた。かさの中に隠れる柄の上だけ陰が付かず、かさが傾くと白い円に見えていた

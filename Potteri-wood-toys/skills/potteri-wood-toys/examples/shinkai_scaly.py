@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # スケーリーフット（鉄のうろこの巻貝）: 骨タイプ quad を使わず stand。レベル3。黒い巻貝、うろこの重なる足、のんきな顔
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

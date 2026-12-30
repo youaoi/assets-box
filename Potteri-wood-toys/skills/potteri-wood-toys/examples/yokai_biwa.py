@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 琵琶の付喪神。胴レベル7（しもぶくれの琵琶形）。骨タイプ stand。折れ曲がった首が頭。月形の穴を眠そうなまゆに見立てる
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # わく星くい虫。わく星レベル3、虫の顔レベル3。骨タイプ stand（わく星は床、虫の首が胸、虫の顔が頭）。輪のあるわく星から顔としっぽが出る
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

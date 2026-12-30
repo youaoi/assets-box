@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """できあがりの .blend を軽くし、絵3枚（元の色・base・zone）を新しい並びに焼き直す
 python light.py 名前 [三角形の上限]"""
 import bpy,bmesh,sys,os,json,math,shutil

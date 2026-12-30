@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ほうきの妖怪。頭レベル0。骨タイプ stand。逆立ちした古い座敷ぼうき。穂先がつんつん頭、柄が体。片方の目だけ大きい
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

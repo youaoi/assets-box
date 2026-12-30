@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 踊る埴輪。顔レベル3、体レベル5。骨タイプ stand（足なし）。筒の体、まん丸の穴の目と口、まが玉、片手を上げて片手を腰へ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 寝ぼけた死神。顔レベル3、体レベル7（すそ広がり）。骨タイプ stand。ずきんの先がナイトキャップのように垂れ、片目だけ閉じている。背中に三日月の刃の鎌をしょう
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

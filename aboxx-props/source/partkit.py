@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """新しい部屋 4 種（本体の計画）の家具で共通に使う形と、絵を直に描く面。propkit の上に載せる。単位 m、正面は Blender の -Y、上は +Z"""
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

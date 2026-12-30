@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """目が体の面より上に出ているか: 目の三角形の上の点で、体の面までの高さ（全高=1に対する %）を測る"""
 import bpy,sys,numpy as np; from mathutils import Vector; from mathutils.bvhtree import BVHTree
 d=sys.argv[1]

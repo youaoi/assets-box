@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 溶けかけのアイス: 骨タイプ round（腕と足なし）。玉のレベル5。さかさに落ちてコーンが帽子。顔が溶けて、目の高さが左右でずれている
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

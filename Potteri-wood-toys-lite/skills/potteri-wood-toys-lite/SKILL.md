@@ -31,4 +31,4 @@ CPU ロボットの強さ4種類は `scripts/cpu_robot_tsuyosa.py <出力フォ�
 - 部品の継ぎ目では、同じ位置の頂点の向きをそろえる。違うと、アプリの縁取りの線に切れ目ができる
 - 作家性版は絵（base・zone・iro）だけを足す。GLB は1つ
 
-ライセンスは CC BY-SA 4.0、著者名 youaoi（`license.json`）。GLB と `_iro.json` に自動で入る。
+ライセンスは CC BY-SA 4.0、著者名 youaoi（`license.json`）。Blender を動かすスクリプトは GPL-3.0-or-later も選べる。GLB と `_iro.json` に自動で入る。

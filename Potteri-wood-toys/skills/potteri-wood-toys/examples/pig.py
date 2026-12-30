@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ブタ: 骨タイプ quad（4足）。顔レベル3、体レベル5。丸い体、前に折れた三角の耳、平たく丸い鼻、くるんと巻いたしっぽ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

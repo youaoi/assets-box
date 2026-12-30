@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 甲羅がアンプのカメ（ローディー）。体レベル2（箱）、顔レベル3。骨タイプ quad。赤いギターアンプの甲羅に、左右のスピーカー、銀のつまみ、角の鋲、取っ手
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")]
 from punk_parts import *

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ワシ（ハクトウワシ）。顔レベル3、体レベル5。骨タイプ stand（翼＝腕）。白木の頭と尾、大きな黄色いかぎ形のくちばし、左右に広げた羽先つきの翼
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

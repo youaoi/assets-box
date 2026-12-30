@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """CPU の席に立つ、箱を組んだロボット。python cpu_robot.py <出力フォルダ>"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lite import *

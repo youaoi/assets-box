@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """スタンドライト（三脚・リネンのかさ）。引数: <出力の .glb> <standlamp.sculta から出した .glb>
 光る面は発光の画像に焼く。TOP の点灯⇄消灯（TopRoom._lamp。発光の画像 × 色）にそのまま使える形"""
 import sys, os, math, time

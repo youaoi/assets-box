@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """「遊ぶ」棚のモデルの素材 5 点（本体の計画）。assets/props/toys/ の GLB はこれで作る。
 使い方: CC0_PROPS_SRC=<素材集の版 8ff0085> blender -b --factory-startup -P shelf_props.py -- <出力フォルダ> <名前[:色の画像の辺],...>（省略で全部・512）
 aboxx-props/source/ の partkit.py を使う。単位はアプリの棚と同じ（1 = 100px）。正面は -Y、上は +Z。底の面は見えないので付けない。

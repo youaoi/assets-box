@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ユニコーン。顔レベル3、体レベル5。骨タイプ quad（4足）。白い体、ねじり模様の黄色い角、ふわふわの桃色のたてがみとしっぽ、白木の鼻先
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

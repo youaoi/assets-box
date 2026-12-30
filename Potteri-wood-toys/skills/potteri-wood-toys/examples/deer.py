@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # シカ。顔レベル3、体レベル5。骨タイプ quad（4足）。枝分かれした角、横に開いた葉の形の耳、背中の白い斑点、白木の鼻先と胸、短いしっぽ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

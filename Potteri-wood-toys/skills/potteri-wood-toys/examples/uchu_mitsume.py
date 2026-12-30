@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 三つ目の宇宙人と、頭にすわる寄生生物。顔レベル3、体レベル5。骨タイプ stand。横に広い頭、縦に離れた3つ目、頭の上の一つ目
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

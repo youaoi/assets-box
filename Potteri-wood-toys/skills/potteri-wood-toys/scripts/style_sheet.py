@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """見本シートを描く。作った物を、見本シートの下に並べて見比べる。numpy と Pillow だけで動く（Blender は要らない。1 体 1 秒ほど）。
 見比べる: python3 scripts/style_sheet.py <出力の絵.png> <おもちゃのファイルがあるフォルダ> <id>…     # 例 kurabe.png out bus train
             通常版を、見本シートの下に、同じ向き・同じ光で並べる。形だけの段階（STEP=katachi）で出した物は、木目のない色で描く

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ビフィズス菌: 骨タイプ stand。体は棒（レベル0）。Y字に枝分かれした体。長さの違う2本の枝を上へ広げ、片方に小さな枝が付く。首がないのでまっすぐ
 import os, sys; sys.path.insert(0, os.environ.get("POTTERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

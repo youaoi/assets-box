@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ビーバー。顔レベル3、体レベル5。骨タイプ stand。大きな前歯、白木の広い口元、網目のある平たいしっぽ。耳は小さく低い
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

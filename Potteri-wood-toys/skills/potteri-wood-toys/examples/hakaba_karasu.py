@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 骨にとまるカラス。顔レベル3、体レベル5。骨タイプ bird_perch。大きなくちばしと、大きさの違う左右の目、ぼさぼさの頭。とまり木は大きな骨
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

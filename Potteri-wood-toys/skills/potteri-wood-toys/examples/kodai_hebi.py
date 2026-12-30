@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # 羽毛の蛇。顔レベル3、体レベル3。骨タイプ stand（足なし）。とぐろの上に大きな頭、首のまわりに色ちがいの羽根のえり
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

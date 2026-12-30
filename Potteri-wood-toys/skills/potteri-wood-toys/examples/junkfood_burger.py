@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # ふてぶてしいバーガー: 骨タイプ stand。上のバンズ（顔）レベル3、下のバンズ レベル3。上のバンズが頭で、うなずくと具がのぞく。垂れたチーズは舌。半分閉じたまぶた
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 from potteri import *

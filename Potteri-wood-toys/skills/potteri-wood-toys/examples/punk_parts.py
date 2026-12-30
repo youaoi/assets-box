@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """パンク・メタルの動物10体の共通部品（鋲、とげ髪、首輪、革ブーツ）。手本ではなく、punk_*.py が読み込む部品"""
 import os, sys
 _h = os.path.dirname(os.path.abspath(__file__))

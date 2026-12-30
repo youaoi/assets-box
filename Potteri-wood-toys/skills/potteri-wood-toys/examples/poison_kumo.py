@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # セアカゴケグモ: 骨タイプ quad（足8本。前の2対が前足、後ろの2対が後ろ足の骨）。頭レベル3、おなかレベル3。大きな丸いおなかに赤い背中の模様、目は大小4つ
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

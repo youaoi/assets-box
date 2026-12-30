@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # カブトムシ: 骨タイプ quad（前足＝腕、後ろ足＝脚。中足は床に残す）。顔レベル3、体レベル5。先が二またの大きい角と、背中の羽の合わせ目
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

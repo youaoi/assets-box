@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 # バッファロー: 骨タイプ quad（4足）。顔レベル3、体レベル5。盛り上がった肩、横へ張って上がる大きな角、前髪、灰色の鼻先
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from potteri import *

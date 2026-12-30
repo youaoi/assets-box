@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: youaoi
+# SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later
 """Potteri-wood-toys-lite: 骨なし・1メッシュ・小さい絵1枚の、軽い木のおもちゃを作る共通部。
 座標: 正面 -Y / 右 +X / 上 +Z / 足元 z=0（GLB では +Z が正面、+Y が上）。
 木目、陰影の式、塗りの分け方は Potteri-wood-toys の scripts/ をそのまま使い、形・UV・書き出しだけを軽い作りにする。

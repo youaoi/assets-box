@@ -114,6 +114,20 @@ for st in styles():
                     if json.load(f).get("license", {}).get("spdx") != lic["spdx"]:
                         bad(f"{os.path.relpath(p, ROOT)}: license がない")
 
+# Blender を動かすスクリプトは GPL も選べる（Blender の公式の説明に合わせた）。先頭の表記の付け忘れを見る。vendor はほかの人の物なので除く
+BPY = re.compile(r"^\s*(?:from|import)\s+(?:[\w.]+\s*,\s*)*(?:bpy|bmesh|mathutils|potteri|propkit|partkit)\b", re.M)
+for st in styles():
+    for dp, dn, fn in os.walk(os.path.join(ROOT, st)):
+        dn[:] = [d for d in dn if d not in ("vendor", "toys", "botsu", "props")]
+        for f in fn:
+            if f.endswith(".py"):
+                with open(os.path.join(dp, f), encoding="utf-8") as fh:
+                    text = fh.read()
+                if BPY.search(text) and "SPDX-License-Identifier: CC-BY-SA-4.0 OR GPL-3.0-or-later" not in text[:300]:
+                    bad(f"{os.path.relpath(os.path.join(dp, f), ROOT)}: Blender を動かすスクリプトの先頭に、SPDX の 2 行がない（ほかのスクリプトから写す）")
+    if not os.path.isfile(os.path.join(ROOT, st, "LICENSE-GPL-3.0.txt")):
+        bad(f"{st}: LICENSE-GPL-3.0.txt がない")
+
 # CC0 の物が混ざっていないか。文書は説明で CC0 に触れるので、ライセンスを決めるファイルと meta.json だけを見る
 for dp, dn, fn in os.walk(ROOT):
     dn[:] = [d for d in dn if d != ".git" and not (d == "vendor" and os.path.basename(dp) == "source")]
