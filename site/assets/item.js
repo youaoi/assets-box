@@ -306,10 +306,6 @@ function wire() {
 const HOW = matchMedia('(pointer: coarse)').matches ? '1本指で回す、2本指を広げると拡大' : 'ドラッグで回す、＋と−で拡大';
 const lock = on => all('.play button, .play input, .zoom button').forEach(b => { b.disabled = on; });
 
-$('#copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('#credit').textContent); $('#said').textContent = 'コピーしました'; }
-  catch { getSelection().selectAllChildren($('#credit')); $('#said').textContent = '上の1行を選びました。コピーして使ってください'; }
-};
 async function start() {
   paints(); lock(true);
   try {

@@ -49,6 +49,23 @@
 - **[一覧の表](catalog.md)**: 全部の名前、三角形の数、大きさ。素材のフォルダへつながっています。
 - **[ボツのカタログ](https://youaoi.github.io/assets-box/botsu/)**: 採用しなかった木のおもちゃと、その理由。
 
+## コマンドで取る
+
+カテゴリ 1 つだけを、履歴なしで取れます（Git 2.35 以上）。例は「忍びの里」の 10 体と台紙で、約 53 MB です。
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/youaoi/assets-box.git shinobi
+git -C shinobi sparse-checkout set --no-cone Potteri-wood-toys/toys/shinobi "Potteri-wood-toys/gacha-daishi/**/shinobi.*" "Potteri-wood-toys/LICENSE*"
+```
+
+ほかのカテゴリのコマンドは、カタログサイトの台紙のページ（木のおもちゃ）と、素材のページの「ファイル」（ほかの素材）からコピーできます。
+
+全部なら、次の 1 行です。約 1 GB で、取ったあとは `.git` と合わせて約 2 GB になります。
+
+```sh
+git clone --depth 1 https://github.com/youaoi/assets-box.git
+```
+
 ## どのファイルを使うか
 
 使うだけなら、素材のフォルダにある `.glb` 1 つで足ります。

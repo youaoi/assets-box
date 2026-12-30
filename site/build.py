@@ -436,10 +436,11 @@ def item_page(cfg, t, items, shelf, words, v, base):
 </div>
 <section><h2>つくり</h2><dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl></section>
 <section><h2>ライセンス</h2><p>{lic_link(t["lic"])}、著者名は {esc(t["lic"]["author"])} です。使うときは次の1行を表示してください。色や形を変えたときは、「一部改変」と書き添えれば十分です。</p>
-<p class="credit" id="credit">{esc(line)}</p><button type="button" id="copy">表記をコピー</button> <span id="said" role="status"></span></section>
+<p class="credit" id="credit">{esc(line)}</p>{copy_button("credit", "表記をコピー")}</section>
 <section><h2>ファイル</h2><div class="dls">{main_dl}</div>
 {more}
-<p><a href="https://github.com/{repo}/tree/{br}/{t["rel"]}">GitHub のフォルダを開く</a></p></section>
+<p><a href="https://github.com/{repo}/tree/{br}/{t["rel"]}">GitHub のフォルダを開く</a></p>
+{"" if bad or t.get("gacha") else cli_part(cfg, same, items)}</section>
 </div>
 </main>
 {f'<section class="near" aria-labelledby="near"><div class="sec"><h2 id="near">{"ほかのボツ: " if bad else "ほかの"}{esc(t["theme"])}</h2>{mini(t["gacha"], up) if t.get("gacha") else ""}</div><ul class="shelf">{"".join(card(x, up) for x in near)}</ul></section>' if near else ""}
@@ -450,12 +451,35 @@ def item_page(cfg, t, items, shelf, words, v, base):
     desc = f'{shelf["label"]}「{t["title"]}」（{t["theme"]}）。{what + "。" if what else ""}{todo}{t["lic"]["name"]} © {t["lic"]["author"]}'
     name = t["title"] + ("（ボツ）" if bad else "")
     img = (f"{path}share.jpg{q}", 1200, 630, f'{t["title"]}の絵') if t.get("share") else (f"{path}thumb.webp{q}", 480, 480, f'{t["title"]}の絵')
-    return page(cfg, f'{name}｜{cfg["title"]}', desc, body, up, v, base, path, img, ["item.js"], "botsu" if bad else "", f"{name}｜{SHORT}", index=not bad)
+    return page(cfg, f'{name}｜{cfg["title"]}', desc, body, up, v, base, path, img, ["item.js", "copy.js"], "botsu" if bad else "", f"{name}｜{SHORT}", index=not bad)
 
 
 def git(*a):
     r = subprocess.run(["git", "-C", ROOT, "-c", "core.quotepath=off", *a], capture_output=True, text=True)
     return r.stdout.strip() if not r.returncode else ""
+
+
+def copy_button(what, label):
+    return f'<button type="button" data-copy="{what}">{label}</button> <span class="said" role="status"></span>'
+
+
+def disk(p):
+    """web/ と meta.json の大きさ（png と glb は、置いていない CI でも同じ数になるように、記録から数える）。"""
+    return sum(os.path.getsize(os.path.join(dp, f)) for dp, _dn, fn in os.walk(os.path.join(ROOT, p)) for f in fn if not f.endswith((".glb", ".png")))
+
+
+def cli_part(cfg, ts, items, g=None):
+    """そのカテゴリだけを、履歴なしで取るコマンド。1 つのフォルダにまとまっているカテゴリはフォルダを、色ごとのフォルダに散っているカテゴリ（家具など）は素材を 1 つずつ書く。"""
+    folder, style = os.path.dirname(ts[0]["rel"]), ts[0]["style"]
+    whole = {t["id"] for t in items if os.path.dirname(t["rel"]) == folder} == {t["id"] for t in ts}
+    name = ts[0]["group"] if not whole else style if os.path.basename(folder) == "toys" else os.path.basename(folder)
+    paths = [folder] if whole else [t["rel"] for t in ts]
+    end = ([f'"{g["rel"]}/**/{g["id"]}.*"'] if g else []) + [f'"{style}/LICENSE*"']
+    cmd = f"git clone --depth 1 --filter=blob:none --sparse https://github.com/{cfg['repository']}.git {name}\ngit -C {name} sparse-checkout set --no-cone {' '.join(paths + end)}"
+    size = sum(sum(t["files"].values()) + disk(t["rel"]) for t in ts) + (g["bytes"] + os.path.getsize(os.path.join(ROOT, g["rel"], KARUI, g["id"] + ".webp")) if g else 0)
+    text_ = f"""<p>「{esc(ts[0]["theme"])}」の{len(ts)}{"体" if style.startswith("Potteri") else "点"}{"と台紙" if g else ""}だけを、履歴なしで <code>{esc(name)}</code> フォルダに取ります。約{max(1, round(size / 1048576))}&nbsp;MB。Git 2.35 以上が要ります。中の <code>.git</code> は、消しても使えます。</p>
+<pre class="credit" id="cli">{esc(cmd)}</pre>{copy_button("cli", "コマンドをコピー")}"""
+    return f'<section><h2>コマンドで取る</h2>{text_}</section>' if g else f'<details><summary>このカテゴリをコマンドで取る（{len(ts)}{"体" if style.startswith("Potteri") else "点"}）</summary>{text_}</details>'
 
 
 def zip_part(cfg, g):
@@ -502,8 +526,9 @@ def gacha_page(cfg, g, gacha, shelf, v, base):
 <div class="name"><h1>{esc(g["title"])}</h1><p>ガチャの台紙 {esc(g["maru"])}</p></div>
 <section><h2>ファイル</h2><div class="dls"><a class="dl" href="https://github.com/{repo}/raw/{br}/{g["rel"]}/{g["id"]}.png"><b>台紙を保存</b><span>PNG {PX}×{PX}、{mb(g["bytes"])}</span></a></div></section>
 {zip_part(cfg, g)}
+{cli_part(cfg, g["tai"], g["tai"], g)}
 <section><h2>ライセンス</h2><p>{lic_link(g["lic"])}、著者名は {esc(g["lic"]["author"])} です。使うときは次の1行を表示してください。</p>
-<p class="credit" id="credit">{esc(credit_line(g["lic"]))}</p></section>
+<p class="credit" id="credit">{esc(credit_line(g["lic"]))}</p>{copy_button("credit", "表記をコピー")}</section>
 </div>
 </main>
 <section class="near" aria-labelledby="on"><h2 id="on">載っているおもちゃ（{n}体）</h2><ul class="shelf">{"".join(card(t, up) for t in g["tai"])}</ul></section>
@@ -511,7 +536,7 @@ def gacha_page(cfg, g, gacha, shelf, v, base):
 {footer([shelf])}"""
     img = (f"{path}share.jpg{q}", 1200, 630, f'{g["title"]}のガチャの台紙') if g.get("small") else (f"{path}l.webp{q}", WEB, WEB, f'{g["title"]}のガチャの台紙')
     desc = f'木のおもちゃ「{g["title"]}」{g["maru"]}を1枚にまとめた、正方形のガチャの台紙です。{"、".join(t["title"] for t in g["tai"][:5])}など。{g["lic"]["name"]} © {g["lic"]["author"]}'
-    return page(cfg, f'{g["title"]}のガチャの台紙｜{cfg["title"]}', desc, body, up, v, base, path, img, ["zip.js"], share=f'{g["title"]}のガチャの台紙｜{SHORT}')
+    return page(cfg, f'{g["title"]}のガチャの台紙｜{cfg["title"]}', desc, body, up, v, base, path, img, ["zip.js", "copy.js"], share=f'{g["title"]}のガチャの台紙｜{SHORT}')
 
 
 def lost_page(cfg, v, base, has):
@@ -709,7 +734,7 @@ def main():
     os.makedirs(os.path.join(out, "items"))
     if bad:
         os.makedirs(os.path.join(out, "botsu"))
-    v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js", "assets/zip.js", *("assets/" + n for n in ICONS)), words()
+    v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js", "assets/zip.js", "assets/copy.js", *("assets/" + n for n in ICONS)), words()
     for t in items + bad:
         t["data"] = load(ROOT, t["rel"], "web", "web.json")
         check_web(t)

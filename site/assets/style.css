@@ -131,6 +131,7 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .dl b { display: block; }
 .dl span { font-size: 14px; }
 button.dl { border: 0; font: inherit; text-align: left; }
+pre.credit { margin: 10px 0; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 15em; overflow-y: auto; }
 .zip .dls { margin-top: 10px; }
 .zip > .dl { margin-top: 10px; }
 #zipsay { margin-top: 10px; font-size: 14px; color: var(--soft); }
