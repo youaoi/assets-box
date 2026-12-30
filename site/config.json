@@ -4,11 +4,11 @@
   "repository": "youaoi/assets-box",
   "branch": "main",
   "styles": [
-    {"dir": "Potteri-wood-toys", "label": "木のおもちゃ"},
-    {"dir": "Potteri-wood-toys-lite", "label": "軽い木のおもちゃ", "groups": {"": "CPUの席のロボット"}},
-    {"dir": "aboxx-props", "label": "部屋の家具と小物", "unit": "cm",
+    {"dir": "Potteri-wood-toys", "label": "木のおもちゃ", "about": "動物、乗り物、妖怪など。骨と 16 の動きがあり、色を替えられる"},
+    {"dir": "Potteri-wood-toys-lite", "label": "軽い木のおもちゃ", "about": "低性能の端末向けのロボット。骨なし、色替えあり", "groups": {"": "CPUの席のロボット"}},
+    {"dir": "aboxx-props", "label": "部屋の家具と小物", "about": "家具、灯り、敷物、棚の枠、壁の絵、扉と額と鏡、机の木目の画像", "unit": "cm",
      "groups": {"furniture": "家具", "lamp": "灯り", "shelf-frame": "棚の枠", "rug": "敷物", "wall-art": "壁の絵", "fitting": "扉・額・鏡", "texture": "材質の絵"},
      "rooms": {"hinoki": "ヒノキ", "fuji": "フジ", "navy": "ネイビー", "lantern": "ランタン", "porcelain": "ポーセリン", "ash": "アッシュ", "sage": "セージ", "charcoal": "チャコール"}},
-    {"dir": "aboxx-game-kits", "label": "ゲームの素材", "unit": "px", "groups": {"toy-stand": "棚に置くゲーム"}}
+    {"dir": "aboxx-game-kits", "label": "ゲームの素材", "about": "棚に置くゲーム（札立て、牌の盆、リバーシ、ソリティア、メモ帳と鉛筆）", "unit": "px", "groups": {"toy-stand": "棚に置くゲーム"}}
   ]
 }

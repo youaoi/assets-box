@@ -63,7 +63,7 @@ python3 tools/check.py                                     # 全体の点検（�
 1. 同じ階層に新しいスタイルの dir を作る（`<新スタイル>/`。英小文字・ハイフン）。**直下に `style.json` を置く**（`tools/` はこれでスタイルと見なす）。生成スクリプトは `source/` か `skills/<スキル名>/` に置く。ライセンスはスタイルごとに決める（ユーザーの決定。自作の物を CC0 にはしない）。`LICENSE`・`CREDITS.md`・`license.json` は `aboxx-props/` の物をひな形にする。
 2. `<新スタイル>/style.json`（`aboxx-props/style.json` をひな形に、`name`・`summary`・`kinds`・`limits`・`images`・`origin` を新しい絵柄に合わせる。数値は既存素材の実績ではなく、**この絵柄の決まり**として決める）と、`<新スタイル>/STYLE.md`（見た目の言語化・技術の決まり・原点と向きと大きさ・影と光る面・作り方の目安。`aboxx-props/STYLE.md` の章立てに倣う）を書く。**絵柄の決定はユーザーのもの**。新しいスタイルを作るのは、依頼があったときだけ。
 3. `<新スタイル>/source/` に、そのスタイルの生成スクリプトと共通コードを置く。土台のコードは `aboxx-props/source/vendor/cc0-props/` を共有できる（`propkit.py` は `CC0_PROPS_SRC` で別の場所を指せる。コピーするなら無改変・`SHA256SUMS` つき）。
-4. 素材は `<新スタイル>/props/…` などに置き、`init_meta.py --style <新スタイル>` で `meta.json` を作る。`check_asset.py --style <新スタイル>` が通ること。カタログサイトに載せるなら、`site/README.md` の「スタイルを足す」も行う。`catalog.md`・README の構成の欄を更新する。
+4. 素材は `<新スタイル>/props/…` などに置き、`init_meta.py --style <新スタイル>` で `meta.json` を作る。`check_asset.py --style <新スタイル>` が通ること。カタログサイトに載せるなら、`site/README.md` の「スタイルを足す」も行う。`make_catalog.py` を回し（`catalog.md` と README の表が変わる。README の説明文は `site/config.json` の `about`）、`tools/README.md` の構成の欄を直す。
 5. 外部のコードや素材を土台にするときは、出どころ・ライセンス・コミット・SHA-256 を `vendor/<名前>/README.md` に書き、`asset-license-check` を通す（CC0 の物でも、置く前にユーザーに確認する。外部のコードは配布元のライセンスのままにし、`vendor/` の外へ出さない）。
 
 ## 7. 未検証になりやすい点（報告に必ず書く）

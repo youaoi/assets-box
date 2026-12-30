@@ -10,7 +10,7 @@
 
     Potteri-wood-toys © youaoi / CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 
-色や形を変えたときは、変えたことも書き添えます（例: 「色を変更」）。
+色や形を変えたときは、「一部改変」と書き添えれば十分です。
 
 ## 守ってもらうこと
 

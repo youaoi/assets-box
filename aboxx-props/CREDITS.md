@@ -4,7 +4,7 @@
 - ライセンス: **CC BY-SA 4.0**（[全文](LICENSE)、[やさしい説明](https://creativecommons.org/licenses/by-sa/4.0/deed.ja)）
 - 範囲: この `aboxx-props/` の中（素材、生成スクリプトと共通コード、文書）。ただし、下の外部のコード 2 本を除く
 
-使うときは、使う人の目に入る所に次の1行を載せてください。色や形を変えたときは、そのことも書き添えます。
+使うときは、使う人の目に入る所に次の1行を載せてください。色や形を変えたときは、「一部改変」と書き添えれば十分です。
 
     aboxx-props © youaoi / CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 

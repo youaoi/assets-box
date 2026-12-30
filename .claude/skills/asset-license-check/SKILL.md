@@ -52,7 +52,7 @@ assets-box 側では、同じ内容を `meta.json`（`generator`・`origin`・`l
 ## 4. 公開の前（`PUBLISH_CHECKLIST.md` を上から片づける）
 
 - **公開への切り替えは行わない。** ユーザーの承認（判断カード）が要る。点検表の状態（✅・⚠・⬜）を更新し、⚠ の点（AI の権利・土台コードの出自・Sculta の GPL の扱い）をユーザーに伝える。
-- `LICENSE` は**スタイルごと**に置いてある（全体のライセンスはない）。4 つのスタイルはどれも CC BY-SA 4.0・youaoi・記名必須で、書き方は README の「使うときの名前の書き方」。glb の中にも表記が要る（家具・小物・ゲームの素材は `tools/init_meta.py` が付け、`tools/stamp_license.py` で付け直す。木のおもちゃは書き出しと `scripts/kenri.py`。画像だけの素材は `meta.json` の `license`）。**自作の物を CC0 で出さない**（ユーザーの決定 2026-12-30）。`tools/check.py` が、CC0 のスタイル・LICENSE・glb の表記を NG にする。CC0 が残るのは外部コードの `vendor/` だけ。新しいスタイルの `LICENSE` は、ユーザーが決めるまで置かない。
+- `LICENSE` は**スタイルごと**に置いてある（全体のライセンスはない）。4 つのスタイルはどれも CC BY-SA 4.0・youaoi・記名必須で、書き方は README の「名前の書き方」。glb の中にも表記が要る（家具・小物・ゲームの素材は `tools/init_meta.py` が付け、`tools/stamp_license.py` で付け直す。木のおもちゃは書き出しと `scripts/kenri.py`。画像だけの素材は `meta.json` の `license`）。**自作の物を CC0 で出さない**（ユーザーの決定 2026-12-30）。`tools/check.py` が、CC0 のスタイル・LICENSE・glb の表記を NG にする。CC0 が残るのは外部コードの `vendor/` だけ。新しいスタイルの `LICENSE` は、ユーザーが決めるまで置かない。
 - 公開の直前に再実行: `python3 tools/check.py`、`git log --all --format='%an <%ae>%n%cn <%ce>' | sort -u`（個人のメールが無いこと）。
 - コミット・メッセージに AI の表記・共同著者を入れない。
 

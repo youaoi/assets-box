@@ -4,7 +4,7 @@
 - ライセンス: **CC BY-SA 4.0**（[全文](LICENSE)、[やさしい説明](https://creativecommons.org/licenses/by-sa/4.0/deed.ja)）
 - 範囲: この `aboxx-game-kits/` の中すべて（素材、スクリプト、文書）
 
-使うときは、使う人の目に入る所に次の1行を載せてください。色や形を変えたときは、そのことも書き添えます。
+使うときは、使う人の目に入る所に次の1行を載せてください。色や形を変えたときは、「一部改変」と書き添えれば十分です。
 
     aboxx-game-kits © youaoi / CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 

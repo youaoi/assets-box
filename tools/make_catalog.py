@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""全素材の meta.json から catalog.md と、木のおもちゃの題材の一覧（スキルの references/daizai.md）を作り直す（手で直さない）。使い方: python3 tools/make_catalog.py"""
+"""全素材の meta.json から catalog.md と、木のおもちゃの題材の一覧（スキルの references/daizai.md）、文書の中の件数（<!-- 自動: … --> で囲んだ所）を作り直す（手で直さない）。使い方: python3 tools/make_catalog.py"""
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +51,32 @@ out.append("")
 with open(os.path.join(ROOT, "catalog.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(out))
 print("catalog.md", len(rows), "件")
+
+# ---- 文書の中の件数。README のスタイルの表と、STYLE.md のフォルダの表
+
+
+def embed(path, key, lines):
+    """path の <!-- 自動: key --> から <!-- /自動 --> までを書き換える。"""
+    p = os.path.join(ROOT, path)
+    with open(p, encoding="utf-8") as f:
+        s = f.read()
+    new, n = re.subn(rf"(<!-- 自動: {key} -->\n).*?(<!-- /自動 -->)", lambda k: k[1] + "\n".join(lines) + "\n" + k[2], s, flags=re.S)
+    if n != 1:
+        sys.exit(f"{path} に「<!-- 自動: {key} -->」と「<!-- /自動 -->」の組が 1 つ要ります（{n} 個）")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(new)
+
+
+with open(os.path.join(ROOT, "site", "config.json"), encoding="utf-8") as f:
+    LABEL = {x["dir"]: x for x in json.load(f)["styles"]}
+num = {st: sum(r[0] == st for r in rows) for st in styles()}
+order = [st for st in LABEL if num.get(st)] + [st for st in styles() if st not in LABEL]
+embed("README.md", "スタイル", [f"全部で {len(rows)} 点です。", "", "| 種類 | 数 | 中身 |", "|---|---|---|"] + [
+    f"| [{LABEL.get(st, {}).get('label', st)}]({st}/STYLE.md)<br>`{st}` | {num[st]} | {LABEL.get(st, {}).get('about', '')} |" for st in order])
+for st in styles():
+    if CATS[st]:
+        embed(f"{st}/STYLE.md", "フォルダ", [f"全部で {num[st]} 体です。", "", "| フォルダ | 中身 | 数 |", "|---|---|---|"] + [
+            f"| `{c}/` | {label} | {len(hits[(st, c)])} |" for c, label in CATS[st].items() if (st, c) in hits])
 
 # ---- 木のおもちゃの題材の一覧。新しい体を計画するときに、かぶりを文字だけで確かめる
 IRO = {"白木": "f4cfa3", "黄": "eaaa42", "橙": "e28e40", "赤": "cb6048", "桃": "d0a18b", "紫": "8f666a", "茶": "905a37", "こげ茶": "704732", "青": "7a8b9b", "水色": "b4bec2", "灰": "99a09e", "青緑": "8a9e92", "緑": "877e50", "深緑": "5d5a3a", "黄土": "c9a662", "墨": "5a5552", "黒": "3a3230", "白": "f2eadc"}

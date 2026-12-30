@@ -363,7 +363,7 @@ def item_page(cfg, t, items, shelf, words, v, base):
 {ctrl}
 </div>
 <section><h2>つくり</h2><dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl></section>
-<section><h2>ライセンス</h2><p>{lic_link(t["lic"])}、著者名は {esc(t["lic"]["author"])} です。使うときは次の1行を表示してください。色や形を変えたときは、変えたことも書き添えます。</p>
+<section><h2>ライセンス</h2><p>{lic_link(t["lic"])}、著者名は {esc(t["lic"]["author"])} です。使うときは次の1行を表示してください。色や形を変えたときは、「一部改変」と書き添えれば十分です。</p>
 <p class="credit" id="credit">{esc(line)}</p><button type="button" id="copy">表記をコピー</button> <span id="said" role="status"></span></section>
 <section><h2>ファイル</h2><div class="dls">{main_dl}</div>
 {more}

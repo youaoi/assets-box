@@ -2,7 +2,7 @@
 """CI で、変わった素材だけを取り寄せ、機械で直せる物を直し、決まりを点検する（.github/workflows/catalog.yml が呼ぶ）。
 使い方: python3 tools/ci_assets.py --base <比べる元のコミット> [--write]
   変わった素材: base と今の差から決める。道具（tools/・style.json・ワークフロー）が変わったときと、base が分からないときは、全部を見る。
-  直す        : tools/refresh_meta.py（実物から決まる項目と Web 表示用）と tools/make_catalog.py（catalog.md）。
+  直す        : tools/refresh_meta.py（実物から決まる項目と Web 表示用）と tools/make_catalog.py（catalog.md と、文書の中の件数）。
   点検        : tools/check_asset.py と tools/check.py。機械で直せない物（名前がない・ファイルが足りない・上限を超えた など）は失敗にする。
 --write のときは、直した物だけを main に足す。続けて入れても消し合わないように:
   ・書くのは上の「直す」の結果だけで、glb や絵や、人が決める項目には触らない
@@ -29,6 +29,7 @@ def git(*a, check=True):
 
 
 DAIZAI = ["Potteri-wood-toys/skills/potteri-wood-toys/references/" + n for n in ("daizai.md", "botsu.md")]        # make_catalog.py が一緒に作る題材の一覧
+DOCS = ["README.md", "Potteri-wood-toys/STYLE.md"]        # make_catalog.py が件数だけを書き換える文書
 
 
 def tool(name, *a):
@@ -87,7 +88,7 @@ def refresh(dirs):
                 sys.exit("::error::メタ情報を直せませんでした")
     if tool("make_catalog.py"):
         sys.exit("::error::catalog.md を作れませんでした")
-    git("add", "-A", "--", "catalog.md", *DAIZAI, *sorted(dirs))
+    git("add", "-A", "--", "catalog.md", *DAIZAI, *DOCS, *sorted(dirs))
     return git("-c", "core.quotepath=off", "diff", "--cached", "--name-only").splitlines()
 
 
