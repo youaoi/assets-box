@@ -27,7 +27,7 @@
 
 ## 道具（`tools/`。Python 標準ライブラリだけ。Blender は要らない）
 
-`check_asset.py`（素材 1 件ごとの検査）・`check.py`（全体の点検）・`init_meta.py`（家具・小物・ゲームの素材の取り込みと meta.json。glb に著者名も入れる）・`stamp_license.py`（同じ素材の glb に著者名とライセンスを付け直す）・`init_toy.py`（木のおもちゃの取り込みと meta.json。軽い版はスキルの `init_lite.py`）・`make_catalog.py`（catalog.md と、木のおもちゃの題材の一覧、文書の中の件数の生成）・`narabi.py`（README の並びの絵。Pillow が要る）・`refresh_meta.py`（実物から決まる項目と、サイト用の軽い版 `web/` を作り直す。`web/` には numpy と Pillow が要る）・`botsu.py`（ボツにした体を理由つきで残す・その点検）・`ci_assets.py`（CI が呼ぶ）・`sync_to_app.py`（本体へ写す）・`inspect_glb.py`。使い方は各ファイルの先頭の説明。`python3 tools/check_asset.py` と `python3 tools/check.py` が通ることが、コミットの前の条件。
+`check_asset.py`（素材 1 件ごとの検査）・`check.py`（全体の点検）・`init_meta.py`（家具・小物・ゲームの素材の取り込みと meta.json。glb に著者名も入れる）・`stamp_license.py`（同じ素材の glb に著者名とライセンスを付け直す）・`init_toy.py`（木のおもちゃの取り込みと meta.json。軽い版はスキルの `init_lite.py`）・`make_catalog.py`（catalog.md と、木のおもちゃの題材の一覧、文書の中の件数の生成）・`narabi.py`（README の並びの絵。Pillow が要る）・`refresh_meta.py`（実物から決まる項目と、サイト用の軽い版 `web/` を作り直す。`web/` には numpy と Pillow が要る）・`botsu.py`（ボツにした体を理由つきで残す・その点検）・`gacha.py`（ガチャの台紙の点検。台紙を置いた・描き直したあとは `gacha.py karuku` を 1 回）・`ci_assets.py`（CI が呼ぶ）・`sync_to_app.py`（本体へ写す）・`inspect_glb.py`。使い方は各ファイルの先頭の説明。`python3 tools/check_asset.py` と `python3 tools/check.py` が通ることが、コミットの前の条件。
 
 ## CI とカタログサイト（`site/README.md`）
 
