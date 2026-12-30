@@ -304,16 +304,18 @@ function buttons() {
     b.textContent = mine && !off ? 'とばす' : ACT.actions[b.dataset.i].name;
   }
 }
+// 少しだけ引く。上から落ちてくる物や、散る物は、枠の外から入り、外へ出てよい
+const near = (w, h) => { const d = (h.hi - h.lo) * .06; return { ...h, r: Math.min(w.r, h.r * 1.08), lo: Math.max(w.lo, h.lo - d), hi: Math.min(w.hi, h.hi + d) }; };
 let jump = null;
 function act(i) {
   const a = ACT.actions[i];
   if (now === i && a.skip) { jump(); return; }
   if (now || ACT.states?.[state].stop) return;                     // 動いている間に押されても、そのまま続ける
   rest();
-  const clip = a.clip ||= mix(a), wide = a.wide ||= around(clip, home), next = () => (a.show || []).flatMap(k => paint(k, times + 1));
+  const clip = a.clip ||= mix(a), wide = a.wide ||= near(around(clip, home), home), next = () => (a.show || []).flatMap(k => paint(k, times + 1));
   now = i; ran = a;
   if (next().every(u => tex[u])) times++;                          // 次の色がまだ届いていなければ、前と同じ色
-  buttons(); say(a.name + (a.name.endsWith('す') ? 'ところです' : 'の動き'));
+  buttons(); say('動いています');
   // 正面から見る前提の動きは、正面へ向き直る
   const from = { yaw: ((S.yaw + 180) % 360 + 360) % 360 - 180, pitch: S.pitch, zoom: S.zoom, panX: S.panX || 0, panY: S.panY || 0 }, to = ACT.front ? { yaw: ACT.front[0], pitch: ACT.front[1], zoom: 1, panX: 0, panY: 0 } : {};
   const ease = e => { e = Math.max(0, Math.min(1, e)); return e * e * (3 - 2 * e); };
