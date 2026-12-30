@@ -35,6 +35,7 @@ jobs:
             !*.png
             !*.webp
             !*.glb.gz
+            /site/assets/*
       - name: 変わった素材を点検する
         run: python3 tools/ci_assets.py --base "${{ github.event.pull_request.base.sha }}"
       - &try
@@ -48,7 +49,7 @@ jobs:
           git config core.sparseCheckoutCone false
           git sparse-checkout add '*.webp' '*.glb.gz'
           python3 -m pip install -q --break-system-packages -r Potteri-wood-toys/skills/potteri-wood-toys/scripts/requirements-web.txt     # 一覧用の小さい絵を作る Pillow
-          python3 site/build.py --out "$RUNNER_TEMP/site"
+          python3 site/build.py --out "$RUNNER_TEMP/site" --base-url http://127.0.0.1:8765
           bash site/smoke.sh "$RUNNER_TEMP/site" "$RUNNER_TEMP/shots"
       - &shots
         if: always() && steps.site.outputs.made
@@ -120,6 +121,7 @@ jobs:
             /*
             !*.glb
             !*.png
+            /site/assets/*
       - if: steps.pages.outputs.url
         run: python3 -m pip install -q --break-system-packages -r Potteri-wood-toys/skills/potteri-wood-toys/scripts/requirements-web.txt
       - if: steps.pages.outputs.url

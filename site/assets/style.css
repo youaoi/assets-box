@@ -126,6 +126,9 @@ summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
 .rest li { padding: 5px 0; }
 .rest span { color: var(--soft); }
 .near { padding-block: 40px 0; }
+.lost { padding-block: 12vh; text-align: center; }
+.lost h1 { font-size: 28px; margin-bottom: 10px; }
+.lost .dl { display: inline-block; margin-top: 22px; font-weight: 700; }
 
 /* ボツのカタログ。採用した素材と見間違えないように、地を灰色にして、上に斜めのしま、札に印を付ける */
 .botsu { --ground: #dddcd8; --on: #9a3b2c; --line: #c4c2bc; border-top: 12px solid; border-image: repeating-linear-gradient(135deg, #9a3b2c 0 14px, #f1d7cf 14px 28px) 12; }

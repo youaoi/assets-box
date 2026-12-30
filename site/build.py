@@ -14,7 +14,7 @@ import os
 import re
 import shutil
 import sys
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 SITE = os.path.dirname(os.path.abspath(__file__))
 SHARE = os.path.join("..", ".github", "images", "share.jpg")     # 一覧を共有したときの絵。tools/narabi.py が作る
@@ -22,6 +22,9 @@ sys.path[:0] = [SITE, os.path.join(os.path.dirname(SITE), "tools")]
 from _common import ROOT, botsu, metas, styles  # noqa: E402
 
 FONT = "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"
+SHORT = "素材カタログ"      # ホーム画面と、共有したときの題名に付ける短い名前
+ICONS = ["icon.svg", "favicon.ico", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask-512.png"]      # tools/icons.py が作る
+GROUND, GROUND_BOTSU = "#efede8", "#dddcd8"       # 地の色。assets/style.css の --ground と同じ
 SMALL = 288        # 一覧の小さい絵の幅。4・5 個並びのスマホは、こちらで足りる
 VERSIONS = [("_sakka", "作家性版"), ("", "通常版")]     # 先頭が既定（ゲームで使う方）
 SKILL_REF = os.path.join(ROOT, "Potteri-wood-toys", "skills", "potteri-wood-toys", "references")
@@ -60,7 +63,7 @@ def collect(cfg):
             g = rel.split("/")[2] if cats else "" if "" in groups else m["kind"]
             if g not in names:
                 sys.exit(f"{rel}: 分け方 {g!r} の日本語名がありません。{st['dir']}/style.json の categories か、site/config.json の groups に足してください")
-            items.append({"id": m["name"], "rel": rel, "title": m["title"], "style": st["dir"], "group": g, "theme": names[g], "rig": m.get("rig"), "files": m["files"],
+            items.append({"id": m["name"], "rel": rel, "title": m["title"], "tokucho": m.get("tokucho", ""), "style": st["dir"], "group": g, "theme": names[g], "rig": m.get("rig"), "files": m["files"],
                           "limit": style["limits"]["triangles_max"], "lic": lic, "unit": st.get("unit"), "skins": m.get("skins") or {}, "rooms": [(st.get("rooms") or {}).get(r, r) for r in m["rooms"]]})
         shelves.append(shelf)
     seen = {}
@@ -88,7 +91,7 @@ def collect_botsu(cfg, items, shelves):
             g, b = rel.split("/")[2], m["botsu"]
             if not re.fullmatch(r"[a-z0-9_]+", m["name"]) or g not in style["categories"]:
                 sys.exit(f"{rel}: ID か分け方が決まりに外れています")
-            t = {"id": m["name"], "rel": rel, "title": m["title"], "style": h["id"], "group": g, "theme": style["categories"][g], "rig": m["rig"], "files": m["files"], "limit": style["limits"]["triangles_max"],
+            t = {"id": m["name"], "rel": rel, "title": m["title"], "tokucho": m.get("tokucho", ""), "style": h["id"], "group": g, "theme": style["categories"][g], "rig": m["rig"], "files": m["files"], "limit": style["limits"]["triangles_max"],
                  "lic": h["lic"], "unit": None, "skins": {}, "rooms": [], "dir": "botsu", "botsu": b, "kijun": [lines.get(str(k), str(k)) for k in b.get("kijun", [])], "after": byid.get(b.get("saiyou") or m["name"])}
             if t["after"]:
                 t["after"].setdefault("before", []).append(t)
@@ -118,13 +121,18 @@ def mb(n):
     return f"{n / 1048576:.1f}\u00a0MB" if n >= 1000 * 1024 else f"{max(1, round(n / 1024))}\u00a0KB"
 
 
-def page(cfg, title, desc, body, up, v, image="", url="", scripts=(), cls="", wide=False):
-    og = f'<meta property="og:image" content="{esc(image)}">\n' if image else ""
-    og += '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' if image and wide else ""
-    og += f'<meta name="twitter:card" content="{"summary_large_image" if wide else "summary"}">\n' if image else ""
-    # 前に選んだ並ぶ数を、描く前に当てる（保存が使えない環境では 3 個並びのまま）
-    og += "<script>try{const n=localStorage.getItem('assets-box:cols');if(/^[2-5]$/.test(n))document.documentElement.dataset.n=n}catch{}</script>\n" if "list.js" in scripts else ""
-    can = f'<link rel="canonical" href="{esc(url)}">\n<meta property="og:url" content="{esc(url)}">\n' if url else ""
+def page(cfg, title, desc, body, up, v, base="", path="", image=None, scripts=(), cls="", share="", index=True):
+    """1 ページ分の HTML。path は base からの場所、image は (base からの場所, 幅, 高さ, 代わりの文)、share は共有したときの題名（なければ title）。"""
+    m = lambda k, val, a="property": f'<meta {a}="{k}" content="{esc(str(val))}">'  # noqa: E731
+    og = [m("og:type", "website"), m("og:site_name", cfg["title"]), m("og:locale", "ja_JP"), m("og:title", share or title), m("og:description", desc)]
+    if base and image:
+        og += [f'<link rel="canonical" href="{esc(base + path)}">', m("og:url", base + path)]
+        src, w, h, alt = image
+        og += [m("og:image", base + src), m("og:image:width", w), m("og:image:height", h), m("og:image:alt", alt), m("twitter:card", "summary_large_image" if w > h else "summary", "name")]
+    if not index:
+        og.append(m("robots", "noindex", "name"))
+    if "list.js" in scripts:        # 前に選んだ並ぶ数を、描く前に当てる（保存が使えない環境では 3 個並びのまま）
+        og.append("<script>try{const n=localStorage.getItem('assets-box:cols');if(/^[2-5]$/.test(n))document.documentElement.dataset.n=n}catch{}</script>")
     js = "".join(f'<script type="module" src="{up}assets/{s}?v={v}"></script>\n' for s in scripts)
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -133,9 +141,13 @@ def page(cfg, title, desc, body, up, v, image="", url="", scripts=(), cls="", wi
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc)}">
-{can}{og}<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
+{chr(10).join(og)}
+<meta name="theme-color" content="{GROUND_BOTSU if cls == "botsu" else GROUND}">
+<link rel="icon" href="{up}assets/favicon.ico?v={v}" sizes="32x32">
+<link rel="icon" href="{up}assets/icon.svg?v={v}" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{up}assets/icon-180.png?v={v}">
+<link rel="manifest" href="{up}manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="{esc(SHORT)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{esc(FONT)}">
@@ -248,7 +260,7 @@ def index_page(cfg, items, shelves, v, base, bad=0):
 {chr(10).join(secs)}
 </main>
 {footer(shelves)}"""
-    return page(cfg, cfg["title"], cfg["lead"], body, "", v, base and base + f"assets/share.jpg?v={file_hash(SHARE)}", base, ["list.js"], wide=True)
+    return page(cfg, cfg["title"], cfg["lead"], body, "", v, base, "", (f"assets/share.jpg?v={file_hash(SHARE)}", 1200, 630, f"木のおもちゃ11体の並びと、「{cfg['title']}」の題名"), ["list.js"])
 
 
 def botsu_page(cfg, items, bad, shelves, v, base):
@@ -272,7 +284,8 @@ def botsu_page(cfg, items, bad, shelves, v, base):
 <div class="kind" data-style="">{secs}</div>
 </main>
 {footer(shelves)}"""
-    return page(cfg, f'ボツのカタログ | {cfg["title"]}', lead, body, "../", v, base and base + f"botsu/{bad[0]['id']}/thumb.webp", base and base + "botsu/", ["list.js"], "botsu")
+    img = (f"botsu/share.jpg?v={bad[0]['key']}", 1200, 630, "ボツになった木のおもちゃの並び") if bad[0].get("share") else (f"botsu/{bad[0]['id']}/thumb.webp", 480, 480, bad[0]["title"])
+    return page(cfg, f'ボツのカタログ｜{cfg["title"]}', lead, body, "../", v, base, "botsu/", img, ["list.js"], "botsu", f"ボツのカタログ｜{SHORT}", index=False)
 
 
 def why_section(t):
@@ -361,7 +374,7 @@ def item_page(cfg, t, items, shelf, words, v, base):
     near = [same[(i + k) % len(same)] for k in range(1, min(len(same), 7))]
     line = credit_line(t["lic"])
     bad = t.get("dir") == "botsu"
-    url = f"{base}{'botsu' if bad else 'items'}/{t['id']}/" if base else ""
+    path = f"{'botsu' if bad else 'items'}/{t['id']}/"
     one = len(groups_of(items, shelf)) < 2
     link = f'{up}?style={t["style"]}' + ("" if one else f'&amp;theme={t["group"]}')
     back = f'<a href="{up}?style={t["style"]}">{esc(shelf["label"])}の一覧</a>'
@@ -398,9 +411,80 @@ def item_page(cfg, t, items, shelf, words, v, base):
 {f'<section class="near" aria-labelledby="near"><h2 id="near">{"ほかのボツ: " if bad else "ほかの"}{esc(t["theme"])}</h2><ul class="shelf">{"".join(card(x, up) for x in near)}</ul></section>' if near else ""}
 {footer([shelf])}
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>"""
-    what = "、".join(f"{n}{x}" for n, _s, x in size) if size else f'三角形 {d["triangles"]:,}'
-    desc = f'{shelf["label"]}「{t["title"]}」（{t["theme"]}）。{what}。{t["lic"]["name"]} © {t["lic"]["author"]}'
-    return page(cfg, f'{t["title"]}{"（ボツ）" if bad else ""} | {cfg["title"]}', desc, body, up, v, url and url + "thumb.webp", url, ["item.js"], "botsu" if bad else "")
+    what = t["tokucho"].rstrip("。") or "大きさは" + "、".join(f"{n}{x}" for n, _s, x in size) if t["tokucho"] or size else ""
+    todo = "採用しなかった理由も載せています。" if bad else "動きと色替えを試して、そのままダウンロードできます。" if data and "form" not in d and len(d["clips"]) > 1 else "3Dで回して見て、そのままダウンロードできます。" if data else "そのままダウンロードできます。"
+    desc = f'{shelf["label"]}「{t["title"]}」（{t["theme"]}）。{what + "。" if what else ""}{todo}{t["lic"]["name"]} © {t["lic"]["author"]}'
+    name = t["title"] + ("（ボツ）" if bad else "")
+    img = (f"{path}share.jpg{q}", 1200, 630, f'{t["title"]}の絵') if t.get("share") else (f"{path}thumb.webp{q}", 480, 480, f'{t["title"]}の絵')
+    return page(cfg, f'{name}｜{cfg["title"]}', desc, body, up, v, base, path, img, ["item.js"], "botsu" if bad else "", f"{name}｜{SHORT}", index=not bad)
+
+
+def lost_page(cfg, v, base, has):
+    """404 のページ。どの深さの場所でも出るので、絵やリンクは公開先の先頭から書く。"""
+    top = urlsplit(base).path or "/"
+    pic = f'<p><img src="{top}items/{has}/thumb.webp" alt="" width="240" height="240"></p>' if has else ""
+    body = f"""<main class="lost">
+{pic}
+<h1>ページが見つかりません</h1>
+<p>{ku("場所が変わったか、なくなったようです。")}</p>
+<p><a class="dl" href="{top}">素材カタログを開く</a></p>
+</main>"""
+    return page(cfg, f'ページが見つかりません｜{cfg["title"]}', "このページは見つかりませんでした。素材カタログから探してください。", body, top, v, index=False)
+
+
+def outside(out, cfg, items, base):
+    """ホーム画面用の名札（manifest）、サイトマップ、robots.txt。ボツのカタログは検索に出さないので、サイトマップにも入れない。"""
+    icons = [{"src": f"assets/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any"} for n in (192, 512)] + [{"src": "assets/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
+    with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8") as f:       # 場所は、このファイルから見た書き方。/assets-box/ の下でもずれない
+        json.dump({"name": cfg["title"], "short_name": SHORT, "description": cfg["lead"], "lang": "ja", "id": "./", "start_url": "./", "scope": "./", "display": "minimal-ui",
+                   "background_color": GROUND, "theme_color": GROUND, "icons": icons}, f, ensure_ascii=False, indent=1)
+    if base:
+        with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                    + "".join(f"<url><loc>{esc(base + p)}</loc></url>\n" for p in [""] + [f"items/{t['id']}/" for t in items]) + "</urlset>\n")
+        with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
+            f.write(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
+
+
+def check_pages(out, items, base):
+    """全ページで、題名・説明・共有の絵がそろい、絵とアイコンが実在するかを見る。外れたら組み立てを止める。"""
+    bad, seen = [], {}
+    need = ["og:type", "og:site_name", "og:locale", "og:title", "og:description"] + (["og:url", "og:image", "og:image:width", "og:image:height", "og:image:alt", "twitter:card"] if base else [])
+    here = lambda u: os.path.join(out, *u[len(base):].split("?")[0].split("/"))  # noqa: E731
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    for dp, _dn, fn in os.walk(out):
+        for x in fn:
+            if not x.endswith(".html"):
+                continue
+            s, rel = text(dp, x), os.path.relpath(os.path.join(dp, x), out).replace(os.sep, "/")
+            meta = {k: html.unescape(val) for k, val in re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]*)">', s)}
+            title = html.unescape(re.search(r"<title>(.*?)</title>", s).group(1))
+            if title in seen:
+                bad.append(f"{rel}: 題名が {seen[title]} と同じ")
+            seen[title] = rel
+            bad += [f"{rel}: {k} がない" for k in ["description"] + (need if rel != "404.html" else []) if not meta.get(k)]
+            if ("noindex" in meta.get("robots", "")) != (rel == "404.html" or rel.startswith("botsu/")):
+                bad.append(f"{rel}: 検索に出すかどうかが決まりと違う")
+            if base and rel != "404.html" and meta.get("og:image"):
+                p = here(meta["og:image"])
+                if not meta["og:image"].startswith(base) or not os.path.isfile(p):
+                    bad.append(f"{rel}: 共有の絵が実在しない {meta['og:image']}")
+                elif Image:
+                    with Image.open(p) as im:
+                        if [str(n) for n in im.size] != [meta["og:image:width"], meta["og:image:height"]]:
+                            bad.append(f"{rel}: 共有の絵の大きさが {im.size} で、書いた値と違う")
+                if meta["og:url"] + "index.html" != base + rel:
+                    bad.append(f"{rel}: og:url が場所と違う {meta['og:url']}")
+    bad += [f"assets/{n} がない" for n in ICONS if not os.path.isfile(os.path.join(out, "assets", n))]
+    bad += [f"manifest の {i['src']} がない" for i in load(out, "manifest.webmanifest")["icons"] if not os.path.isfile(os.path.join(out, i["src"]))]
+    if base and text(out, "sitemap.xml").count("<loc>") != len(items) + 1:
+        bad.append("サイトマップの件数が違う")
+    if bad:
+        sys.exit("ページの点検で外れた所があります:\n  " + "\n  ".join(bad[:20]))
+    print(f"ページの点検 {len(seen)} 件、題名・説明・共有の絵・アイコンよし")
 
 
 def check_web(t):
@@ -421,18 +505,38 @@ def check_web(t):
         sys.exit(f"{t['rel']}/web/web.json: 値の形が決まりに外れています（動き・色・数・source）")
 
 
-def small_thumbs(out, ts):
-    """一覧用の小さい絵を作る（Pillow がある所だけ。ないときは、いつもの絵だけを使う）。"""
+def pictures(out, ts):
+    """一覧用の小さい絵と、共有したときに出る横長の絵（share.jpg）を作る（Pillow がある所だけ。ないときは、いつもの絵を使う）。"""
     try:
-        from PIL import Image
+        from PIL import Image, ImageDraw
     except ImportError:
-        print("注意: Pillow がないので、一覧用の小さい絵を作りません（4・5 個並びの読み込みが重くなる）")
+        print("注意: Pillow がないので、一覧用の小さい絵と、共有用の横長の絵を作りません")
         return
+
+    def share(dest, ims, paper, botsu):
+        """1200×630 のまん中に並べる。1 体なら、正方形に切られても全身が残る大きさにする。"""
+        im = Image.new("RGB", (1200, 630), paper)
+        for k, i in enumerate(ims):
+            i = i.crop(i.getbbox())
+            z = min(600 / i.width, 510 / i.height, 1.3) if len(ims) == 1 else min(270 / i.width, 300 / i.height)
+            i = i.resize((round(i.width * z), round(i.height * z)), Image.LANCZOS)
+            im.paste(i, (round(600 + (k - (len(ims) - 1) / 2) * 286 - i.width / 2), 325 - i.height // 2 if len(ims) == 1 else 480 - i.height), i)
+        if botsu:                   # ボツのカタログの上に付く、斜めのしま
+            d = ImageDraw.Draw(im)
+            d.rectangle((0, 0, 1200, 26), fill="#9a3b2c")
+            for x in range(-60, 1240, 60):
+                d.polygon([(x, 26), (x + 26, 0), (x + 56, 0), (x + 30, 26)], fill="#f1d7cf")
+        im.save(dest, "jpeg", quality=84, optimize=True, progressive=True)
+    bad = [t for t in ts if t.get("dir")]
+    load_ = lambda t: Image.open(os.path.join(out, t.get("dir", "items"), t["id"], "thumb.webp")).convert("RGBA")  # noqa: E731
+    if bad:
+        share(os.path.join(out, "botsu", "share.jpg"), [load_(t) for t in bad[:4]], GROUND_BOTSU, True)
     for t in ts:
         d = os.path.join(out, t.get("dir", "items"), t["id"])
-        with Image.open(os.path.join(d, "thumb.webp")) as im:
-            im.convert("RGBA").resize((SMALL, SMALL), Image.LANCZOS).save(os.path.join(d, "thumb_s.webp"), "webp", quality=80, alpha_quality=70, method=6)
-        t["small"] = True
+        im = load_(t)
+        im.resize((SMALL, SMALL), Image.LANCZOS).save(os.path.join(d, "thumb_s.webp"), "webp", quality=80, alpha_quality=70, method=6)
+        share(os.path.join(d, "share.jpg"), [im], t["paper"], bool(t.get("dir")))
+        t["small"] = t["share"] = True
 
 
 def fonts(out):
@@ -443,7 +547,8 @@ def fonts(out):
         pages += [os.path.join(dp, x) for x in fn if x.endswith(".html")]
         for x in fn:
             if x.endswith((".html", ".js")):
-                use |= set(html.unescape(text(dp, x)))
+                s = text(dp, x)
+                use |= set(s if x.endswith(".js") else html.unescape("".join(re.findall(r'placeholder="([^"]*)"', s)) + re.sub(r"<[^>]+>", "", s.split("<body", 1)[1])))    # 画面に出る字だけ
     use = "".join(sorted(c for c in use if c >= " "))
     url = FONT + "&text=" + quote(use, safe="")
     if len(url) > 15000:           # Google が 15,394 字の URL まで返すのを確かめた（2026-12-30）
@@ -493,7 +598,7 @@ def main():
     os.makedirs(os.path.join(out, "items"))
     if bad:
         os.makedirs(os.path.join(out, "botsu"))
-    v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js"), words()
+    v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js", *("assets/" + n for n in ICONS)), words()
     for t in items + bad:
         t["data"] = load(ROOT, t["rel"], "web", "web.json")
         check_web(t)
@@ -501,7 +606,7 @@ def main():
         t["paper"] = paper(t["data"].get("tone") or next(iter(t["data"]["colors"].values()))["main"])
         dest = os.path.join(out, t.get("dir", "items"), t["id"])
         shutil.copytree(os.path.join(ROOT, t["rel"], "web"), dest, ignore=shutil.ignore_patterns("web.json"))
-    small_thumbs(out, items + bad)
+    pictures(out, items + bad)
     base = a.base_url.rstrip("/") + "/" if a.base_url else ""
     for t in items + bad:
         with open(os.path.join(out, t.get("dir", "items"), t["id"], "index.html"), "w", encoding="utf-8") as f:
@@ -513,7 +618,11 @@ def main():
             f.write(botsu_page(cfg, items, bad, shelves[:1], v, base))
     shutil.copytree(os.path.join(SITE, "assets"), os.path.join(out, "assets"))
     shutil.copy(os.path.join(SITE, SHARE), os.path.join(out, "assets"))
+    with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
+        f.write(lost_page(cfg, v, base, next((t["id"] for t in items if t["id"] == "hakaba_obake"), "")))
+    outside(out, cfg, items, base)
     fonts(out)
+    check_pages(out, items, base)
     with open(os.path.join(out, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump({"license": {h["id"]: h["lic"] for h in shelves}, "styles": [{"id": h["id"], "label": h["label"], "groups": {g: name for g, name, _ in groups_of(items, h)}} for h in shelves],
                    "items": [{"id": t["id"], "title": t["title"], "style": t["style"], "group": t["group"], "path": t["rel"],
