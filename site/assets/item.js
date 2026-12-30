@@ -144,7 +144,7 @@ gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
 const SVS = `attribute vec2 q;uniform mat4 M;uniform vec3 at;uniform vec2 r;varying vec2 c;void main(){c=q;gl_Position=M*vec4(at.x+q.x*r.x,at.y,at.z+q.y*r.y,1.);}`;
 const SFS = `precision mediump float;varying vec2 c;uniform float a;void main(){float d=clamp(1.-length(c),0.,1.);gl_FragColor=vec4(.09,.16,.16,1.)*a*d*d*(3.-2.*d);}`;
 
-let gl, prog, shade, buf, model, P, N, tex = {}, stand, home, view, raf = 0, now = null, ran = null, times = 0, state = 0, hope = 0, want = null;
+let gl, prog, shade, buf, model, P, N, tex = {}, stand, home, view, raf = 0, now = null, ran = null, opened = null, times = 0, state = 0, hope = 0, want = null;
 const program = (v, f) => {
   const p = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
@@ -270,7 +270,7 @@ function measure() {
 
 // ---- 動き ----
 const press = (sel, on) => all(sel + ' button').forEach(b => b.setAttribute('aria-pressed', on(b)));
-function rest() { cancelAnimationFrame(raf); now = null; ran = null; stand = pose(model, model.clips.stand, 0, P, N); home = view = frame(stand, P); if (ACT.actions) home.lo -= (home.hi - home.lo) * .14; press('#moves', () => false); draw(); }
+function rest() { cancelAnimationFrame(raf); now = null; ran = null; opened = null; stand = pose(model, model.clips.stand, 0, P, N); home = view = frame(stand, P); if (ACT.actions) home.lo -= (home.hi - home.lo) * .14; press('#moves', () => false); draw(); }
 function play(k) {
   const clip = model.clips[k];
   if (!clip) return;
@@ -296,41 +296,55 @@ function mix(a) {
   const list = a.clips.map(c => ({ ...model.clips[c.name], at: c.at }));
   return { len: Math.max(...list.map(c => c.at + c.len)), ch: list.flatMap(c => c.ch.map(x => ({ ...x, time: x.time.map(t => t + c.at) }))) };
 }
+// 開けたあとの扉のように、行ったままの動きは、次に押すと戻る
+const side = i => { const a = ACT.actions[i]; return opened === i ? a.back : a; };
 function buttons() {
   const stop = !!ACT.states?.[state].stop;
   for (const b of all('#acts button')) {
     const mine = now === b.dataset.i, off = stop || now && !(mine && ACT.actions[b.dataset.i].skip);
     b.toggleAttribute('aria-disabled', false); if (off) b.setAttribute('aria-disabled', 'true');
-    b.textContent = mine && !off ? 'とばす' : ACT.actions[b.dataset.i].name;
+    b.textContent = mine && !off ? 'とばす' : side(b.dataset.i).name;
   }
 }
 // 少しだけ引く。上から落ちてくる物や、散る物は、枠の外から入り、外へ出てよい
 const near = (w, h) => { const d = (h.hi - h.lo) * .06; return { ...h, r: Math.min(w.r, h.r * 1.08), lo: Math.max(w.lo, h.lo - d), hi: Math.min(w.hi, h.hi + d) }; };
+// 離して並べた素材で、動かす部品（focus）だけを大きく見る範囲。動きの初めから終わりまでが入る。下は、ボタンの分だけ空ける
+const closeup = (clip, names) => {
+  const on = names.map(n => model.nodes.findIndex(x => x.name === n)), p = new Float32Array(P.length), n = new Float32Array(N.length), f = { r: .1, lo: 1e9, hi: -1e9 }, q = [];
+  for (let i = 0; i <= 14; i++) { pose(model, clip, clip.len * i / 14, p, n); for (let v = 0; v < p.length / 3; v++) if (on.includes(model.joints[model.ji[v * 4]])) q.push(p[v * 3], p[v * 3 + 1], p[v * 3 + 2]); }
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  q.forEach((x, i) => { lo[i % 3] = Math.min(lo[i % 3], x); hi[i % 3] = Math.max(hi[i % 3], x); });
+  f.x = (lo[0] + hi[0]) / 2; f.z = (lo[2] + hi[2]) / 2; f.r = Math.max(reach(q, f.x, f.z), .1); f.hi = hi[1]; f.lo = lo[1] - (hi[1] - lo[1]) * .14;
+  return f;
+};
+const held = () => now && (ACT.front || ACT.actions?.[now]?.focus);    // 向きや大きさを動きに合わせている間は、手で動かさない
 let jump = null;
 function act(i) {
   const a = ACT.actions[i];
   if (now === i && a.skip) { jump(); return; }
   if (now || ACT.states?.[state].stop) return;                     // 動いている間に押されても、そのまま続ける
+  const s0 = view, b = side(i), back = b !== a;
   rest();
-  const clip = a.clip ||= mix(a), wide = a.wide ||= near(around(clip, home), home), next = () => (a.show || []).flatMap(k => paint(k, times + 1));
+  const clip = b.clip ||= mix(b), wide = a.wide ||= a.focus ? closeup(clip, a.focus) : near(around(clip, home), home), next = () => (a.show || []).flatMap(k => paint(k, times + 1));
   now = i; ran = a;
   if (next().every(u => tex[u])) times++;                          // 次の色がまだ届いていなければ、前と同じ色
   buttons(); say('動いています');
   // 正面から見る前提の動きは、正面へ向き直る
-  const from = { yaw: ((S.yaw + 180) % 360 + 360) % 360 - 180, pitch: S.pitch, zoom: S.zoom, panX: S.panX || 0, panY: S.panY || 0 }, to = ACT.front ? { yaw: ACT.front[0], pitch: ACT.front[1], zoom: 1, panX: 0, panY: 0 } : {};
+  const from = { yaw: ((S.yaw + 180) % 360 + 360) % 360 - 180, pitch: S.pitch, zoom: S.zoom, panX: S.panX || 0, panY: S.panY || 0 }, to = ACT.front ? { yaw: ACT.front[0], pitch: ACT.front[1], zoom: 1, panX: 0, panY: 0 } : a.focus ? { zoom: 1, panX: 0, panY: 0 } : {};
+  const first = a.focus ? s0 : home, last = a.focus && a.back && !back ? wide : home, long = clip.len + (a.focus && last === home ? .7 : 0), slow = a.focus ? .5 : .2;
   const ease = e => { e = Math.max(0, Math.min(1, e)); return e * e * (3 - 2 * e); };
   let t0 = 0;
   const end = () => {
-    cancelAnimationFrame(raf); Object.assign(S, to); view = home; now = null; draw(pose(model, clip, clip.len, P, N));
-    buttons(); say(a.done || idle()); load(next()).catch(() => {});  // 次の色を先に読む
+    cancelAnimationFrame(raf); Object.assign(S, to); view = last; now = null; opened = a.back && !back ? i : null; draw(pose(model, clip, clip.len, P, N));
+    buttons(); say(b.done || idle()); load(next()).catch(() => {});  // 次の色を先に読む
   };
   const step = t => {
     t0 ||= t;
-    const s = (t - t0) / 1000, z = calm ? 1 : ease(s / .4), w = Math.min(ease(s / .2), ease((clip.len - s) / .4));
-    if (s >= clip.len) return end();
+    const s = (t - t0) / 1000, z = calm ? 1 : ease(s / .4), w = calm && a.focus ? 1 : ease(s / slow), o = ease((long - s) / .4);
+    if (s >= long) return end();
     for (const q in to) S[q] = from[q] + (to[q] - from[q]) * z;
-    view = Object.fromEntries(Object.keys(home).map(q => [q, home[q] + (wide[q] - home[q]) * w]));
-    draw(pose(model, clip, s, P, N));
+    view = Object.fromEntries(Object.keys(home).map(q => { const x = first[q] + (wide[q] - first[q]) * w; return [q, last[q] + (x - last[q]) * o]; }));
+    draw(pose(model, clip, Math.min(s, clip.len), P, N));
     raf = requestAnimationFrame(step);
   };
   jump = end; raf = requestAnimationFrame(step);
@@ -356,15 +370,15 @@ function paints() {
   press('#ver', b => b.dataset.v === S.ver);
   if (!now) draw();
 }
-const zoomTo = z => { if (now && ACT.front) return; S.zoom = Math.max(.6, Math.min(5, z)); if (S.zoom <= 1) S.panX = S.panY = 0; if (!now) draw(); };
-const spin = (dx, dy) => { if (now && ACT.front) return; S.yaw -= dx; S.pitch = Math.max(-80, Math.min(85, S.pitch + dy)); if (!now) draw(); };
+const zoomTo = z => { if (held()) return; S.zoom = Math.max(.6, Math.min(5, z)); if (S.zoom <= 1) S.panX = S.panY = 0; if (!now) draw(); };
+const spin = (dx, dy) => { if (held()) return; S.yaw -= dx; S.pitch = Math.max(-80, Math.min(85, S.pitch + dy)); if (!now) draw(); };
 function wire() {
   if ($('#moves')) $('#moves').onclick = e => { const b = e.target.closest('button'); if (b) play(b.dataset.k); };
   $('#zin').onclick = () => zoomTo(S.zoom * 1.4);
   $('#zout').onclick = () => zoomTo(S.zoom / 1.4);
   if ($('#acts')) $('#acts').onclick = e => { const b = e.target.closest('button'); if (b) act(b.dataset.i); };
   if ($('#states')) $('#states').onclick = e => { const b = e.target.closest('button'); if (b && +b.dataset.i !== hope) turn(+b.dataset.i); };
-  $('#zre').onclick = () => { if (now && ACT.front) return; Object.assign(S, { yaw: D.view[0], pitch: D.view[1], zoom: 1, panX: 0, panY: 0 }); if (!now) draw(); };
+  $('#zre').onclick = () => { if (held()) return; Object.assign(S, { yaw: D.view[0], pitch: D.view[1], zoom: 1, panX: 0, panY: 0 }); if (!now) draw(); };
   if ($('#ver')) $('#ver').onclick = async e => {
     const b = e.target.closest('button');
     if (!b || b.dataset.v === (want || S.ver)) return;

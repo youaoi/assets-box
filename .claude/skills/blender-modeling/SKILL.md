@@ -36,6 +36,7 @@ timeout 900 blender -b --factory-startup -P aboxx-props/source/<スクリプト>
 |---|---|---|
 | `hinoki.py`・`lantern.py`・`navy.py`・`fuji.py` | 部屋のテーマごとの棚の枠・机・椅子・灯り・敷物・壁の絵 | `<出力フォルダ> [素材名,…]`（省略で全部）。素材名はハイフン（`shelf-koshi`）。名前の後ろに `:512` で色の画像の辺を指定できるスクリプトもある（`fit.py`・`shelf_props.py`） |
 | `fit.py` | 部屋ごとの扉・扉の枠・額の縁・全身鏡（1 部屋 1 glb） | `<出力フォルダ> [部屋[:色の画像の辺],…]`（既定 1024。本番は 512 で作った） |
+| `door.py`（Blender は要らない） | 扉の glb に、開ける動きと閉める動きを入れる。`fit.py` が書き出しのあとに自動で呼ぶ。動きだけを直すときは、これを直接かける | `<扉の glb>…` |
 | `aboxx-game-kits/source/` の `shelf_props.py` | 「遊ぶ」の棚に置くゲーム 5 点（共通コードは `aboxx-props/source/` を読み込む） | `<出力フォルダ> <名前[:色の画像の辺],…>`（省略で全部・512） |
 | `shelf_walnut.py` | 既存 4 部屋の棚の枠 | `<出力フォルダ>` |
 | `zabuton.py` | 座布団（色ちがい） | `<出力 .glb の絶対パス> <色の名前>`（`ai`・`karashi`・`matsuba`・`enji`・`sumi`・`kinari`）。色の画像の辺は環境変数 `COLOR_PX`（既定 1024、部屋の家具は 512） |

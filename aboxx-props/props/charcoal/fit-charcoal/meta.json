@@ -37,11 +37,12 @@
     "Shine"
   ],
   "files": {
-    "fit-charcoal.glb": 574932,
+    "action.json": 254,
+    "fit-charcoal.glb": 579712,
     "fit-charcoal_albedo.png": 190289,
     "fit-charcoal_ao-roughness-metallic.png": 313905
   },
-  "bytes": 1079126,
+  "bytes": 1084160,
   "adoption_cards": [],
   "app_status": "使用中（扉・額・鏡）",
   "app_paths": [

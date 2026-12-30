@@ -37,11 +37,12 @@
     "Shine"
   ],
   "files": {
-    "fit-fuji.glb": 840536,
+    "action.json": 254,
+    "fit-fuji.glb": 845316,
     "fit-fuji_albedo.png": 301396,
     "fit-fuji_ao-roughness-metallic.png": 390727
   },
-  "bytes": 1532659,
+  "bytes": 1537693,
   "adoption_cards": [],
   "app_status": "使用中（扉・額・鏡）",
   "app_paths": [

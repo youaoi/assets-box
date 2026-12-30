@@ -7,6 +7,7 @@
   "web_parts": {
     "together": ["gacha-sold-out", "gacha-complete", "gacha-complete-en"],
     "hide": ["Handle", "Shine", "Daishi", "Glass", "Dome"],
+    "always": ["Handle", "Shine"],
     "at": {"Casing": [0, 0, 0], "Leaf": [0, 0, 0], "Frame": [2.5, 2.35, 0], "Mirror": [2.5, 0, 0.1],
            "Body": [0, 0, 0], "Knob": [0, 0, 0], "Capsules": [0, 0, 0], "Base": [0, 0, 0], "Lid": [0, 0, 0], "Lower": [0, 0, 0], "Upper": [0, 0, 0]},
     "with": {"Leaf": "Casing", "Knob": "Body", "Capsules": "Body", "Base": "Body", "Lid": "Body", "Upper": "Lower"},
@@ -20,7 +21,7 @@
     "materials": 1,
     "skins": 0,
     "animations": 0,
-    "animations_only_for": {"gacha-block": ["roll", "turn"], "gacha-window": ["roll", "turn"], "gacha-dome": ["roll", "turn"], "gacha-complete": ["celebrate"], "gacha-complete-en": ["celebrate"]},
+    "animations_only_for": {"gacha-block": ["roll", "turn"], "gacha-window": ["roll", "turn"], "gacha-dome": ["roll", "turn"], "gacha-complete": ["celebrate"], "gacha-complete-en": ["celebrate"], "fit-ash": ["close", "open"], "fit-charcoal": ["close", "open"], "fit-fuji": ["close", "open"], "fit-hinoki": ["close", "open"], "fit-lantern": ["close", "open"], "fit-navy": ["close", "open"], "fit-porcelain": ["close", "open"], "fit-sage": ["close", "open"]},
     "extensions_used": []
   },
   "images": {

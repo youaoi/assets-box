@@ -128,13 +128,13 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
     const act = [...d.querySelectorAll('#acts button')].filter(b => !b.hidden), st = [...d.querySelectorAll('#states button')], cap = d.getElementById('cap'), off = b => b.getAttribute('aria-disabled') === 'true';
     if (act.length !== (a.actions || []).length || st.length !== (a.states || []).length) { ng('ボタンの数'); continue; }
     for (const [i, b] of act.entries()) {
-      const x = a.actions[i], end = () => b.textContent === x.name && !off(b);
+      const x = a.actions[i], end = (n = x.name) => b.textContent === n && !off(b), away = x.back ? x.back.name : x.name;    // 行ったままの動き（扉）は、終わるとボタンが「戻す」名前になる
       b.click(); await wait(300);
       if (x.skip ? b.textContent !== 'とばす' : !off(b)) ng(x.name + ' 押しても動かない');
       if (x.skip) { b.click(); await wait(50); if (!end()) ng(x.name + ' 飛ばせない'); b.click(); } else { b.click(); b.click(); }
       if (d.querySelectorAll('#ver button').length > 1) { const to = d.querySelector('#ver [aria-pressed=false]'); to.click(); if (!await until(() => to.getAttribute('aria-pressed') === 'true')) ng('途中の貼り替え'); }
-      if (!await until(end) || x.done && cap.textContent !== x.done && !d.querySelector('#ver')) ng(x.name + ' 終わらない');
-      b.click(); await wait(100); if (!await until(end)) ng(x.name + ' 2 回目');
+      if (!await until(() => end(away)) || x.done && cap.textContent !== x.done && !d.querySelector('#ver')) ng(x.name + ' 終わらない');
+      b.click(); await wait(100); if (!await until(() => end())) ng(x.name + ' 2 回目');
     }
     for (const i of st.length ? [...st.keys(), 0] : []) {
       st[i].click(); if (!await until(() => st[i].getAttribute('aria-pressed') === 'true')) { ng(a.states[i].name + ' 替わらない'); continue; }

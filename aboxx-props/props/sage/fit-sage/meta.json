@@ -37,11 +37,12 @@
     "Shine"
   ],
   "files": {
-    "fit-sage.glb": 727116,
+    "action.json": 254,
+    "fit-sage.glb": 731896,
     "fit-sage_albedo.png": 281019,
     "fit-sage_ao-roughness-metallic.png": 368719
   },
-  "bytes": 1376854,
+  "bytes": 1381888,
   "adoption_cards": [],
   "app_status": "使用中（扉・額・鏡）",
   "app_paths": [

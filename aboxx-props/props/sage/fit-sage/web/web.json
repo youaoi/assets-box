@@ -1,5 +1,5 @@
 {
- "source": "141b6507218ad7bc1466dd8aeacb00ad8e69f029d6f61a6816ccc164ba0d4b31",
+ "source": "332872a5d23f3c9949a5c5b13042825b9d26f8e0cd6a0e946a3e3da1521a49f9",
  "form": "pbr",
  "triangles": 1166,
  "texture": "512x512",
@@ -30,16 +30,20 @@
   }
  ],
  "view": [
-  24,
+  -24,
   9
  ],
  "ground": true,
- "tone": "7c6858",
+ "tone": "7b6757",
  "skins": [
   ""
  ],
  "maps": [
   "arm"
+ ],
+ "moves": [
+  "open",
+  "close"
  ],
  "files": [
   "albedo.webp",

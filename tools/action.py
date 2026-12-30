@@ -11,7 +11,8 @@ rows = lambda x: isinstance(x, list) and bool(x) and all(isinstance(y, dict) for
 SHAPE = {     # 項目: (値の形, 要るか)
     "": {"actions": (rows, 0), "states": (rows, 0), "attach": (lambda x: isinstance(x, dict) and all(isinstance(y, dict) for y in x.values()), 0), "picture": (lambda x: isinstance(x, dict), 0),
          "clear": (words, 0), "view": (nums(2), 0), "front": (nums(2), 0)},
-    "actions": {"name": (word(8), 1), "clips": (rows, 1), "show": (words, 0), "done": (word(20), 0), "skip": (lambda x: isinstance(x, bool), 0)},
+    "actions": {"name": (word(8), 1), "clips": (rows, 1), "show": (words, 0), "done": (word(20), 0), "skip": (lambda x: isinstance(x, bool), 0), "back": (lambda x: isinstance(x, dict), 0), "focus": (words, 0)},
+    "back": {"name": (word(8), 1), "clips": (rows, 1), "done": (word(20), 0)},
     "clips": {"name": (word(60), 1), "at": (lambda x: num(x) and 0 <= x <= 60, 1)},
     "states": {"name": (word(8), 1), "hide": (words, 0), "show": (words, 0), "glow": (lambda x: num(x) and 0 <= x <= 1, 0), "stop": (word(20), 0)},
     "attach": {"id": (word(60), 1), "to": (word(60), 1), "at": (nums(3), 0), "tilt": (num, 0), "skins": (words, 0)},
@@ -52,7 +53,9 @@ def problems(dp, root, j, meta_of):
         for k in ("actions", "states"):
             for i, x in enumerate(act.get(k, [])):
                 shape(x, k, f"action.json の {k}[{i}]")
-                for c in x.get("clips", []) if not out else []:
+                if "back" in x and not out:
+                    shape(x["back"], "back", f"action.json の {k}[{i}].back")
+                for c in x.get("clips", []) + x.get("back", {}).get("clips", []) if not out else []:
                     shape(c, "clips", f"action.json の {k}[{i}].clips")
         for k, x in act.get("attach", {}).items():
             shape(x, "attach", f"action.json の attach.{k}")
@@ -68,13 +71,14 @@ def problems(dp, root, j, meta_of):
         names = [x["name"] for x in act.get(k, [])]
         if len(set(names)) < len(names):
             out.append(f"action.json: {k} の名前が重なっている")
+    out += [f"action.json: back と skip・show は、一緒に書けない（{x['name']}）" for x in act.get("actions", []) if "back" in x and ("skip" in x or "show" in x)]
     nodes = {n.get("name") for n in j["nodes"]}
     parts, clips, have = {n.get("name") for n in j["nodes"] if "mesh" in n}, {a.get("name"): a for a in j.get("animations", [])}, act.get("attach", {})
     hide, used = {h for s in act.get("states", []) for h in s.get("hide", [])}, {s for x in act.get("actions", []) + act.get("states", []) for s in x.get("show", [])}
-    play = {c["name"] for x in act.get("actions", []) for c in x["clips"]}
+    play = {c["name"] for x in act.get("actions", []) for y in (x, x.get("back", {})) for c in y.get("clips", [])}
     out += [f"action.json: glb にない動き {c}" for c in sorted(play - set(clips))]
     out += [f"action.json: 使っていない動き {c}" for c in sorted(set(clips) - play)]
-    out += [f"action.json: glb にない部品 {p}" for p in sorted((hide | set(act.get("clear", [])) | ({act["picture"]["part"]} if "picture" in act else set())) - parts)]
+    out += [f"action.json: glb にない部品 {p}" for p in sorted((hide | set(act.get("clear", [])) | ({act["picture"]["part"]} if "picture" in act else set()) | {p for x in act.get("actions", []) for p in x.get("focus", [])}) - parts)]
     out += [f"action.json: attach にない物 {s}" for s in sorted(used - set(have))] + [f"action.json: 使っていない attach {s}" for s in sorted(set(have) - used)]
     for k, x in have.items():
         m = meta_of(x["id"])

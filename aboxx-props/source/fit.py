@@ -12,6 +12,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from partkit import *
+import door
 
 AWAY = 4.0
 ORDER = ["Leaf", "Casing", "Frame", "Mirror"]
@@ -564,6 +565,7 @@ def make(room, px):
         c.select_set(True)
     name = "fit-" + room
     bpy.ops.export_scene.gltf(filepath=out(name), export_format="GLB", use_selection=True, export_apply=True, export_tangents=False, export_animations=False, export_extras=False)
+    door.add(out(name))  # 開ける動きと閉める動き
     print("GLB", name, px, os.path.getsize(out(name)))
 
 

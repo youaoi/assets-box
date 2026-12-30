@@ -37,11 +37,12 @@
     "Shine"
   ],
   "files": {
-    "fit-porcelain.glb": 774492,
+    "action.json": 254,
+    "fit-porcelain.glb": 779268,
     "fit-porcelain_albedo.png": 297876,
     "fit-porcelain_ao-roughness-metallic.png": 378447
   },
-  "bytes": 1450815,
+  "bytes": 1455845,
   "adoption_cards": [],
   "app_status": "使用中（扉・額・鏡）",
   "app_paths": [

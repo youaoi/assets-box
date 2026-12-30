@@ -37,11 +37,12 @@
     "Shine"
   ],
   "files": {
-    "fit-lantern.glb": 791016,
+    "action.json": 254,
+    "fit-lantern.glb": 795796,
     "fit-lantern_albedo.png": 290579,
     "fit-lantern_ao-roughness-metallic.png": 382865
   },
-  "bytes": 1464460,
+  "bytes": 1469494,
   "adoption_cards": [],
   "app_status": "使用中（扉・額・鏡）",
   "app_paths": [

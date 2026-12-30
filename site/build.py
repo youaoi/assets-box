@@ -413,7 +413,7 @@ def prop_parts(t):
     if t.get("act"):
         ctrl = act_parts(t, data, skins)
         if d.get("moves"):
-            facts.insert(1, ("動き", f'{len(d["moves"])}<small>{esc("・".join(a["name"] for a in t["act"]["actions"]))}</small>'))
+            facts.insert(1, ("動き", f'{len(d["moves"])}<small>{esc("・".join(x["name"] for a in t["act"]["actions"] for x in (a, a.get("back")) if x))}</small>'))
         return data, ctrl, facts, [(t["id"] + ".glb", "3Dモデル")], name, "材質の絵と設定" if "action.json" in fl else "材質の絵"
     return data, segment("色ちがい", skins), facts, [(t["id"] + ".glb", "3Dモデル")], name, "材質の絵"
 

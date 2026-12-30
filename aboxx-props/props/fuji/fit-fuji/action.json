@@ -1,0 +1,6 @@
+{
+  "actions": [
+    {"name": "開ける", "clips": [{"name": "open", "at": 0}], "done": "もう一度押すと閉まります", "back": {"name": "閉める", "clips": [{"name": "close", "at": 0}]}, "focus": ["Casing", "Leaf"]}
+  ],
+  "view": [-24, 9]
+}

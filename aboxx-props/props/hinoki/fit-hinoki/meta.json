@@ -37,11 +37,12 @@
     "Shine"
   ],
   "files": {
-    "fit-hinoki.glb": 675576,
+    "action.json": 254,
+    "fit-hinoki.glb": 678120,
     "fit-hinoki_albedo.png": 233248,
     "fit-hinoki_ao-roughness-metallic.png": 337319
   },
-  "bytes": 1246143,
+  "bytes": 1248941,
   "adoption_cards": [],
   "app_status": "使用中（扉・額・鏡）",
   "app_paths": [

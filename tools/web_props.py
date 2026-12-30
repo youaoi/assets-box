@@ -9,7 +9,8 @@ tools/init_meta.py が、取り込みのときに自動で呼ぶ。元のファ�
   web/web.json        元のファイルの指紋（source）と、実物から数えた値（三角形・大きさ）。指紋が元と違えば、表示用が古い（tools/check_asset.py が見る）
 形のない素材（材質の絵）は、image.webp と thumb.webp だけを作る。
 style.json の web_parts: hide＝見せない部品、at＝部品の置き場 {名前: [x, y, z]}（ない部品は右へ並べる）、names＝大きさを書くときの日本語名、with＝ひとまとめに測る相手、together＝部品を glb の置き場のまま組んで、1 つの物として見せる素材
-action.json（動きと状態の設定。aboxx-props/ACTIONS.md）がある素材は、動きがあれば、部品を glb の置き場のまま組んで、部品ごとの骨と動きを残す。隠す部品・絵を差し替える面・透明の板は、分けて描けるようにする"""
+action.json（動きと状態の設定。aboxx-props/ACTIONS.md）がある素材は、動きがあれば、部品を glb の置き場のまま組んで、部品ごとの骨と動きを残す。隠す部品・絵を差し替える面・透明の板は、分けて描けるようにする。
+web_parts の at で離して並べる素材（扉・額・鏡の組）は、並べた置き場のまま動かす。hide のうち always に書いた部品は、動きがある素材でも見せない"""
 import argparse
 import concurrent.futures as cf
 import gzip
@@ -84,8 +85,8 @@ def layers_of(act, names):
     return ["main"] + [n for n in names if n in apart and n not in clear] + clear
 
 
-def moving(j, body, parts, layers):
-    """部品ごとの骨（頂点は、自分の部品の骨だけについて動く）と、動きと、描く順の組。形のない置き場も骨に残す（ほかの物を付けて動かすため）。"""
+def moving(j, body, parts, layers, at):
+    """at は、部品を並べる置き場。部品ごとの骨（頂点は、自分の部品の骨だけについて動く）と、動きと、描く順の組。形のない置き場も骨に残す（ほかの物を付けて動かすため）。"""
     names = [n.get("name", "") for n in j["nodes"]]
     if len(set(names)) < len(names) or "" in names:
         raise ValueError("動きや状態のある素材は、部品に、重ならない名前を付けてください")
@@ -100,6 +101,18 @@ def moving(j, body, parts, layers):
         walk(r, np.eye(4))
     if any(abs(np.linalg.det(world[i][:3, :3])) < 1e-9 for i in range(len(nodes))):
         raise ValueError("置いたままの姿の拡大に 0 があります（初めに見せない物は、動きの最初のコマで 0 にしてください）")
+    for i in list(roots):                                          # 離して並べる部品は、置き場の節でくるむ。動きは、もとの節のまま
+        d = at.get(names[i], [0, 0, 0])
+        if any(d):
+            nodes.append({"name": names[i] + " の置き場", "translation": list(d), "children": [i]})
+            world[len(nodes) - 1] = W.trs(nodes[-1])
+            roots = [len(nodes) - 1 if r == i else r for r in roots]
+
+            def shift(k, m=world[len(nodes) - 1]):
+                world[k] = m @ world[k]
+                for c in j["nodes"][k].get("children", []):
+                    shift(c)
+            shift(i)
     inv = np.array([np.linalg.inv(world[i]).T for i in range(len(nodes))])    # 列ごとに並べる
     joint = np.concatenate([np.full(len(p[1]), names.index(p[0])) for p in parts])
     kind = np.concatenate([np.full(len(p[4]), layers.index(p[0]) if p[0] in layers else 0) for p in parts])
@@ -251,9 +264,10 @@ def convert(src, force=False):
         layers = layers_of(act, [x.get("name", "") for x in j["nodes"] if "mesh" in x])
         moves = bool(act and (j.get("animations") or len(layers) > 1))
         if moves:
-            rule = {**rule, "hide": []}
-        if whole or moves:                                         # 札や看板のように、部品が初めから組み上がっている素材
-            ns = [x["name"] for x in j["nodes"] if "mesh" in x]
+            rule = {**rule, "hide": rule.get("always", [])}
+        ns = [x.get("name", "") for x in j["nodes"] if "mesh" in x]
+        apart = any(any(rule.get("at", {}).get(x, [])) for x in ns)   # 扉・額・鏡の組のように、離して並べる素材
+        if whole or moves and not apart:                           # 札や看板のように、部品が初めから組み上がっている素材
             rule = {**rule, "at": dict.fromkeys(ns, [0, 0, 0]), "with": dict.fromkeys(ns, ns[0])}
         emb, parts = embedded_images(j, body), parts_of(j, body, rule)
         P, N, U = (np.concatenate([p[i] for p in parts]) for i in (1, 2, 3))
@@ -261,7 +275,7 @@ def convert(src, force=False):
         for p in parts:
             F.append(p[4] + k)
             k += len(p[1])
-        F, mv = np.concatenate(F), moving(j, body, parts, layers) if moves else None
+        F, mv = np.concatenate(F), moving(j, body, parts, layers, rule.get("at", {})) if moves else None
         if mv:
             order = np.argsort(mv["kind"], kind="stable")
             F, mv["kind"] = F[order], mv["kind"][order]

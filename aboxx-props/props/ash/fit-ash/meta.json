@@ -37,11 +37,12 @@
     "Shine"
   ],
   "files": {
-    "fit-ash.glb": 713540,
+    "action.json": 254,
+    "fit-ash.glb": 718320,
     "fit-ash_albedo.png": 280473,
     "fit-ash_ao-roughness-metallic.png": 352281
   },
-  "bytes": 1346294,
+  "bytes": 1351328,
   "adoption_cards": [],
   "app_status": "使用中（扉・額・鏡）",
   "app_paths": [

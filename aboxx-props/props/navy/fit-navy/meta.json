@@ -37,11 +37,12 @@
     "Shine"
   ],
   "files": {
-    "fit-navy.glb": 759064,
+    "action.json": 254,
+    "fit-navy.glb": 763844,
     "fit-navy_albedo.png": 265200,
     "fit-navy_ao-roughness-metallic.png": 362810
   },
-  "bytes": 1387074,
+  "bytes": 1392108,
   "adoption_cards": [],
   "app_status": "使用中（扉・額・鏡）",
   "app_paths": [
