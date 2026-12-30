@@ -10,9 +10,7 @@
     "at": {"Casing": [0, 0, 0], "Leaf": [0, 0, 0], "Frame": [2.5, 2.35, 0], "Mirror": [2.5, 0, 0.1],
            "Body": [0, 0, 0], "Knob": [0, 0, 0], "Capsules": [0, 0, 0], "Base": [0, 0, 0], "Lid": [0, 0, 0], "Lower": [0, 0, 0], "Upper": [0, 0, 0]},
     "with": {"Leaf": "Casing", "Knob": "Body", "Capsules": "Body", "Base": "Body", "Lid": "Body", "Upper": "Lower"},
-    "names": {"Casing": "扉", "Frame": "額", "Mirror": "鏡"},
-    "layer": {"Daishi": "daishi", "Glass": "glass", "Dome": "glass"},
-    "daishi": {"gacha-block": "shinkai", "gacha-window": "junkfood", "gacha-dome": "uchu"}
+    "names": {"Casing": "扉", "Frame": "額", "Mirror": "鏡"}
   },
   "limits": {
     "triangles_max": 6500,

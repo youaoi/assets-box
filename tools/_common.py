@@ -79,15 +79,15 @@ def geometry(j, body):
 
 
 def asset_files(dp):
-    """素材のフォルダにある元のファイル。meta.json と、そこから作る Web 表示用（web/）は数えない。"""
-    return sorted(set(os.listdir(dp)) - {"meta.json", "web"})
+    """素材のフォルダにある元のファイル。meta.json・action.json と、そこから作る Web 表示用（web/）は数えない。"""
+    return sorted(set(os.listdir(dp)) - {"meta.json", "action.json", "web"})
 
 
 def web_source(dp):
-    """元のファイルの指紋。色替え用のファイルがある素材（木のおもちゃ）は、スキルの scripts/web.py の fingerprint と同じ計算。ほかは glb と png の全部。"""
+    """元のファイルの指紋。色替え用のファイルがある素材（木のおもちゃ）は、スキルの scripts/web.py の fingerprint と同じ計算。ほかは glb と png の全部と、あれば action.json。"""
     n, h, names = os.path.basename(dp), hashlib.sha256(), sorted(os.listdir(dp))
     toy = [f for f in names if f.startswith(n) and f.endswith((".glb", "_base.png", "_zone.png", "_iro.json"))]
-    for f in toy if n + "_iro.json" in toy else [f for f in names if f.endswith((".glb", ".png"))]:
+    for f in toy if n + "_iro.json" in toy else [f for f in names if f.endswith((".glb", ".png")) or f == "action.json"]:
         with open(os.path.join(dp, f), "rb") as fh:
             h.update(f"{f} {hashlib.sha256(fh.read()).hexdigest()}\n".encode())
     return h.hexdigest()

@@ -22,6 +22,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import action  # noqa: E402
 from _common import ROOT, styles, metas, read_glb, triangles, embedded_images, png_size, geometry, asset_files, web_problem  # noqa: E402
 
 REQUIRED_META = ["name", "kind", "rooms", "slot", "created", "generator", "triangles", "images", "files", "bytes",
@@ -129,6 +130,10 @@ def check_pair(dp, meta, style, glbs, errs):
         errs.append("動きの名前が meta と違う")
 
 
+def folder_of(name):
+    return next((d for st in styles() for d, m in metas(st) if m["name"] == name), None)
+
+
 def check_glb(dp, glb, meta, style, errs, warns):
     """glb 1 本の検査。1 素材に版違いの glb が複数あるスタイルでは、版ごとに呼ぶ。"""
     lim, im, org, kind = style["limits"], style["images"], style["origin"], meta["kind"]
@@ -164,6 +169,10 @@ def check_glb(dp, glb, meta, style, errs, warns):
             errs.append(f"動きが決まりと違う: glb {ugoki} / 決まり {sorted(yoi)}")
     elif len(ugoki) > lim["animations"]:
         errs.append("animation がある")
+    if "categories" not in style:
+        errs.extend(action.problems(dp, ROOT, j, folder_of))
+        if ugoki and not os.path.isfile(os.path.join(dp, "action.json")):
+            warns.append("動きがあるのに action.json がない（サイトで動かせない。aboxx-props/ACTIONS.md）")
     ext = set(j.get("extensionsUsed", [])) - set(lim["extensions_used"])
     if ext:
         errs.append(f"許していない拡張: {sorted(ext)}")
