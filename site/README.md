@@ -62,7 +62,7 @@ python3 -m http.server 8000 --directory /tmp/site
 
 ## Web 表示用の軽い版（各素材の `web/`）
 
-木のおもちゃは、スキル（`Potteri-wood-toys/skills/potteri-wood-toys/`）の `scripts/web.py` が、1 体 約 4.7 MB の元から約 0.3 MB の版を作ります。家具・小物・ゲームの素材は `tools/web_props.py` が、1 点 約 0.1 MB の版を作ります。取り込みの `tools/init_toy.py`・`tools/init_meta.py` が一緒に作るので、**元のファイルと同じコミットに入れます**。`web/web.json` の `source` は元のファイルの指紋（SHA-256）です。元だけを直すと指紋が合わなくなり、`tools/check_asset.py` が知らせます。
+木のおもちゃは、スキル（`Potteri-wood-toys/skills/potteri-wood-toys/`）の `scripts/web.py` が、1 体 約 4.7 MB の元から約 0.3 MB の版を作ります。家具・小物・ゲームの素材は `tools/web_props.py` が、1 点 約 0.1 MB の版を作ります。ガチャの台だけは、部品と 2 つの動きを残し、台紙・透明の板を分けて描けるようにします（`aboxx-props/style.json` の `web_parts`）。取り込みの `tools/init_toy.py`・`tools/init_meta.py` が一緒に作るので、**元のファイルと同じコミットに入れます**。`web/web.json` の `source` は元のファイルの指紋（SHA-256）です。元だけを直すと指紋が合わなくなり、`tools/check_asset.py` が知らせます。
 
 ファイルの時刻も元にそろえますが、Git は時刻を残さないので、取り寄せ直すと変わります。組になっているかは指紋で見ます。
 

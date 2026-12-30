@@ -14,17 +14,22 @@
   }
  ],
  "view": [
-  32,
-  13
+  -24,
+  10
  ],
  "ground": true,
- "tone": "cd867f",
+ "tone": "cf7a67",
  "skins": [
   ""
  ],
  "maps": [
   "arm"
  ],
+ "moves": [
+  "turn",
+  "roll"
+ ],
+ "daishi": "junkfood",
  "files": [
   "albedo.webp",
   "arm.webp",

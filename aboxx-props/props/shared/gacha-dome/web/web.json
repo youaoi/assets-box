@@ -8,23 +8,28 @@
    "name": "",
    "size": [
     0.69,
-    0.898,
+    0.989,
     0.646
    ]
   }
  ],
  "view": [
-  32,
-  13
+  -24,
+  10
  ],
  "ground": true,
- "tone": "c79fab",
+ "tone": "ab8096",
  "skins": [
   ""
  ],
  "maps": [
   "arm"
  ],
+ "moves": [
+  "turn",
+  "roll"
+ ],
+ "daishi": "uchu",
  "files": [
   "albedo.webp",
   "arm.webp",

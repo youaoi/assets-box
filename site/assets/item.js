@@ -1,5 +1,6 @@
 // 素材 1 点のページ。3D は WebGL で直接描く（外のライブラリは使わない）。形と骨と動きは model.glb.gz
 // 木のおもちゃ: 絵は base（木目と陰影）と zone（塗る場所の地図）。色の計算式は references/paint.md §2 と同じ
+// ガチャの台: 本体・台紙・カプセル・透明の板を、分けて描く。「まわす」で、つまみの動きにカプセルの動きを重ねる（aboxx-props/GACHA.md）
 // 家具・小物・ゲームの素材: 絵は albedo・arm（陰・粗さ・金属）・normal・emission。見え方の式は tools/web_props.py の look と同じ
 const $ = s => document.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
 const D = JSON.parse($('#data').textContent);
@@ -21,18 +22,33 @@ export function parseGlb(buf) {
     else { r = new C(a.count * w); for (let k = 0; k < a.count; k++) r.set(new C(buf.slice(from + k * step, from + k * step + size * w)), k * w); }
     return a.normalized ? Float32Array.from(r, x => x / (2 ** (size * 8 - (C.name.startsWith('Int') ? 1 : 0)) - 1)) : r;
   };
-  const nodes = j.nodes.map(n => ({ t: n.translation || [0, 0, 0], r: n.rotation || [0, 0, 0, 1], s: n.scale || [1, 1, 1], kids: n.children || [], mesh: n.mesh, skin: n.skin }));
-  const me = nodes.findIndex(n => n.mesh !== undefined), p = j.meshes[nodes[me].mesh].primitives[0], at = p.attributes;
+  const nodes = j.nodes.map(n => ({ name: n.name, t: n.translation || [0, 0, 0], r: n.rotation || [0, 0, 0, 1], s: n.scale || [1, 1, 1], kids: n.children || [], mesh: n.mesh, skin: n.skin }));
+  const me = nodes.findIndex(n => n.mesh !== undefined), prims = j.meshes[nodes[me].mesh].primitives, at = prims[0].attributes;
   const skin = nodes[me].skin === undefined ? null : j.skins[nodes[me].skin];
   const clips = {};
   for (const a of j.animations || []) {
     const ch = a.channels.map(c => { const s = a.samplers[c.sampler]; return { node: c.target.node, path: c.target.path[0], time: get(s.input), val: get(s.output), step: s.interpolation === 'STEP' }; });
     clips[a.name] = { ch, len: Math.max(...ch.map(c => c.time[c.time.length - 1])) };
   }
+  // 描く順の組（ガチャの台だけ、2 つ以上ある）。頂点は、どの組も同じ物を使う
+  const part = prims.map(p => get(p.indices)), idx = new part[0].constructor(part.reduce((n, a) => n + a.length, 0)), layers = [];
+  let from = 0;
+  part.forEach((a, i) => { idx.set(a, from); layers.push({ name: j.materials?.[prims[i].material]?.name || 'main', from, count: a.length }); from += a.length; });
   return {
-    nodes, roots: j.scenes[j.scene || 0].nodes, me, clips, pos: get(at.POSITION), nor: get(at.NORMAL), uv: get(at.TEXCOORD_0), idx: get(p.indices),
+    layers, nodes, roots: j.scenes[j.scene || 0].nodes, me, clips, pos: get(at.POSITION), nor: get(at.NORMAL), uv: get(at.TEXCOORD_0), idx,
     joints: skin && skin.joints, inv: skin && get(skin.inverseBindMatrices), ji: skin && get(at.JOINTS_0), jw: skin && get(at.WEIGHTS_0),
   };
+}
+
+// カプセルを、台の置き場（CapsuleSlot）に付ける。台の動きが、置き場ごと動かす
+export function join(m, c) {
+  const slot = m.joints.findIndex(n => m.nodes[n].name === 'CapsuleSlot'), n = m.pos.length / 3, k = c.pos.length / 3;
+  const cat = (a, b) => { const o = new a.constructor(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
+  const four = v => Uint8Array.from({ length: k * 4 }, (_, i) => i % 4 ? 0 : v);
+  const wide = n + k > 65535 ? new Uint32Array(m.idx) : m.idx, capsule = { name: 'capsule', from: m.idx.length, count: c.idx.length };
+  const at = m.layers.findIndex(l => l.name === 'glass');      // 透明の板は、いつも最後
+  return { ...m, pos: cat(m.pos, c.pos), nor: cat(m.nor, c.nor), uv: cat(m.uv, c.uv), idx: cat(wide, c.idx.map(i => i + n)), ji: cat(m.ji, four(slot)), jw: cat(m.jw, four(1)),
+    layers: at < 0 ? [...m.layers, capsule] : [...m.layers.slice(0, at), capsule, ...m.layers.slice(at)] };
 }
 
 // ---- 姿勢。4×4 の行列は列ごとに並べる ----
@@ -102,7 +118,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec2 u;varying vec3 v,w;uniform sampler2D albedo,arm,normal,emission;uniform vec3 eye;uniform float hasN,hasE;
+varying vec2 u;varying vec3 v,w;uniform sampler2D albedo,arm,normal,emission;uniform vec3 eye;uniform float hasN,hasE,glass;
 vec3 lin(vec3 s){return mix(s/12.92,pow((s+.055)/1.055,vec3(2.4)),step(.04045,s));}
 void main(){vec3 a=lin(texture2D(albedo,u).rgb),k=texture2D(arm,u).rgb,n=normalize(v);float ao=k.r,r=k.g,m=k.b;
 if(dot(n,eye)<0.)n=-n;
@@ -114,6 +130,7 @@ T-=n*dot(T,n);B-=n*dot(B,n);T/=max(length(T),1e-9);B/=max(length(B),1e-9);n=norm
 vec3 L=normalize(vec3(-.45,1.,.9)),h=normalize(L+eye);
 float nl=clamp(dot(n,L),0.,1.),nv=clamp(dot(n,eye),.05,1.),nh=clamp(dot(n,h),0.,1.),r2=pow(max(r,.12),4.),e=nh*nh*(r2-1.)+1.;
 vec3 f0=.04*(1.-m)+a*m,fr=f0+(max(vec3(1.-r),f0)-f0)*pow(1.-nv,5.);
+if(glass>.5){gl_FragColor=vec4(clamp(.05+.42*pow(1.-nv,2.5)+.5*pow(nh,160.),0.,1.));return;}
 float sky=.28+.72*clamp((2.*nv*n.y-eye.y+.25)/1.1,0.,1.);
 vec3 c=a*(1.-m)*(ao*(.56+.16*n.y)+.5*nl)+min(r2/(e*e)/4.*f0*nl,vec3(1.5))+fr*sky*ao;
 if(hasE>.5)c+=lin(texture2D(emission,u).rgb);
@@ -121,7 +138,7 @@ gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
 const SVS = `attribute vec2 q;uniform mat4 M;uniform vec3 at;uniform vec2 r;varying vec2 c;void main(){c=q;gl_Position=M*vec4(at.x+q.x*r.x,at.y,at.z+q.y*r.y,1.);}`;
 const SFS = `precision mediump float;varying vec2 c;uniform float a;void main(){float d=clamp(1.-length(c),0.,1.);gl_FragColor=vec4(.09,.16,.16,1.)*a*d*d*(3.-2.*d);}`;
 
-let gl, prog, shade, buf, model, P, N, tex = {}, stand, home, view, raf = 0, now = null;
+let gl, prog, shade, buf, model, P, N, tex = {}, stand, home, view, raf = 0, now = null, turned = 0, want = null;
 const program = (v, f) => {
   const p = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
@@ -142,14 +159,20 @@ function setup() {
   const put = (k, d, t = gl.ARRAY_BUFFER) => { gl.bindBuffer(t, buf[k]); gl.bufferData(t, d, gl.STATIC_DRAW); };
   put('uv', model.uv); put('i', model.idx, gl.ELEMENT_ARRAY_BUFFER); put('q', new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
   gl.enable(gl.DEPTH_TEST);
+  if (D.capsule) {                                                 // 台紙の面の、陰・粗さ・金属（tools/web_props.py の look と同じ値）
+    gl.bindTexture(gl.TEXTURE_2D, tex.flat = gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 153, 0, 255]));
+  }
 }
 const image = src => new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ng(new Error(src)); i.src = src; });
-async function skin(v) {
-  if (tex[v]) return;
-  const mine = gl, V = D.versions[v], im = await Promise.all((PBR ? [V.albedo, ...Object.values(D.maps)] : [V.base, V.zone]).map(image));
-  if (mine !== gl || tex[v]) return;
-  tex[v] = im.map(i => {
-    const t = gl.createTexture(), x = gl.getExtension('EXT_texture_filter_anisotropic');
+// 絵は、同じ物を 2 度読まない。1 枚を、何通りかの色で使い回すことがある
+const papers = v => PBR ? [D.versions[v].albedo, ...Object.values(D.maps), D.versions[v].daishi].filter(Boolean) : [D.versions[v].base, D.versions[v].zone];
+async function load(urls) {
+  const mine = gl, left = urls.filter(u => !tex[u]), im = await Promise.all(left.map(image));
+  if (mine !== gl) return;
+  im.forEach((i, k) => {
+    if (tex[left[k]]) return;
+    const t = tex[left[k]] = gl.createTexture(), x = gl.getExtension('EXT_texture_filter_anisotropic');
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i);
@@ -157,9 +180,11 @@ async function skin(v) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE);
     if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1));
-    return t;
   });
 }
+const skin = v => load(papers(v));
+// 台紙は大きいので、貼っている 1 枚だけを残す
+function tidy() { for (const v of Object.values(D.versions)) if (v.daishi && v.daishi !== D.versions[S.ver].daishi && tex[v.daishi]) { gl.deleteTexture(tex[v.daishi]); delete tex[v.daishi]; } }
 const rgb = h => [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255);
 export function colorsOf(c, main, sub) {
   const coat = h => { const a = rgb(c.under), b = rgb(h); return a.map((x, i) => x * (1 - c.cover) + b[i] * c.cover); };
@@ -183,7 +208,7 @@ export function camera(f, S, aspect) {
   return new Float32Array([R[0] * a, U[0] * b, F[0] * d, 0, R[1] * a, U[1] * b, F[1] * d, 0, R[2] * a, U[2] * b, F[2] * d, 0, -dot(R, c) * a - (S.panX || 0), -dot(U, c) * b - off, -dot(F, c) * d, 1]);
 }
 function draw(box = null) {
-  if (!gl || !tex[S.ver]) return;
+  if (!gl || papers(S.ver).some(u => !tex[u])) return;
   const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
   if (!w || !h) return;
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -198,18 +223,26 @@ function draw(box = null) {
     gl.bindBuffer(gl.ARRAY_BUFFER, buf.q); gl.enableVertexAttribArray(l.q); gl.vertexAttribPointer(l.q, 2, gl.FLOAT, false, 0, 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(l.q); gl.depthMask(true); gl.disable(gl.BLEND);
   }
-  const l = prog.loc, c = D.versions[S.ver].colors, slots = PBR ? ['albedo', ...Object.keys(D.maps)] : ['base', 'zone'];
+  const l = prog.loc, V = D.versions[S.ver], c = V.colors, slots = PBR ? ['albedo', ...Object.keys(D.maps)] : ['base', 'zone'];
   gl.useProgram(prog.p); gl.uniformMatrix4fv(l.M, false, M);
   if (PBR) { gl.uniform3fv(l.eye, S.eye); gl.uniform1f(l.hasN, +('normal' in D.maps)); gl.uniform1f(l.hasE, +('emission' in D.maps)); for (const k of ['normal', 'emission']) gl.uniform1i(l[k], 0); }
   else { gl.uniform1f(l.scale, c.scale); for (const [k, v] of Object.entries(colorsOf(c, S.main, S.sub))) gl.uniform3fv(l[k], v); }
-  tex[S.ver].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(l[slots[i]], i); });
   for (const [k, d, s] of [['p', P, 3], ['n', N, 3], ['uv', null, 2]]) {
     gl.bindBuffer(gl.ARRAY_BUFFER, buf[k]);
     if (d) gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(l[k]); gl.vertexAttribPointer(l[k], s, gl.FLOAT, false, 0, 0);
   }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.i);
-  gl.drawElements(gl.TRIANGLES, model.idx.length, model.idx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+  const own = PBR ? [V.albedo, ...Object.values(D.maps)] : [V.base, V.zone], wide = model.idx instanceof Uint32Array;
+  for (const p of model.layers) {
+    if (p.name === 'daishi' && !V.daishi || p.name === 'capsule' && !turned) continue;      // カプセルは、まわすまで台の中
+    const clear = p.name === 'glass', use = p.name === 'daishi' ? [V.daishi, 'flat'] : p.name === 'capsule' ? [ball(turned), D.capsule.arm] : own;
+    use.forEach((u, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[u]); gl.uniform1i(l[slots[i]], i); });
+    if (PBR) gl.uniform1f(l.glass, +clear);
+    if (clear) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE); gl.depthMask(false); }
+    gl.drawElements(gl.TRIANGLES, p.count, wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, p.from * model.idx.BYTES_PER_ELEMENT);
+    if (clear) { gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.depthMask(true); }
+  }
   measure();
 }
 // 大きさの物差し。拡大しても合うように、切りのよい長さを選び直す
@@ -223,7 +256,7 @@ function measure() {
 
 // ---- 動き ----
 const press = (sel, on) => all(sel + ' button').forEach(b => b.setAttribute('aria-pressed', on(b)));
-function rest() { cancelAnimationFrame(raf); now = null; stand = pose(model, model.clips.stand, 0, P, N); home = view = frame(stand, P); press('#moves', () => false); draw(); }
+function rest() { cancelAnimationFrame(raf); now = null; turned = 0; stand = pose(model, model.clips.stand, 0, P, N); home = view = frame(stand, P); if (D.capsule) home.lo -= (home.hi - home.lo) * .14; press('#moves', () => false); draw(); }
 function play(k) {
   const clip = model.clips[k];
   if (!clip) return;
@@ -243,6 +276,35 @@ function play(k) {
   raf = requestAnimationFrame(step);
 }
 
+// ガチャの台。つまみが回り、0.8 秒おくれてカプセルが転がり出る。終わったら受け皿に残す
+const LAG = .8, MAWASU = 'mawasu', ball = n => D.capsule.albedo[(n - 1) % D.capsule.albedo.length];
+let times = 0;
+function machine(c) {
+  const { turn, roll } = model.clips;
+  model = join(model, c);
+  model.clips[MAWASU] = { len: Math.max(turn.len, LAG + roll.len), ch: [...turn.ch, ...roll.ch.map(c => ({ ...c, time: c.time.map(t => t + LAG) }))] };
+}
+function mawasu() {
+  const clip = model.clips[MAWASU], b = $('#mawasu');
+  if (now || !clip) return;                                       // 動いている間に押されても、そのまま続ける
+  rest();
+  now = MAWASU; turned = tex[ball(times + 1)] ? ++times : times;   // 次の色がまだ届いていなければ、前と同じ色
+  b.setAttribute('aria-disabled', 'true'); cap.textContent = 'まわしています';
+  // カプセルが壁を抜けて見えない、正面へ向き直る
+  const from = { yaw: ((S.yaw + 180) % 360 + 360) % 360 - 180, pitch: S.pitch, zoom: S.zoom, panX: S.panX || 0, panY: S.panY || 0 }, to = { yaw: 0, pitch: 7, zoom: 1, panX: 0, panY: 0 };
+  let t0 = 0;
+  const step = t => {
+    t0 ||= t;
+    const s = Math.min(clip.len, (t - t0) / 1000), e = calm ? 1 : Math.min(1, s / .4), z = e * e * (3 - 2 * e);
+    for (const q in to) S[q] = from[q] + (to[q] - from[q]) * z;
+    draw(pose(model, clip, s, P, N));
+    if (s < clip.len) { raf = requestAnimationFrame(step); return; }
+    now = null; b.removeAttribute('aria-disabled'); cap.textContent = 'カプセルが出ました';
+    load([ball(times + 1)]).catch(() => {});                      // 次の色を先に読む
+  };
+  raf = requestAnimationFrame(step);
+}
+
 // ---- 操作 ----
 function paints() {
   const c = D.versions[S.ver].colors || {};
@@ -255,19 +317,24 @@ function paints() {
   press('#ver', b => b.dataset.v === S.ver);
   if (!now) draw();
 }
-const zoomTo = z => { S.zoom = Math.max(.6, Math.min(5, z)); if (S.zoom <= 1) S.panX = S.panY = 0; if (!now) draw(); };
-const spin = (dx, dy) => { S.yaw -= dx; S.pitch = Math.max(-80, Math.min(85, S.pitch + dy)); if (!now) draw(); };
+const zoomTo = z => { if (now === MAWASU) return; S.zoom = Math.max(.6, Math.min(5, z)); if (S.zoom <= 1) S.panX = S.panY = 0; if (!now) draw(); };
+const spin = (dx, dy) => { if (now === MAWASU) return; S.yaw -= dx; S.pitch = Math.max(-80, Math.min(85, S.pitch + dy)); if (!now) draw(); };
 function wire() {
   if ($('#moves')) $('#moves').onclick = e => { const b = e.target.closest('button'); if (b) play(b.dataset.k); };
   $('#zin').onclick = () => zoomTo(S.zoom * 1.4);
   $('#zout').onclick = () => zoomTo(S.zoom / 1.4);
-  $('#zre').onclick = () => { Object.assign(S, { yaw: D.view[0], pitch: D.view[1], zoom: 1, panX: 0, panY: 0 }); if (!now) draw(); };
+  if ($('#mawasu')) $('#mawasu').onclick = mawasu;
+  $('#zre').onclick = () => { if (now === MAWASU) return; Object.assign(S, { yaw: D.view[0], pitch: D.view[1], zoom: 1, panX: 0, panY: 0 }); if (!now) draw(); };
   if ($('#ver')) $('#ver').onclick = async e => {
     const b = e.target.closest('button');
-    if (!b || b.dataset.v === S.ver) return;
-    const v = b.dataset.v;
+    if (!b || b.dataset.v === (want || S.ver)) return;
+    const v = want = b.dataset.v;
     cap.textContent = '絵を読み込んでいます';
-    try { await skin(v); S.ver = v; cap.textContent = HOW; paints(); } catch { cap.textContent = '絵を読み込めませんでした。もう一度選んでください'; }
+    try {
+      await skin(v);
+      if (want !== v) return;                                      // 読んでいる間に、別の物が選ばれた
+      S.ver = v; want = null; tidy(); cap.textContent = HOW; paints();
+    } catch { if (want === v) { want = null; cap.textContent = '絵を読み込めませんでした。もう一度選んでください'; } }
   };
   for (const g of all('.paint')) {
     const z = g.dataset.zone;
@@ -300,25 +367,32 @@ function wire() {
     e.preventDefault();
   };
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); stage.classList.remove('ready'); });
-  cv.addEventListener('webglcontextrestored', async () => { setup(); await skin(S.ver); rest(); stage.classList.add('ready'); });
+  cv.addEventListener('webglcontextrestored', async () => { setup(); await skin(S.ver); if (model.clips[MAWASU]) await load([ball(times + 1), D.capsule.arm]); rest(); $('#mawasu')?.removeAttribute('aria-disabled'); stage.classList.add('ready'); });
   new ResizeObserver(() => { if (!now) draw(); }).observe(stage);
 }
 const HOW = matchMedia('(pointer: coarse)').matches ? '1本指で回す、2本指を広げると拡大' : 'ドラッグで回す、＋と−で拡大';
-const lock = on => all('.play button, .play input, .zoom button').forEach(b => { b.disabled = on; });
+const lock = on => all('.play button, .play input, .zoom button, #mawasu').forEach(b => { b.disabled = on; });
 
+async function fetchGlb(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('model');
+  // 置き場所によっては、届いた時にもう展開されている。先頭の印で見分ける
+  let b = await res.arrayBuffer();
+  if (b.byteLength > 2 && new DataView(b).getUint16(0) === 0x1f8b) {
+    if (typeof DecompressionStream !== 'function') throw new Error('webgl');   // 古い Safari など。絵だけを出す
+    b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  }
+  return parseGlb(b);
+}
 async function start() {
   paints(); lock(true);
   try {
-    const res = await fetch(D.model);
-    if (!res.ok) throw new Error('model');
-    // 置き場所によっては、届いた時にもう展開されている。先頭の印で見分ける
-    let b = await res.arrayBuffer();
-    if (b.byteLength > 2 && new DataView(b).getUint16(0) === 0x1f8b) {
-      if (typeof DecompressionStream !== 'function') throw new Error('webgl');   // 古い Safari など。絵だけを出す
-      b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    }
-    model = parseGlb(b); P = new Float32Array(model.pos.length); N = new Float32Array(P.length);
-    setup(); await skin(S.ver);
+    // カプセルだけ読めなかったときは、台はそのまま見せて、「まわす」を出さない
+    const [m, c] = await Promise.all([fetchGlb(D.model), D.capsule && fetchGlb(D.capsule.model).catch(() => null)]);
+    model = m;
+    if (c && m.clips.turn && m.clips.roll) machine(c); else if ($('#mawasu')) $('#mawasu').hidden = true;
+    P = new Float32Array(model.pos.length); N = new Float32Array(P.length);
+    setup(); await Promise.all([skin(S.ver), c && load([ball(1), D.capsule.arm])]);
   } catch (e) {
     const no = e.message === 'webgl' || e.message === 'shader';
     cap.textContent = no ? 'この端末では3Dを表示できないので、絵を出しています' : '3Dを読み込めませんでした。ページを開き直してください';
