@@ -265,7 +265,7 @@ def _spin_centers(t, joints, bind, kind):
     return J
 
 def build_rigged(t, out, joints, bind, max_tris=1400, kind='stand', hard=False, **amp):
-    """bind: {部品の番号: 骨の名前 または 'spine'（細めの胴。高さで胴の骨に分ける）または 'round'（リンゴのような太い丸1つ。'round:番号' は、その番号の部品と同じ曲がり方）}。
+    """bind: {部品の番号: 骨の名前 または 'spine'（細めの胴。高さで胴の骨に分ける）または 'round'（リンゴのような太い丸1つ。'round:番号' は、その番号の部品と同じ曲がり方）。どちらも、うしろに「@高さ」を付けると、部品を曲げずに、その高さの胴に付いて動く}。
     kind（骨タイプ）: 'stand' 立つ / 'round' 置物 / 'quad' 4足 / 'car' 車 / 'fish' 魚 / 'bird_fly' 飛ぶ鳥 / 'bird_perch' とまる鳥 / 'plane' 飛行機 / 'jelly' クラゲ / 'top' コマ。
     hard=True でつぶれない、かたい動き。amp: arm, armf, head, body, leg（動きの大きさ。motions.drive を参照）、kubi（標準の立ち姿で首をかしげる角度。0 でまっすぐ）
     対の部品は 'Left…' と書くと、もう片方が 'Right…' になる。書かない部品は 'Head'"""
@@ -283,9 +283,9 @@ def build_rigged(t, out, joints, bind, max_tris=1400, kind='stand', hard=False, 
         if k not in full: full[k] = full.get(h, 'Head'); host[k] = h
     top = [max(v.co.z for v in p[0].data.vertices)+lift for p in t.parts]
     for i, p in enumerate(t.parts):
-        o = p[0]; b = full.get(i, 'Head')
+        o = p[0]; b, _, one = full.get(i, 'Head').partition('@')
         for v in o.data.vertices:
-            z = v.co.z+lift
+            z = (float(one) if one else v.co.z)+lift      # 「@高さ」は、部品の全体を、その高さの重みで動かす（曲げない）
             if b == 'spine': W = spine_weights(z, zs[:-1], names[:-1])
             elif b.startswith('round'): u = _smooth(z/top[int(b[6:]) if b[6:] else host.get(i, i)]); W = {'Hips': 1-u, 'UpperChest': u}     # 太い塊は 2 本でゆるく。細かく分けると腹にしわが寄る
             else: W = {b: 1.}

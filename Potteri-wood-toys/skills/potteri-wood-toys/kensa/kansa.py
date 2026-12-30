@@ -234,9 +234,10 @@ def limbs(b):
 
 
 def clash(b):
-    """動きの中での、部品どうしのずれ。(胴に付けた部品が浮く量, 部品, 動き, 秒), (頭がほかの部品へ新しくめり込む深さ, 頭の部品, 相手, 動き, 秒)
+    """動きの中での、部品どうしのずれ。(胴に付けた部品が浮く量, 部品, 動き, 秒), (頭がほかの部品へ新しくめり込む深さ, 頭の部品, 相手, 動き, 秒), (胴に付けた部品がゆがむ量 ÷ その厚み, 部品, 動き, 秒)
     浮く量: 立ち姿で胴に埋まっていた点が、どれだけ外へ出るか。腕・足・頭・尾の付け根は、曲がるのがふつうなので見ない。
-    めり込み: 立ち姿で触れていない部品だけを見る。胴・腕・目は見ない。"""
+    めり込み: 立ち姿で触れていない部品だけを見る。胴・腕・目は見ない。
+    ゆがみ: 胴の曲がりを板や箱がまともに受けると、薄くつぶれて、のせた物が沈む。"""
     from kage_naoshi import signed
     P, jt, parts = b.pose("stand")[0], b.skin["joints"], [k for k in range(b.nc) if k not in b.eyes]
     name = {k: b.j["nodes"][jt[np.bincount(b.J[b.vc == k].ravel(), weights=b.w[b.vc == k].ravel(), minlength=len(jt)).argmax()]]["name"] for k in parts}
@@ -255,7 +256,15 @@ def clash(b):
     deep = lambda Q, i, j: (lambda v: -signed(Q[v], Q[F[j]]).min() if len(v) else 0)(V[i][((Q[V[i]] > Q[F[j]].min((0, 1))) & (Q[V[i]] < Q[F[j]].max((0, 1)))).all(1)])  # noqa: E731
     near = lambda Q, i, j: max(deep(Q, i, j), deep(Q, j, i), 0)  # noqa: E731
     pairs = [(h, o) for h in head for o in body if o != trunk and near(P, h, o) == 0 and size[o] < size[h]]
-    loose, dig = (0.,), (0.,)
+    add = [k for k in body if k != trunk]
+    thick = {k: max(float(np.ptp(P[V[k]], 0).min()), .01) for k in add}
+
+    def warp(A, B):
+        """部品を曲げずに動かしたときの形から、いちばん離れた点の距離"""
+        a, c = A - A.mean(0), B - B.mean(0)
+        u, _, w = np.linalg.svd(a.T @ c)
+        return float(np.linalg.norm(c - a @ (u @ np.diag([1, 1, np.sign(np.linalg.det(u @ w))]) @ w), axis=1).max())
+    loose, dig, yugami = (0.,), (0.,), (0.,)
     for n in b.clips:
         if n == "stand":
             continue
@@ -265,7 +274,11 @@ def clash(b):
                 loose = max(loose, (round(min(float(signed(Q[v], Q[f]).max()) for v, f in e), 3), i, n, round(float(t), 1)))
             for h, o in pairs:
                 dig = max(dig, (round(float(near(Q, h, o)), 3), h, o, n, round(float(t), 1)))
-    return loose, dig
+            for k in add:
+                g = round(warp(P[V[k]], Q[V[k]]) / thick[k], 2)
+                if g > yugami[0]:
+                    yugami = (g, k, n, round(float(t), 1))
+    return loose, dig, yugami
 
 
 def overlap(b, S_):
@@ -475,10 +488,11 @@ def audit(step, root, i, toys, out, everything):
         w = max(max(away), (0,)) if away else (0,)
         num["離れ"] = sorted(away, reverse=True)[:5]
         put("動いたときに体から離れる量", w[0], "合格" if w[0] <= .023 else "見る", " ".join(map(str, w[1:])), (30, 10, w[2], w[3]) if len(w) > 1 else None)
-        lo, dg = clash(b)
+        lo, dg, yu = clash(b)
         put("胴に付けた部品が、動くと浮く量", lo[0], "合格" if lo[0] <= .036 else "見る" if lo[0] <= .1 else "直す", " ".join(map(str, lo[1:])), (30, 10, *lo[2:]) if len(lo) > 1 else None)
         put("動くと、頭がほかの部品へめり込む深さ", dg[0], "合格" if dg[0] <= .056 else "見る" if dg[0] <= .15 else "直す", " ".join(map(str, dg[1:])), (30, 10, *dg[3:]) if len(dg) > 1 else None)
-        num["浮き・めり込み"] = [lo, dg]
+        put("動くと、胴に付けた部品がゆがむ量（÷厚み）", yu[0], "合格" if yu[0] <= .5 else "見る" if yu[0] <= 1 else "直す", " ".join(map(str, yu[1:])), (30, 10, *yu[2:]) if len(yu) > 1 else None)
+        num["浮き・めり込み・ゆがみ"] = [lo, dg, yu]
         e = min(eye.values()) if eye else (1,)
         put("動いている間に目が見える割合", e[0] if eye else "目なし", "合格" if e[0] >= .9 else "見る", " ".join(map(str, e[1:])), (0, 8, *e[1:]))
         put("動いたとき、面の裏が見える画素", hole[0], "合格" if hole[0] <= 25 else "見る" if hole[0] <= 100 else "直す", " ".join(map(str, hole[1:])), hole[1:3] + hole[4:])

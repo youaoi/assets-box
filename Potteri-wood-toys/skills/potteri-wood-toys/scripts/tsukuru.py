@@ -128,6 +128,10 @@ def tsukuru(D, out):
         if D.get('munabire', 1): add('munabire', plate([(-.03, .05), (.08, .085), (.18, .05), (.205, -.03), (.14, -.09), (.03, -.075), (-.03, -.04)], .085, .024, n=2, seg=1), sub, (.86*r[0], -.03, at[2]-.085), 'LeftUpperArm', rot=(-58, 24, -14), mirror=True, grain='x')
     mata = f"round:{N['dou']}" if k == 'round' else body      # 胴に付ける部品は、胴と同じ曲がり方をする
     PB = {'atama': 'Head' if 'atama' in S else mata, 'dou': 'Hips' if k == 'fish' else mata, 'te': 'LeftUpperArm', 'ashi': bind.get(N.get('ashi')), 'ato': 'LeftUpperLeg', 'o': 'Tail', 'yuka': 'Root'}
+    dai = {}      # 上に物をのせた部品。のせた物と一緒に、曲げずに動かす
+    for x in D.get('add', []):
+        q = (x[5] if len(x) > 5 else {}).get('hone') or (x[4][0] if x[4] and isinstance(x[4][0], str) else None)
+        if q in {y[0] for y in D['add']}: dai[q] = 1
     for name, kind, size, c, where, *o in D.get('add', []):
         o = o[0] if o else {}; g = o.get('g', 'x')
         if kind == 'ball': bm = ball(*size, o.get('L', 0), n=o.get('n', 2.2), k=4); dep = size
@@ -144,7 +148,12 @@ def tsukuru(D, out):
             host, face, a, b = where; i, j, m, sg = MAE[face]; R, A = S[host]['r'], S[host]['at']; p = list(A); p[i] += a*R[i]; p[j] += b*R[j]; n = [0, 0, 0]; n[m] = sg
             hit = t.surf(N[host], tuple(p), tuple(n))[0]; p = list(hit); p[m] += sg*(o['dasu'] if 'dasu' in o else (-.03 if kind == 'sankaku' else dep[m]*(.45 if face == 'ue' else .12))); where = p
         elif where: host = min((q for q in S if q in ('dou', 'atama', 'te', 'ashi', 'ato')), key=lambda q: sum(((where[x]-S[q]['at'][x])/max(S[q]['r'][min(x, len(S[q]['r'])-1)], .05))**2 for x in range(3)))
-        b = o.get('hone', host); b = PB.get(b, b) or 'Hips'; PB[name] = b
+        b = o.get('hone', host); b = PB.get(b, b) or 'Hips'
+        zs = [v.co.z for v in bm.verts] if b.startswith(('spine', 'round')) and '@' not in b else []; rx, ry, _ = (math.radians(e) for e in o.get('rot', (0, 0, 0)))
+        if zs:
+            zs = [-math.sin(ry)*v.co.x+math.cos(ry)*(math.sin(rx)*v.co.y+math.cos(rx)*v.co.z)+(where[2] if where else 0) for v in bm.verts]      # 回したあとの高さ
+            if name in dai or max(zs)-min(zs) < .3: b += f'@{(max(zs)+min(zs))/2:.3f}'      # 小さい部品と、物をのせた台は、曲げずに動かす。長いひげや着物だけが、胴と一緒に曲がる
+        PB[name] = b
         if where: S[name] = dict(r=[max(abs(x), .02) for x in dep], at=where)      # あとの部品を、この上に置ける
         add(name, bm, c, where or (0, 0, 0), b, rot=tuple(o.get('rot', (0, 0, 0))), mirror=bool(o.get('pair')), grain=g, paint=c == 'ink')
     for x, z, e, face, one in eyes(D):
@@ -168,11 +177,10 @@ def tsukuru(D, out):
     if 'atama' in N: h = S['atama']['r'][2]; t.sakka(N['atama'], *sakka.join(FN['atama'], lambda p: p[:, 0]+.010*np.sin(p[:, 2]*12), lambda p: p[:, 2], (.17*h, -.38*h), lambda p: p[:, 1] > .02, w=.066, key=iro(sub if not w(sub) else 'brown') if w(own('atama', main)) else iro('natural'))); done |= {'atama'}
     if k == 'fish': LN = lambda p: p[:, 2]+.66*r[2]-sakka.wob(p[:, 1], 3, .016, 8)-sakka.wob(p[:, 0], 8, .012, 8); t.sakka(N['dou'], *sakka.join(FN['dou'], lambda p: p[:, 1]+.018+.010*np.sin(p[:, 2]*10), lambda p: p[:, 2], (.14*r[2], .54*r[2]), lambda p: p[:, 0] > .02, w=.052, line=LN, ax=1, key=key)); done |= {'dou'}
     if k == 'round':
-        AZ = math.radians(30); ang = lambda p: np.arctan2(p[:, 1], p[:, 0]); LN = lambda p: p[:, 2]+.63*r[2]-sakka.wob(np.cos(ang(p)), 3, .017, 3.5)-sakka.wob(np.sin(ang(p)), 8, .017, 3.5)
+        AZ = math.radians(210 if eyes(D) else 30); ang = lambda p: np.arctan2(p[:, 1], p[:, 0]); LN = lambda p: p[:, 2]+.63*r[2]-sakka.wob(np.cos(ang(p)), 3, .017, 3.5)-sakka.wob(np.sin(ang(p)), 8, .017, 3.5)
         t.sakka(N['dou'], *sakka.join(FN['dou'], lambda p: p[:, 0]*math.cos(AZ)+p[:, 1]*math.sin(AZ)+.012*np.sin(p[:, 2]*9), lambda p: p[:, 2], (-.28*r[2], .28*r[2]), lambda p: p[:, 0]*math.sin(AZ)-p[:, 1]*math.cos(AZ) > .05, line=LN, key=key)); done |= {'dou'}
     if k == 'car': LN = lambda p: p[:, 2]+.8*r[2]-sakka.wob(p[:, 0]+p[:, 1], 5, .014, 7); t.sakka(N['dou'], *sakka.join(FN['dou'], lambda p: p[:, 1]-.03+.005*np.sin(p[:, 2]*16), lambda p: p[:, 2], (-.35*r[2], .3*r[2]), lambda p: p[:, 0] > .6*r[0], w=.05, line=LN, key=key)); done |= {'dou'}
-    rest = [n for n, i, c in order if n not in done and not w(c) and c != 'ink']
-    pick = D.get('shiroki') or next((n for n, i, c in order if i in t.pair and n not in done and n not in ('dou',) and not w(c) and c != 'ink'), None) or (rest[0] if len(rest) > 1 else None)      # 色のある部品が 1 つだけなら、色を残す
+    pick = D.get('shiroki') or next((n for n, i, c in order if i in t.pair and n not in done and n not in ('dou',) and not w(c) and c != 'ink'), None)      # 対の部品の片方だけ。1 つしかない部品は特徴のことが多いので、自動では選ばない
     for n, i, c in order:
         if n in done or c == 'ink' or w(c): continue
         if n == pick: t.sakka(i+1 if i in t.pair and k != 'car' else i, 'natural', only=True)
