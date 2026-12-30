@@ -136,7 +136,7 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
       if (!await until(end) || x.done && cap.textContent !== x.done && !d.querySelector('#ver')) ng(x.name + ' 終わらない');
       b.click(); await wait(100); if (!await until(end)) ng(x.name + ' 2 回目');
     }
-    for (const i of [...st.keys(), 0]) {
+    for (const i of st.length ? [...st.keys(), 0] : []) {
       st[i].click(); if (!await until(() => st[i].getAttribute('aria-pressed') === 'true')) { ng(a.states[i].name + ' 替わらない'); continue; }
       const stop = a.states[i].stop;
       if (act.some(b => off(b) !== !!stop) || stop && cap.textContent !== stop) ng(a.states[i].name + ' ボタンの止まり方');
