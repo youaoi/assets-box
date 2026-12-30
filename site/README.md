@@ -60,9 +60,13 @@ python3 -m http.server 8000 --directory /tmp/site
 - **検索**: 素材は `sitemap.xml` に入れます。ボツのカタログは、全体に載せない方針に合わせて `noindex` にし、サイトマップにも入れません。`robots.txt` も出しますが、検索の会社が見るのはドメインの先頭（`youaoi.github.io/robots.txt`）だけなので、効くのはサイトマップを直接知らせたときです。
 - **組み立ての最後に全ページを点検** し、題名・説明・共有の絵・アイコンがそろわないときや、絵が実在しないときは、組み立てを止めます（配置もされません）。
 
+## 動きと状態のボタン
+
+素材のフォルダに `action.json` があると、その素材のページに、動きのボタンと状態の切り替えが出て、一覧の絵の角に印が付きます。サイトのコードは直しません。書き方は [`aboxx-props/ACTIONS.md`](../aboxx-props/ACTIONS.md)、点検は `tools/action.py` です。
+
 ## Web 表示用の軽い版（各素材の `web/`）
 
-木のおもちゃは、スキル（`Potteri-wood-toys/skills/potteri-wood-toys/`）の `scripts/web.py` が、1 体 約 4.7 MB の元から約 0.3 MB の版を作ります。家具・小物・ゲームの素材は `tools/web_props.py` が、1 点 約 0.1 MB の版を作ります。ガチャの台だけは、部品と 2 つの動きを残し、台紙・透明の板を分けて描けるようにします（`aboxx-props/style.json` の `web_parts`）。取り込みの `tools/init_toy.py`・`tools/init_meta.py` が一緒に作るので、**元のファイルと同じコミットに入れます**。`web/web.json` の `source` は元のファイルの指紋（SHA-256）です。元だけを直すと指紋が合わなくなり、`tools/check_asset.py` が知らせます。
+木のおもちゃは、スキル（`Potteri-wood-toys/skills/potteri-wood-toys/`）の `scripts/web.py` が、1 体 約 4.7 MB の元から約 0.3 MB の版を作ります。家具・小物・ゲームの素材は `tools/web_props.py` が、1 点 約 0.1 MB の版を作ります。`action.json` がある素材は、部品と動きを残します。取り込みの `tools/init_toy.py`・`tools/init_meta.py` が一緒に作るので、**元のファイルと同じコミットに入れます**。`web/web.json` の `source` は元のファイルの指紋（SHA-256）です。元だけを直すと指紋が合わなくなり、`tools/check_asset.py` が知らせます。
 
 ファイルの時刻も元にそろえますが、Git は時刻を残さないので、取り寄せ直すと変わります。組になっているかは指紋で見ます。
 

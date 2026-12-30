@@ -1,11 +1,11 @@
 // 素材 1 点のページ。3D は WebGL で直接描く（外のライブラリは使わない）。形と骨と動きは model.glb.gz
 // 木のおもちゃ: 絵は base（木目と陰影）と zone（塗る場所の地図）。色の計算式は references/paint.md §2 と同じ
-// ガチャの台: 本体・台紙・カプセル・透明の板を、分けて描く。「まわす」で、つまみの動きにカプセルの動きを重ねる（aboxx-props/GACHA.md）
+// 動きと状態の設定（action.json。aboxx-props/ACTIONS.md）がある素材: 部品を分けて描き、動きを重ねて流し、部品を隠し、別の素材を付ける
 // 家具・小物・ゲームの素材: 絵は albedo・arm（陰・粗さ・金属）・normal・emission。見え方の式は tools/web_props.py の look と同じ
 const $ = s => document.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
 const D = JSON.parse($('#data').textContent);
 const stage = $('#stage'), cv = $('#cv'), cap = $('#cap');
-const PBR = !!D?.maps, S = { ver: D?.first, main: '', sub: '', yaw: D?.view[0], pitch: D?.view[1], zoom: 1 };
+const PBR = !!D?.maps, ACT = D?.act || {}, S = { ver: D?.first, main: '', sub: '', yaw: D?.view[0], pitch: D?.view[1], zoom: 1 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---- glb を読む ----
@@ -30,25 +30,31 @@ export function parseGlb(buf) {
     const ch = a.channels.map(c => { const s = a.samplers[c.sampler]; return { node: c.target.node, path: c.target.path[0], time: get(s.input), val: get(s.output), step: s.interpolation === 'STEP' }; });
     clips[a.name] = { ch, len: Math.max(...ch.map(c => c.time[c.time.length - 1])) };
   }
-  // 描く順の組（ガチャの台だけ、2 つ以上ある）。頂点は、どの組も同じ物を使う
+  // 描く順の組（分けて描く部品がある素材だけ、2 つ以上ある）。名前は部品の名前、残りは main。頂点は、どの組も同じ物を使う
   const part = prims.map(p => get(p.indices)), idx = new part[0].constructor(part.reduce((n, a) => n + a.length, 0)), layers = [];
   let from = 0;
   part.forEach((a, i) => { idx.set(a, from); layers.push({ name: j.materials?.[prims[i].material]?.name || 'main', from, count: a.length }); from += a.length; });
+  const world = [], up = (i, m) => { const n = nodes[i]; world[i] = mul(m, compose(n.t, n.r, n.s), new Float32Array(16)); n.kids.forEach(k => up(k, world[i])); };
+  j.scenes[j.scene || 0].nodes.forEach(i => up(i, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));     // 置いたままの姿
   return {
-    layers, nodes, roots: j.scenes[j.scene || 0].nodes, me, clips, pos: get(at.POSITION), nor: get(at.NORMAL), uv: get(at.TEXCOORD_0), idx,
+    layers, world, nodes, roots: j.scenes[j.scene || 0].nodes, me, clips, pos: get(at.POSITION), nor: get(at.NORMAL), uv: get(at.TEXCOORD_0), idx,
     joints: skin && skin.joints, inv: skin && get(skin.inverseBindMatrices), ji: skin && get(at.JOINTS_0), jw: skin && get(at.WEIGHTS_0),
   };
 }
 
-// カプセルを、台の置き場（CapsuleSlot）に付ける。台の動きが、置き場ごと動かす
-export function join(m, c) {
-  const slot = m.joints.findIndex(n => m.nodes[n].name === 'CapsuleSlot'), n = m.pos.length / 3, k = c.pos.length / 3;
+// 別の素材を、部品か置き場（a.to）に付ける。a.at だけずらし、a.tilt 度傾ける。動きは、付けた先と一緒
+export function join(m, c, name, a) {
+  const at = m.nodes.findIndex(n => n.name === a.to), slot = m.joints.indexOf(at), n = m.pos.length / 3, k = c.pos.length / 3, z = (a.tilt || 0) * Math.PI / 360;
+  const M = mul(m.world[at], compose(a.at || [0, 0, 0], [0, 0, Math.sin(z), Math.cos(z)], [1, 1, 1]), new Float32Array(16)), pos = c.pos.slice(), nor = c.nor.slice();
+  for (let i = 0; i < pos.length; i += 3) for (const [v, w] of [[pos, 1], [nor, 0]]) {
+    const [x, y, q] = [v[i], v[i + 1], v[i + 2]];
+    for (let r = 0; r < 3; r++) v[i + r] = M[r] * x + M[4 + r] * y + M[8 + r] * q + M[12 + r] * w;
+  }
   const cat = (a, b) => { const o = new a.constructor(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
   const four = v => Uint8Array.from({ length: k * 4 }, (_, i) => i % 4 ? 0 : v);
-  const wide = n + k > 65535 ? new Uint32Array(m.idx) : m.idx, capsule = { name: 'capsule', from: m.idx.length, count: c.idx.length };
-  const at = m.layers.findIndex(l => l.name === 'glass');      // 透明の板は、いつも最後
-  return { ...m, pos: cat(m.pos, c.pos), nor: cat(m.nor, c.nor), uv: cat(m.uv, c.uv), idx: cat(wide, c.idx.map(i => i + n)), ji: cat(m.ji, four(slot)), jw: cat(m.jw, four(1)),
-    layers: at < 0 ? [...m.layers, capsule] : [...m.layers.slice(0, at), capsule, ...m.layers.slice(at)] };
+  const wide = n + k > 65535 ? new Uint32Array(m.idx) : m.idx;
+  return { ...m, pos: cat(m.pos, pos), nor: cat(m.nor, nor), uv: cat(m.uv, c.uv), idx: cat(wide, c.idx.map(i => i + n)), ji: cat(m.ji, four(slot)), jw: cat(m.jw, four(1)),
+    layers: [...m.layers, { name: '+' + name, from: m.idx.length, count: c.idx.length }] };
 }
 
 // ---- 姿勢。4×4 の行列は列ごとに並べる ----
@@ -133,12 +139,12 @@ vec3 f0=.04*(1.-m)+a*m,fr=f0+(max(vec3(1.-r),f0)-f0)*pow(1.-nv,5.);
 if(glass>.5){gl_FragColor=vec4(clamp(.05+.42*pow(1.-nv,2.5)+.5*pow(nh,160.),0.,1.));return;}
 float sky=.28+.72*clamp((2.*nv*n.y-eye.y+.25)/1.1,0.,1.);
 vec3 c=a*(1.-m)*(ao*(.56+.16*n.y)+.5*nl)+min(r2/(e*e)/4.*f0*nl,vec3(1.5))+fr*sky*ao;
-if(hasE>.5)c+=lin(texture2D(emission,u).rgb);
+if(hasE>0.)c+=lin(texture2D(emission,u).rgb)*hasE;
 gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
 const SVS = `attribute vec2 q;uniform mat4 M;uniform vec3 at;uniform vec2 r;varying vec2 c;void main(){c=q;gl_Position=M*vec4(at.x+q.x*r.x,at.y,at.z+q.y*r.y,1.);}`;
 const SFS = `precision mediump float;varying vec2 c;uniform float a;void main(){float d=clamp(1.-length(c),0.,1.);gl_FragColor=vec4(.09,.16,.16,1.)*a*d*d*(3.-2.*d);}`;
 
-let gl, prog, shade, buf, model, P, N, tex = {}, stand, home, view, raf = 0, now = null, turned = 0, want = null;
+let gl, prog, shade, buf, model, P, N, tex = {}, stand, home, view, raf = 0, now = null, ran = null, times = 0, state = 0, hope = 0, want = null;
 const program = (v, f) => {
   const p = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
@@ -159,14 +165,14 @@ function setup() {
   const put = (k, d, t = gl.ARRAY_BUFFER) => { gl.bindBuffer(t, buf[k]); gl.bufferData(t, d, gl.STATIC_DRAW); };
   put('uv', model.uv); put('i', model.idx, gl.ELEMENT_ARRAY_BUFFER); put('q', new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
   gl.enable(gl.DEPTH_TEST);
-  if (D.capsule) {                                                 // 台紙の面の、陰・粗さ・金属（tools/web_props.py の look と同じ値）
+  if (ACT.picture) {                                               // 絵を差し替える面の、陰・粗さ・金属（tools/web_props.py の look と同じ値）
     gl.bindTexture(gl.TEXTURE_2D, tex.flat = gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 153, 0, 255]));
   }
 }
 const image = src => new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ng(new Error(src)); i.src = src; });
 // 絵は、同じ物を 2 度読まない。1 枚を、何通りかの色で使い回すことがある
-const papers = v => PBR ? [D.versions[v].albedo, ...Object.values(D.maps), D.versions[v].daishi].filter(Boolean) : [D.versions[v].base, D.versions[v].zone];
+const papers = v => PBR ? [D.versions[v].albedo, ...Object.values(D.maps), D.versions[v].pic].filter(Boolean) : [D.versions[v].base, D.versions[v].zone];
 async function load(urls) {
   const mine = gl, left = urls.filter(u => !tex[u]), im = await Promise.all(left.map(image));
   if (mine !== gl) return;
@@ -183,8 +189,14 @@ async function load(urls) {
   });
 }
 const skin = v => load(papers(v));
-// 台紙は大きいので、貼っている 1 枚だけを残す
-function tidy() { for (const v of Object.values(D.versions)) if (v.daishi && v.daishi !== D.versions[S.ver].daishi && tex[v.daishi]) { gl.deleteTexture(tex[v.daishi]); delete tex[v.daishi]; } }
+// 差し替える絵は大きいので、貼っている 1 枚だけを残す
+function tidy() { for (const v of Object.values(D.versions)) if (v.pic && v.pic !== D.versions[S.ver].pic && tex[v.pic]) { gl.deleteTexture(tex[v.pic]); delete tex[v.pic]; } }
+// 付ける物。動きのたびに、色を順に替える
+const paint = (k, n) => { const a = ACT.attach[k]; return [a.albedo[Math.max(0, n - 1) % a.albedo.length], a.arm]; };
+const seen = name => {
+  const st = ACT.states?.[state] || {}, k = name[0] === '+' && name.slice(1);
+  return k ? !!st.show?.includes(k) || !!ran?.show?.includes(k) : !st.hide?.includes(name) && (name !== ACT.picture?.part || !!D.versions[S.ver].pic);
+};
 const rgb = h => [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255);
 export function colorsOf(c, main, sub) {
   const coat = h => { const a = rgb(c.under), b = rgb(h); return a.map((x, i) => x * (1 - c.cover) + b[i] * c.cover); };
@@ -207,6 +219,8 @@ export function camera(f, S, aspect) {
   S.eye = F; S.unit = b;                              // 見る人の方向と、1.0 の長さが画面の高さの半分の何倍か
   return new Float32Array([R[0] * a, U[0] * b, F[0] * d, 0, R[1] * a, U[1] * b, F[1] * d, 0, R[2] * a, U[2] * b, F[2] * d, 0, -dot(R, c) * a - (S.panX || 0), -dot(U, c) * b - off, -dot(F, c) * d, 1]);
 }
+// 透ける物は、いつも最後に描く
+const layers = () => { const c = p => +!!ACT.clear?.includes(p.name); return [...model.layers].sort((a, b) => c(a) - c(b)); };
 function draw(box = null) {
   if (!gl || papers(S.ver).some(u => !tex[u])) return;
   const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
@@ -225,7 +239,7 @@ function draw(box = null) {
   }
   const l = prog.loc, V = D.versions[S.ver], c = V.colors, slots = PBR ? ['albedo', ...Object.keys(D.maps)] : ['base', 'zone'];
   gl.useProgram(prog.p); gl.uniformMatrix4fv(l.M, false, M);
-  if (PBR) { gl.uniform3fv(l.eye, S.eye); gl.uniform1f(l.hasN, +('normal' in D.maps)); gl.uniform1f(l.hasE, +('emission' in D.maps)); for (const k of ['normal', 'emission']) gl.uniform1i(l[k], 0); }
+  if (PBR) { gl.uniform3fv(l.eye, S.eye); gl.uniform1f(l.hasN, +('normal' in D.maps)); gl.uniform1f(l.hasE, 'emission' in D.maps ? ACT.states?.[state].glow ?? 1 : 0); for (const k of ['normal', 'emission']) gl.uniform1i(l[k], 0); }
   else { gl.uniform1f(l.scale, c.scale); for (const [k, v] of Object.entries(colorsOf(c, S.main, S.sub))) gl.uniform3fv(l[k], v); }
   for (const [k, d, s] of [['p', P, 3], ['n', N, 3], ['uv', null, 2]]) {
     gl.bindBuffer(gl.ARRAY_BUFFER, buf[k]);
@@ -234,9 +248,9 @@ function draw(box = null) {
   }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.i);
   const own = PBR ? [V.albedo, ...Object.values(D.maps)] : [V.base, V.zone], wide = model.idx instanceof Uint32Array;
-  for (const p of model.layers) {
-    if (p.name === 'daishi' && !V.daishi || p.name === 'capsule' && !turned) continue;      // カプセルは、まわすまで台の中
-    const clear = p.name === 'glass', use = p.name === 'daishi' ? [V.daishi, 'flat'] : p.name === 'capsule' ? [ball(turned), D.capsule.arm] : own;
+  for (const p of layers()) {
+    if (!seen(p.name)) continue;
+    const clear = !!ACT.clear?.includes(p.name), use = p.name === ACT.picture?.part ? [V.pic, 'flat'] : p.name[0] === '+' ? paint(p.name.slice(1), times) : own;
     use.forEach((u, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[u]); gl.uniform1i(l[slots[i]], i); });
     if (PBR) gl.uniform1f(l.glass, +clear);
     if (clear) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE); gl.depthMask(false); }
@@ -256,7 +270,7 @@ function measure() {
 
 // ---- 動き ----
 const press = (sel, on) => all(sel + ' button').forEach(b => b.setAttribute('aria-pressed', on(b)));
-function rest() { cancelAnimationFrame(raf); now = null; turned = 0; stand = pose(model, model.clips.stand, 0, P, N); home = view = frame(stand, P); if (D.capsule) home.lo -= (home.hi - home.lo) * .14; press('#moves', () => false); draw(); }
+function rest() { cancelAnimationFrame(raf); now = null; ran = null; stand = pose(model, model.clips.stand, 0, P, N); home = view = frame(stand, P); if (ACT.actions) home.lo -= (home.hi - home.lo) * .14; press('#moves', () => false); draw(); }
 function play(k) {
   const clip = model.clips[k];
   if (!clip) return;
@@ -276,33 +290,56 @@ function play(k) {
   raf = requestAnimationFrame(step);
 }
 
-// ガチャの台。つまみが回り、0.8 秒おくれてカプセルが転がり出る。終わったら受け皿に残す
-const LAG = .8, MAWASU = 'mawasu', ball = n => D.capsule.albedo[(n - 1) % D.capsule.albedo.length];
-let times = 0;
-function machine(c) {
-  const { turn, roll } = model.clips;
-  model = join(model, c);
-  model.clips[MAWASU] = { len: Math.max(turn.len, LAG + roll.len), ch: [...turn.ch, ...roll.ch.map(c => ({ ...c, time: c.time.map(t => t + LAG) }))] };
+// action.json の動き。いくつかの動きを、始まる時刻をずらして重ねる。終わったら、最後の姿のまま残す
+const say = t => { cap.textContent = t; }, idle = () => ACT.states?.[state].stop || HOW;
+function mix(a) {
+  const list = a.clips.map(c => ({ ...model.clips[c.name], at: c.at }));
+  return { len: Math.max(...list.map(c => c.at + c.len)), ch: list.flatMap(c => c.ch.map(x => ({ ...x, time: x.time.map(t => t + c.at) }))) };
 }
-function mawasu() {
-  const clip = model.clips[MAWASU], b = $('#mawasu');
-  if (now || !clip) return;                                       // 動いている間に押されても、そのまま続ける
+function buttons() {
+  const stop = !!ACT.states?.[state].stop;
+  for (const b of all('#acts button')) {
+    const mine = now === b.dataset.i, off = stop || now && !(mine && ACT.actions[b.dataset.i].skip);
+    b.toggleAttribute('aria-disabled', false); if (off) b.setAttribute('aria-disabled', 'true');
+    b.textContent = mine && !off ? 'とばす' : ACT.actions[b.dataset.i].name;
+  }
+}
+let jump = null;
+function act(i) {
+  const a = ACT.actions[i];
+  if (now === i && a.skip) { jump(); return; }
+  if (now || ACT.states?.[state].stop) return;                     // 動いている間に押されても、そのまま続ける
   rest();
-  now = MAWASU; turned = tex[ball(times + 1)] ? ++times : times;   // 次の色がまだ届いていなければ、前と同じ色
-  b.setAttribute('aria-disabled', 'true'); cap.textContent = 'まわしています';
-  // カプセルが壁を抜けて見えない、正面へ向き直る
-  const from = { yaw: ((S.yaw + 180) % 360 + 360) % 360 - 180, pitch: S.pitch, zoom: S.zoom, panX: S.panX || 0, panY: S.panY || 0 }, to = { yaw: 0, pitch: 7, zoom: 1, panX: 0, panY: 0 };
+  const clip = a.clip ||= mix(a), wide = a.wide ||= around(clip, home), next = () => (a.show || []).flatMap(k => paint(k, times + 1));
+  now = i; ran = a;
+  if (next().every(u => tex[u])) times++;                          // 次の色がまだ届いていなければ、前と同じ色
+  buttons(); say(a.name + (a.name.endsWith('す') ? 'ところです' : 'の動き'));
+  // 正面から見る前提の動きは、正面へ向き直る
+  const from = { yaw: ((S.yaw + 180) % 360 + 360) % 360 - 180, pitch: S.pitch, zoom: S.zoom, panX: S.panX || 0, panY: S.panY || 0 }, to = ACT.front ? { yaw: ACT.front[0], pitch: ACT.front[1], zoom: 1, panX: 0, panY: 0 } : {};
+  const ease = e => { e = Math.max(0, Math.min(1, e)); return e * e * (3 - 2 * e); };
   let t0 = 0;
+  const end = () => {
+    cancelAnimationFrame(raf); Object.assign(S, to); view = home; now = null; draw(pose(model, clip, clip.len, P, N));
+    buttons(); say(a.done || idle()); load(next()).catch(() => {});  // 次の色を先に読む
+  };
   const step = t => {
     t0 ||= t;
-    const s = Math.min(clip.len, (t - t0) / 1000), e = calm ? 1 : Math.min(1, s / .4), z = e * e * (3 - 2 * e);
+    const s = (t - t0) / 1000, z = calm ? 1 : ease(s / .4), w = Math.min(ease(s / .2), ease((clip.len - s) / .4));
+    if (s >= clip.len) return end();
     for (const q in to) S[q] = from[q] + (to[q] - from[q]) * z;
+    view = Object.fromEntries(Object.keys(home).map(q => [q, home[q] + (wide[q] - home[q]) * w]));
     draw(pose(model, clip, s, P, N));
-    if (s < clip.len) { raf = requestAnimationFrame(step); return; }
-    now = null; b.removeAttribute('aria-disabled'); cap.textContent = 'カプセルが出ました';
-    load([ball(times + 1)]).catch(() => {});                      // 次の色を先に読む
+    raf = requestAnimationFrame(step);
   };
-  raf = requestAnimationFrame(step);
+  jump = end; raf = requestAnimationFrame(step);
+}
+// 状態の切り替え。替えるたびに、最初の姿に戻す
+async function turn(i) {
+  hope = i;
+  const need = (ACT.states[i].show || []).filter(k => model.layers.some(l => l.name === '+' + k)).flatMap(k => paint(k, 1));
+  try { await load(need); } catch { if (hope === i) { hope = state; say('絵を読み込めませんでした。もう一度選んでください'); } return; }
+  if (hope !== i) return;
+  state = i; rest(); buttons(); press('#states', b => +b.dataset.i === i); say(idle());
 }
 
 // ---- 操作 ----
@@ -317,14 +354,15 @@ function paints() {
   press('#ver', b => b.dataset.v === S.ver);
   if (!now) draw();
 }
-const zoomTo = z => { if (now === MAWASU) return; S.zoom = Math.max(.6, Math.min(5, z)); if (S.zoom <= 1) S.panX = S.panY = 0; if (!now) draw(); };
-const spin = (dx, dy) => { if (now === MAWASU) return; S.yaw -= dx; S.pitch = Math.max(-80, Math.min(85, S.pitch + dy)); if (!now) draw(); };
+const zoomTo = z => { if (now && ACT.front) return; S.zoom = Math.max(.6, Math.min(5, z)); if (S.zoom <= 1) S.panX = S.panY = 0; if (!now) draw(); };
+const spin = (dx, dy) => { if (now && ACT.front) return; S.yaw -= dx; S.pitch = Math.max(-80, Math.min(85, S.pitch + dy)); if (!now) draw(); };
 function wire() {
   if ($('#moves')) $('#moves').onclick = e => { const b = e.target.closest('button'); if (b) play(b.dataset.k); };
   $('#zin').onclick = () => zoomTo(S.zoom * 1.4);
   $('#zout').onclick = () => zoomTo(S.zoom / 1.4);
-  if ($('#mawasu')) $('#mawasu').onclick = mawasu;
-  $('#zre').onclick = () => { if (now === MAWASU) return; Object.assign(S, { yaw: D.view[0], pitch: D.view[1], zoom: 1, panX: 0, panY: 0 }); if (!now) draw(); };
+  if ($('#acts')) $('#acts').onclick = e => { const b = e.target.closest('button'); if (b) act(b.dataset.i); };
+  if ($('#states')) $('#states').onclick = e => { const b = e.target.closest('button'); if (b && +b.dataset.i !== hope) turn(+b.dataset.i); };
+  $('#zre').onclick = () => { if (now && ACT.front) return; Object.assign(S, { yaw: D.view[0], pitch: D.view[1], zoom: 1, panX: 0, panY: 0 }); if (!now) draw(); };
   if ($('#ver')) $('#ver').onclick = async e => {
     const b = e.target.closest('button');
     if (!b || b.dataset.v === (want || S.ver)) return;
@@ -333,7 +371,7 @@ function wire() {
     try {
       await skin(v);
       if (want !== v) return;                                      // 読んでいる間に、別の物が選ばれた
-      S.ver = v; want = null; tidy(); cap.textContent = HOW; paints();
+      S.ver = v; want = null; tidy(); say(idle()); paints();
     } catch { if (want === v) { want = null; cap.textContent = '絵を読み込めませんでした。もう一度選んでください'; } }
   };
   for (const g of all('.paint')) {
@@ -367,11 +405,13 @@ function wire() {
     e.preventDefault();
   };
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); stage.classList.remove('ready'); });
-  cv.addEventListener('webglcontextrestored', async () => { setup(); await skin(S.ver); if (model.clips[MAWASU]) await load([ball(times + 1), D.capsule.arm]); rest(); $('#mawasu')?.removeAttribute('aria-disabled'); stage.classList.add('ready'); });
+  cv.addEventListener('webglcontextrestored', async () => { setup(); await skin(S.ver); await load(first()).catch(() => {}); if (ACT.states) await turn(state); else rest(); buttons(); stage.classList.add('ready'); });
   new ResizeObserver(() => { if (!now) draw(); }).observe(stage);
 }
 const HOW = matchMedia('(pointer: coarse)').matches ? '1本指で回す、2本指を広げると拡大' : 'ドラッグで回す、＋と−で拡大';
-const lock = on => all('.play button, .play input, .zoom button, #mawasu').forEach(b => { b.disabled = on; });
+// 初めに要る、付ける物の絵
+const first = () => (ACT.actions || []).flatMap(a => a.show || []).filter(k => model.layers.some(l => l.name === '+' + k)).flatMap(k => paint(k, times + 1));
+const lock = on => all('.play button, .play input, .zoom button, #acts button').forEach(b => { b.disabled = on; });
 
 async function fetchGlb(url) {
   const res = await fetch(url);
@@ -387,19 +427,20 @@ async function fetchGlb(url) {
 async function start() {
   paints(); lock(true);
   try {
-    // カプセルだけ読めなかったときは、台はそのまま見せて、「まわす」を出さない
-    const [m, c] = await Promise.all([fetchGlb(D.model), D.capsule && fetchGlb(D.capsule.model).catch(() => null)]);
-    model = m;
-    if (c && m.clips.turn && m.clips.roll) machine(c); else if ($('#mawasu')) $('#mawasu').hidden = true;
+    // 付ける物が読めなかったときは、元の素材だけを見せて、それを使う動きのボタンを出さない
+    const extra = Object.entries(ACT.attach || {}), [m, ...more] = await Promise.all([fetchGlb(D.model), ...extra.map(([, a]) => fetchGlb(a.model).catch(() => null))]);
+    model = m; more.forEach((c, i) => { if (c) model = join(model, c, extra[i][0], extra[i][1]); });
+    const lost = a => a.clips.some(c => !m.clips[c.name]) || a.show?.some(k => !model.layers.some(l => l.name === '+' + k));
+    for (const b of all('#acts button')) b.hidden = lost(ACT.actions[b.dataset.i]);
     P = new Float32Array(model.pos.length); N = new Float32Array(P.length);
-    setup(); await Promise.all([skin(S.ver), c && load([ball(1), D.capsule.arm])]);
+    setup(); await Promise.all([skin(S.ver), load(first())]);
   } catch (e) {
     const no = e.message === 'webgl' || e.message === 'shader';
     cap.textContent = no ? 'この端末では3Dを表示できないので、絵を出しています' : '3Dを読み込めませんでした。ページを開き直してください';
     stage.dataset.state = 'error'; return;
   }
   wire(); lock(false); rest(); paints();
-  stage.classList.add('ready'); stage.dataset.state = 'ready'; cap.textContent = HOW;
+  stage.classList.add('ready'); stage.dataset.state = 'ready'; say(idle());
   if (!calm && model.clips.bow) setTimeout(() => { if (!now) play('bow'); }, 500);
 }
 if (D) start();        // 絵だけの素材には 3D がない
