@@ -176,8 +176,9 @@ def cols():
 
 
 def ku(s):
-    """句読点の後ろだけで折り返す。"""
-    return "".join(f"<span class=\"ku\">{esc(x)}</span>" for x in re.findall(r"[^、。]+[、。]?", s))
+    """文の切れ目で折り返す。1 文が入らない幅では、読点の後ろで折り返す。"""
+    box = lambda x: f'<span class="ku">{x}</span>'  # noqa: E731
+    return "".join(box("".join(box(esc(k)) for k in re.findall("[^、]+、?", b))) for b in re.findall("[^。]+。?", s))
 
 
 def card(t, up, eager=False):

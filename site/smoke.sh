@@ -39,6 +39,25 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
 })();
 </script>
 HTML
+# 使う字だけのフォントが、全部の字のフォントと同じ形で、欠けがないか（1 字ずつ描いて比べる）
+cat > "$site/_sp_font.html" <<'HTML'
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"><body><script type="module">
+const say = s => { document.body.dataset.sp = s; };
+try {
+  const d = new DOMParser().parseFromString(await (await fetch('./')).text(), 'text/html'), href = d.querySelector('link[href*="text="]').getAttribute('href');
+  const t = [...new URL(href).searchParams.get('text')], faces = [...(await (await fetch(href)).text()).matchAll(/font-weight: (\d+)[^}]*?url\(([^)]+)\)/g)];
+  for (const [, weight, u] of faces) document.fonts.add(await new FontFace('Sub', `url(${u})`, { weight }).load());
+  const c = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }), x = c.getContext('2d', { willReadFrequently: true });
+  const draw = (f, w, ch) => { x.clearRect(0, 0, 64, 64); x.font = `${w} 40px "${f}", monospace`; x.fillText(ch, 8, 46); return [x.measureText(ch).width, x.getImageData(0, 0, 64, 64).data]; };
+  const bad = [];
+  for (const w of [500, 700, 800]) {
+    const got = await document.fonts.load(`${w} 40px "M PLUS Rounded 1c"`, t.join('')); if (!got.length) throw new Error('全部の字のフォントが届かない');
+    for (const ch of t) { const [a, p] = draw('M PLUS Rounded 1c', w, ch), [b, q] = draw('Sub', w, ch); let ink = 0; for (let i = 3; i < p.length; i += 4) ink += Math.abs(p[i] - q[i]) > 64; if (Math.abs(a - b) > .1 || ink > 12) bad.push(ch + w + ':' + ink); }
+  }
+  say(faces.length === 3 && !bad.length ? `字の形よし（${t.length}種類）` : `字の形が違う ${bad.length}: ` + bad.slice(0, 20).join(' '));
+} catch (e) { say('確かめられず ' + e.message); }
+</script>
+HTML
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$site" >/dev/null 2>&1 & srv=$!
 trap 'kill $srv; rm -f "$site"/_sp_*.html' EXIT
 sleep 1
@@ -49,6 +68,10 @@ chrome --window-size=1280,1000 --screenshot="$shots/体のページ_パソコン
 chrome --window-size=1280,860 --screenshot="$shots/一覧_小物_パソコン.png" "$u/?style=aboxx-props"
 chrome --window-size=1280,1000 --screenshot="$shots/小物のページ_パソコン.png" "$u/items/zataku-table/"
 chrome --window-size=500,844 --screenshot="$shots/一覧_スマホ.png" "$u/_sp_list.html"
+for n in 2 3 4 5; do
+  sed 's#<iframe src#<script>localStorage.setItem("assets-box:cols",'$n')</script><iframe src#' "$site/_sp_list.html" > "$site/_sp_n$n.html"
+  chrome --window-size=500,844 --screenshot="$shots/一覧_スマホ_${n}個.png" "$u/_sp_n$n.html"
+done
 chrome --window-size=500,844 --screenshot="$shots/体のページ_スマホ.png" "$u/_sp_toy.html"
 chrome --window-size=500,844 --screenshot="$shots/小物のページ_スマホ.png" "$u/_sp_prop.html"
 # 絞り込み: 「くま」で探すと、くまが残り、全部は残らない
@@ -64,6 +87,7 @@ for n in list props toy prop; do
   echo "幅390の $n: $s"; case $s in *はみ出し0px、狭いボタン0個*見えない選択0個*) ;; *) exit 1 ;; esac
 done
 s=$(chrome --window-size=500,844 --dump-dom "$u/_sp_cols.html" | grep -o 'data-sp="[^"]*"' || true); echo "並ぶ数の切り替え: $s"; [ "$s" = 'data-sp="並ぶ数よし"' ]
+s=$(chrome --dump-dom "$u/_sp_font.html" | grep -o 'data-sp="[^"]*"' || true); echo "フォント: $s"; case $s in *違う*) exit 1 ;; esac      # Google に届かないときは知らせるだけ
 # 共有したときの絵と、使う字だけのフォント
 test -s "$site/assets/share.jpg"; grep -q 'fonts.googleapis.com[^"]*text=' "$site/index.html"; grep -q 'thumb_s.webp' "$site/index.html"
 # ボツのカタログ（ボツがあるときだけ）
