@@ -33,13 +33,13 @@
 ## 入っている物
 
 <!-- 自動: スタイル -->
-全部で 233 点です。
+全部で 236 点です。
 
 | 種類 | 数 | 中身 |
 |---|---|---|
 | [木のおもちゃ](Potteri-wood-toys/STYLE.md)<br>`Potteri-wood-toys` | 175 | 動物、乗り物、妖怪など。骨と 16 の動きがあり、色を替えられる |
 | [軽い木のおもちゃ](Potteri-wood-toys-lite/STYLE.md)<br>`Potteri-wood-toys-lite` | 5 | 低性能の端末向けのロボット。骨なし、色替えあり |
-| [部屋の家具と小物](aboxx-props/STYLE.md)<br>`aboxx-props` | 48 | 家具、灯り、敷物、棚の枠、壁の絵、扉と額と鏡、ガチャの台、机の木目の画像 |
+| [部屋の家具と小物](aboxx-props/STYLE.md)<br>`aboxx-props` | 51 | 家具、灯り、敷物、棚の枠、壁の絵、扉と額と鏡、ガチャの台、机の木目の画像 |
 | [ゲームの素材](aboxx-game-kits/STYLE.md)<br>`aboxx-game-kits` | 5 | 棚に置くゲーム（札立て、牌の盆、リバーシ、ソリティア、メモ帳と鉛筆） |
 <!-- /自動 -->
 
@@ -85,7 +85,7 @@ git clone --depth 1 https://github.com/youaoi/assets-box.git
 
 **部屋の家具と小物、ゲームの素材**
 
-- `.glb` 1 つで使えます。横にある PNG は、その中の画像と同じ物です。`zabuton-`・`gacha-block-`・`gacha-capsule-` で始まる絵は、色ちがいです。ガチャの台は、台紙と透明の板を使う側で付けます（[使い方](aboxx-props/GACHA.md)）。売り切れの札とコンプリートの看板は、日本語と英語があります（[使い方](aboxx-props/GACHA_SIGNS.md)）。
+- `.glb` 1 つで使えます。横にある PNG は、その中の画像と同じ物です。`zabuton-`・`gacha-block-`・`gacha-capsule-` で始まる絵は、色ちがいです。ガチャの台は、台紙と透明の板を使う側で付けます（[使い方](aboxx-props/GACHA.md)）。売り切れの札とコンプリートの看板は、日本語と英語があります（[使い方](aboxx-props/GACHA_SIGNS.md)）。`gacha-open-` で始まる 3 点は、カプセルを開ける光の演出です。カプセルとおもちゃを付けて使います（[使い方](aboxx-props/GACHA_OPEN.md)）。
 - 大きさは、家具と小物が 1 = 1 m、ゲームの素材が 1 = 100 px です。
 
 **どの素材にもある物**

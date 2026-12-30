@@ -1,0 +1,169 @@
+{
+ "kind": "pillar",
+ "mirror": {
+  "open": "open_b",
+  "idle": "idle_b"
+ },
+ "open": {
+  "length": 2.3,
+  "curtain": [
+   [
+    0,
+    0
+   ],
+   [
+    0.24,
+    0.62
+   ],
+   [
+    1.32,
+    0.62
+   ],
+   [
+    1.4,
+    0.74
+   ]
+  ],
+  "look": {
+   "shadow": [
+    0.72,
+    1.34
+   ],
+   "light": [
+    1.34,
+    1.38
+   ],
+   "wipe": [
+    1.38,
+    1.58
+   ],
+   "joy": 1.74,
+   "tap": 1.61
+  },
+  "marks": [
+   [
+    "止まる",
+    0.18
+   ],
+   [
+    "すき間が開く",
+    0.4
+   ],
+   [
+    "ふたが飛ぶ",
+    0.62
+   ],
+   [
+    "影が立つ",
+    1.16
+   ],
+   [
+    "開く",
+    1.34
+   ],
+   [
+    "着地",
+    1.61
+   ],
+   [
+    "きらめき",
+    1.82
+   ]
+  ]
+ },
+ "short": {
+  "length": 1.0,
+  "curtain": [
+   [
+    0,
+    0
+   ],
+   [
+    0.12,
+    0.62
+   ],
+   [
+    0.46,
+    0.74
+   ]
+  ],
+  "look": {
+   "shadow": [
+    0.1,
+    0.46
+   ],
+   "light": [
+    0.46,
+    0.488
+   ],
+   "wipe": [
+    0.488,
+    0.631
+   ],
+   "joy": 0.744,
+   "tap": 0.652
+  },
+  "marks": [
+   [
+    "ふたが飛ぶ",
+    0.037
+   ],
+   [
+    "影が立つ",
+    0.38
+   ],
+   [
+    "開く",
+    0.46
+   ],
+   [
+    "着地",
+    0.652
+   ],
+   [
+    "きらめき",
+    0.801
+   ]
+  ]
+ },
+ "idle": {
+  "length": 10.0,
+  "loop": true
+ },
+ "camera": {
+  "fov": 20.0,
+  "distance": 5.6713,
+  "look_down": 9.0,
+  "screen_height": 2.0
+ },
+ "curtain_color": "17133a",
+ "prize": {
+  "max_height": 1.26,
+  "max_width": 1.44,
+  "max_box": 1.18,
+  "max_depth": 1.56,
+  "turn": 30,
+  "turn_if_depth_over": 1.35,
+  "outline": 0.02,
+  "outline_color": "fffdf2",
+  "shadow_color": "1b1740",
+  "shadow_rim": "4a3f9e",
+  "light_color": "ffe45c",
+  "shadow_floor_y": -0.47,
+  "wipe_dir": [
+   0,
+   1
+  ],
+  "wipe_from": 0.85,
+  "wipe_to": -0.85
+ },
+ "disc_of_capsule": {
+  "ao": "ao",
+  "aka": "ao",
+  "ki": "mura",
+  "pin": "mura",
+  "mura": "mura",
+  "mido": "mido",
+  "daidai": "mido"
+ }
+}

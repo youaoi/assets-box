@@ -127,6 +127,16 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
     if (!await until(() => d.getElementById('stage').dataset.state === 'ready')) { ng('始まらない'); continue; }
     const act = [...d.querySelectorAll('#acts button')].filter(b => !b.hidden), st = [...d.querySelectorAll('#states button')], cap = d.getElementById('cap'), off = b => b.getAttribute('aria-disabled') === 'true';
     if (act.length !== (a.actions || []).length || st.length !== (a.states || []).length) { ng('ボタンの数'); continue; }
+    if (a.stage) {                                     // 開封の演出: この確認は「動きを減らす」設定で開くので、押すとすぐ止め絵になる。開け方と景品も替えられる
+      const came = () => cap.textContent.endsWith('が出ました'), hit = q => d.querySelector(q);
+      act[0].click(); if (!await until(came) || act[0].textContent !== a.actions[0].name) ng('止め絵にならない');
+      const first = cap.textContent, prize = [...d.querySelectorAll('#prize button')].slice(1);
+      if (prize.length !== a.stage.prizes.length) ng('景品の数');
+      const other = prize.find(b => !first.startsWith(b.textContent)); other.click(); if (!await until(() => cap.textContent === other.textContent + 'が出ました')) ng('景品が替わらない');
+      for (const b of d.querySelectorAll('#ver button')) { b.click(); if (!await until(() => b.getAttribute('aria-pressed') === 'true')) ng('開け方が替わらない'); }
+      if (!cap.textContent.startsWith('左から')) ng('3つ並ばない');
+      continue;
+    }
     for (const [i, b] of act.entries()) {
       const x = a.actions[i], end = (n = x.name) => b.textContent === n && !off(b), away = x.back ? x.back.name : x.name;    // 行ったままの動き（扉）は、終わるとボタンが「戻す」名前になる
       b.click(); await wait(300);

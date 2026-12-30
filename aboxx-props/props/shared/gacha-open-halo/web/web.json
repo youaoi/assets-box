@@ -1,0 +1,47 @@
+{
+ "source": "38478c41246239cdef8c21f7cbbb255d22bfe6d534fced3d4fddac58e3af6d0a",
+ "form": "pbr",
+ "triangles": 558,
+ "texture": "256x256",
+ "parts": [
+  {
+   "name": "",
+   "size": [
+    6.022,
+    5.945,
+    1.972
+   ]
+  }
+ ],
+ "view": [
+  18,
+  4
+ ],
+ "ground": false,
+ "tone": "9c8d8e",
+ "skins": [
+  "",
+  "gacha-open-halo-ao",
+  "gacha-open-halo-mido",
+  "gacha-open-halo-mura"
+ ],
+ "maps": [
+  "arm"
+ ],
+ "moves": [
+  "open",
+  "open_b",
+  "short",
+  "idle",
+  "idle_b"
+ ],
+ "files": [
+  "albedo-gacha-open-halo-ao.webp",
+  "albedo-gacha-open-halo-mido.webp",
+  "albedo-gacha-open-halo-mura.webp",
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "thumb.webp"
+ ]
+}

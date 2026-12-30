@@ -1,0 +1,47 @@
+{
+ "source": "9f67df60c45e31626b5d9e810004366350d496a2a5cc929630d532ba32e97f6d",
+ "form": "pbr",
+ "triangles": 936,
+ "texture": "256x256",
+ "parts": [
+  {
+   "name": "",
+   "size": [
+    5.987,
+    5.903,
+    3.664
+   ]
+  }
+ ],
+ "view": [
+  18,
+  4
+ ],
+ "ground": false,
+ "tone": "798585",
+ "skins": [
+  "",
+  "gacha-open-blade-ao",
+  "gacha-open-blade-mido",
+  "gacha-open-blade-mura"
+ ],
+ "maps": [
+  "arm"
+ ],
+ "moves": [
+  "open",
+  "open_b",
+  "short",
+  "idle",
+  "idle_b"
+ ],
+ "files": [
+  "albedo-gacha-open-blade-ao.webp",
+  "albedo-gacha-open-blade-mido.webp",
+  "albedo-gacha-open-blade-mura.webp",
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "thumb.webp"
+ ]
+}

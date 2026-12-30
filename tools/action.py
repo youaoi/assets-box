@@ -10,12 +10,13 @@ words = lambda x: isinstance(x, list) and bool(x) and all(map(word(60), x))  # n
 rows = lambda x: isinstance(x, list) and bool(x) and all(isinstance(y, dict) for y in x)  # noqa: E731
 SHAPE = {     # 項目: (値の形, 要るか)
     "": {"actions": (rows, 0), "states": (rows, 0), "attach": (lambda x: isinstance(x, dict) and all(isinstance(y, dict) for y in x.values()), 0), "picture": (lambda x: isinstance(x, dict), 0),
-         "clear": (words, 0), "view": (nums(2), 0), "front": (nums(2), 0)},
+         "clear": (words, 0), "view": (nums(2), 0), "front": (nums(2), 0), "stage": (lambda x: isinstance(x, dict), 0)},
     "actions": {"name": (word(8), 1), "clips": (rows, 1), "show": (words, 0), "done": (word(20), 0), "skip": (lambda x: isinstance(x, bool), 0), "back": (lambda x: isinstance(x, dict), 0), "focus": (words, 0)},
     "back": {"name": (word(8), 1), "clips": (rows, 1), "done": (word(20), 0)},
     "clips": {"name": (word(60), 1), "at": (lambda x: num(x) and 0 <= x <= 60, 1)},
     "states": {"name": (word(8), 1), "hide": (words, 0), "show": (words, 0), "glow": (lambda x: num(x) and 0 <= x <= 1, 0), "stop": (word(20), 0)},
     "attach": {"id": (word(60), 1), "to": (word(60), 1), "at": (nums(3), 0), "tilt": (num, 0), "skins": (words, 0)},
+    "stage": {"kinds": (words, 1), "capsule": (word(60), 1), "prizes": (words, 1), "poses": (words, 1)},
     "picture": {"part": (word(60), 1), "from": (lambda x: x in PICTURES, 1), "first": (word(60), 1)},
 }
 
@@ -61,6 +62,8 @@ def problems(dp, root, j, meta_of):
             shape(x, "attach", f"action.json の attach.{k}")
         if "picture" in act:
             shape(act["picture"], "picture", "action.json の picture")
+        if "stage" in act:
+            shape(act["stage"], "stage", "action.json の stage")
     if out:                                                        # 形が違う間は、中身まで見ない
         return out
     if not act.get("actions") and not act.get("states"):
@@ -77,6 +80,13 @@ def problems(dp, root, j, meta_of):
     hide, used = {h for s in act.get("states", []) for h in s.get("hide", [])}, {s for x in act.get("actions", []) + act.get("states", []) for s in x.get("show", [])}
     play = {c["name"] for x in act.get("actions", []) for y in (x, x.get("back", {})) for c in y.get("clips", [])}
     out += [f"action.json: glb にない動き {c}" for c in sorted(play - set(clips))]
+    if "stage" in act:                                             # 開封の演出。ほかの動き（短い版・待ち・左右逆）は、時刻の表に書いてある
+        st, me = act["stage"], os.path.basename(dp)
+        table = os.path.join(dp, me + "_timing.json")
+        play |= {c for c in clips if c in open(table, encoding="utf-8").read()} if os.path.isfile(table) else set()
+        out += [] if os.path.isfile(table) else [f"action.json の stage: {me}_timing.json がない"]
+        out += [] if me in st["kinds"] else ["action.json の stage: kinds に自分がない"]
+        out += [f"action.json の stage: 素材 {x} がない" for x in st["kinds"] + [st["capsule"]] + st["prizes"] if not meta_of(x)]
     out += [f"action.json: 使っていない動き {c}" for c in sorted(set(clips) - play)]
     out += [f"action.json: glb にない部品 {p}" for p in sorted((hide | set(act.get("clear", [])) | ({act["picture"]["part"]} if "picture" in act else set()) | {p for x in act.get("actions", []) for p in x.get("focus", [])}) - parts)]
     out += [f"action.json: attach にない物 {s}" for s in sorted(used - set(have))] + [f"action.json: 使っていない attach {s}" for s in sorted(set(have) - used)]

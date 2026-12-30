@@ -1,0 +1,89 @@
+{
+  "name": "gacha-open-halo",
+  "title": "カプセルを開ける光（後光）",
+  "skins": {
+    "": "青（元の色）",
+    "gacha-open-halo-ao": "青",
+    "gacha-open-halo-mura": "紫",
+    "gacha-open-halo-mido": "緑"
+  },
+  "kind": "gacha",
+  "rooms": [],
+  "slot": "gacha/open",
+  "created": "2026-12-30",
+  "generator": {
+    "script": "source/gacha_open.py",
+    "args": "<出力フォルダ>",
+    "sculta_shape": null,
+    "tool": "Python 3・numpy・Pillow。Blender は使っていない",
+    "base_code": null,
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 558,
+  "images": {
+    "albedo": "256x256",
+    "ao-roughness-metallic": "256x256",
+    "gacha-open-halo-ao_albedo": "256x256",
+    "gacha-open-halo-mido_albedo": "256x256",
+    "gacha-open-halo-mura_albedo": "256x256",
+    "mihon": "480x480"
+  },
+  "parts": [
+    "Ray01",
+    "Ray02",
+    "Ray03",
+    "Ray04",
+    "Ray05",
+    "Ray06",
+    "Ray07",
+    "Ray08",
+    "Ray09",
+    "Ray10",
+    "Ray11",
+    "Ray12",
+    "Spikes",
+    "Pop",
+    "Ring",
+    "Disc",
+    "Podium",
+    "Star1",
+    "Star2",
+    "Star3",
+    "Star4",
+    "Star5",
+    "Star6",
+    "Star7",
+    "Star8",
+    "Star9",
+    "Star10"
+  ],
+  "files": {
+    "action.json": 540,
+    "gacha-open-halo-ao_albedo.png": 608,
+    "gacha-open-halo-mido_albedo.png": 607,
+    "gacha-open-halo-mura_albedo.png": 606,
+    "gacha-open-halo.glb": 182444,
+    "gacha-open-halo_albedo.png": 608,
+    "gacha-open-halo_ao-roughness-metallic.png": 564,
+    "gacha-open-halo_mihon.png": 79589,
+    "gacha-open-halo_timing.json": 1775
+  },
+  "bytes": 267341,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [
+    "assets/props/gacha-open-halo-ao_albedo.png",
+    "assets/props/gacha-open-halo-mido_albedo.png",
+    "assets/props/gacha-open-halo-mura_albedo.png",
+    "assets/props/gacha-open-halo.glb",
+    "assets/props/gacha-open-halo_albedo.png",
+    "assets/props/gacha-open-halo_ao-roughness-metallic.png",
+    "assets/props/gacha-open-halo_timing.json"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own",
+  "note": "カプセルと景品は別の素材。使い方は GACHA_OPEN.md"
+}

@@ -3,7 +3,7 @@
 `tools/make_catalog.py` が各素材の `meta.json` から作る一覧です。**手で直さず、meta.json を直して作り直します。**
 「本体の台帳」は、ASOBI BOXX（仮）のアプリ本体の素材台帳の §5 の表の行番号です。画像の大きさは色（albedo）・AO/粗さ/金属（ao）・凹凸（normal）・発光（emission）の順です。
 
-素材 233 件、合計 906.4 MB（glb と画像。生成スクリプトは含まない）。
+素材 236 件、合計 907.2 MB（glb と画像。生成スクリプトは含まない）。
 
 ## Potteri-wood-toys の分け方
 
@@ -261,6 +261,9 @@
 | [`gacha-complete`](aboxx-props/props/shared/gacha-complete/) | コンプリートの看板 | — | aboxx-props | ガチャの台 | — | gacha/complete | 6173 | albedo 512x512 / ao 512x512 | 3.65 | 2026-12-30 | `gacha_signs.py` | 未採用（保管のみ） | — | 0 |
 | [`gacha-complete-en`](aboxx-props/props/shared/gacha-complete-en/) | コンプリートの看板（英語） | — | aboxx-props | ガチャの台 | — | gacha/complete | 6496 | albedo 512x512 / ao 512x512 | 3.27 | 2026-12-30 | `gacha_signs.py` | 未採用（保管のみ） | — | 0 |
 | [`gacha-dome`](aboxx-props/props/shared/gacha-dome/) | ガチャの台（まるカプセル） | — | aboxx-props | ガチャの台 | — | gacha/single | 6454 | albedo 512x512 / ao 512x512 | 0.41 | 2026-12-30 | `gacha.py` | 未採用（保管のみ） | — | 0 |
+| [`gacha-open-blade`](aboxx-props/props/shared/gacha-open-blade/) | カプセルを開ける光（刃） | — | aboxx-props | ガチャの台 | — | gacha/open | 936 | albedo 256x256 / ao 256x256 | 0.26 | 2026-12-30 | `gacha_open.py` | 未採用（保管のみ） | — | 0 |
+| [`gacha-open-halo`](aboxx-props/props/shared/gacha-open-halo/) | カプセルを開ける光（後光） | — | aboxx-props | ガチャの台 | — | gacha/open | 558 | albedo 256x256 / ao 256x256 | 0.25 | 2026-12-30 | `gacha_open.py` | 未採用（保管のみ） | — | 0 |
+| [`gacha-open-pillar`](aboxx-props/props/shared/gacha-open-pillar/) | カプセルを開ける光（柱） | — | aboxx-props | ガチャの台 | — | gacha/open | 556 | albedo 256x256 / ao 256x256 | 0.25 | 2026-12-30 | `gacha_open.py` | 未採用（保管のみ） | — | 0 |
 | [`gacha-sold-out`](aboxx-props/props/shared/gacha-sold-out/) | 売り切れの札 | — | aboxx-props | ガチャの台 | — | gacha/sold-out | 376 | albedo 1024x1024 / ao 512x512 | 2.48 | 2026-12-30 | `gacha_signs.py` | 未採用（保管のみ） | — | 0 |
 | [`gacha-window`](aboxx-props/props/shared/gacha-window/) | ガチャの台（まど上） | — | aboxx-props | ガチャの台 | — | gacha/single | 4026 | albedo 512x512 / ao 512x512 | 0.26 | 2026-12-30 | `gacha.py` | 未採用（保管のみ） | — | 0 |
 | [`shelf-walnut`](aboxx-props/props/shared/shelf-walnut/) | 胡桃の棚 | — | aboxx-props | 棚の枠 | porcelain, ash, sage, charcoal | shelf | 1682 | albedo 1024x1024 / ao 512x512 / normal 512x512 | 2.98 | 2026-12-27 | `shelf_walnut.py` | 使用中（既存 4 部屋の棚の枠） | — | 23 |

@@ -1,0 +1,82 @@
+{
+  "name": "gacha-open-blade",
+  "title": "カプセルを開ける光（刃）",
+  "skins": {
+    "": "青（元の色）",
+    "gacha-open-blade-ao": "青",
+    "gacha-open-blade-mura": "紫",
+    "gacha-open-blade-mido": "緑"
+  },
+  "kind": "gacha",
+  "rooms": [],
+  "slot": "gacha/open",
+  "created": "2026-12-30",
+  "generator": {
+    "script": "source/gacha_open.py",
+    "args": "<出力フォルダ>",
+    "sculta_shape": null,
+    "tool": "Python 3・numpy・Pillow。Blender は使っていない",
+    "base_code": null,
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 936,
+  "images": {
+    "albedo": "256x256",
+    "ao-roughness-metallic": "256x256",
+    "gacha-open-blade-ao_albedo": "256x256",
+    "gacha-open-blade-mido_albedo": "256x256",
+    "gacha-open-blade-mura_albedo": "256x256",
+    "mihon": "480x480"
+  },
+  "parts": [
+    "Rays",
+    "Pop",
+    "Ring",
+    "Disc",
+    "Podium",
+    "Star1",
+    "Star2",
+    "Star3",
+    "Star4",
+    "Star5",
+    "Star6",
+    "Star7",
+    "Star8",
+    "Star9",
+    "Star10",
+    "Blade1",
+    "Blade2",
+    "Blade3",
+    "Line",
+    "Glow"
+  ],
+  "files": {
+    "action.json": 540,
+    "gacha-open-blade-ao_albedo.png": 608,
+    "gacha-open-blade-mido_albedo.png": 607,
+    "gacha-open-blade-mura_albedo.png": 606,
+    "gacha-open-blade.glb": 176984,
+    "gacha-open-blade_albedo.png": 608,
+    "gacha-open-blade_ao-roughness-metallic.png": 564,
+    "gacha-open-blade_mihon.png": 86421,
+    "gacha-open-blade_timing.json": 1896
+  },
+  "bytes": 268834,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [
+    "assets/props/gacha-open-blade-ao_albedo.png",
+    "assets/props/gacha-open-blade-mido_albedo.png",
+    "assets/props/gacha-open-blade-mura_albedo.png",
+    "assets/props/gacha-open-blade.glb",
+    "assets/props/gacha-open-blade_albedo.png",
+    "assets/props/gacha-open-blade_ao-roughness-metallic.png",
+    "assets/props/gacha-open-blade_timing.json"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own",
+  "note": "カプセルと景品は別の素材。使い方は GACHA_OPEN.md"
+}

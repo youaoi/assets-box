@@ -76,13 +76,18 @@ function sampleTrack(c, t) {
   if (w === 4) { const l = Math.hypot(...o); for (let q = 0; q < 4; q++) o[q] /= l; }
   return o;
 }
-// ある瞬間の頂点と法線を P と N に書き、広がりを返す
-export function pose(m, clip, t, P, N) {
+// ある瞬間の、部品ごとの置き場（4×4）
+export function bones(m, clip, t) {
   const loc = m.nodes.map(n => ({ t: n.t, r: n.r, s: n.s }));
   if (clip) for (const c of clip.ch) loc[c.node][c.path] = sampleTrack(c, t);
   const world = [], I = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
   const walk = (i, up) => { world[i] = mul(up, compose(loc[i].t, loc[i].r, loc[i].s), new Float32Array(16)); for (const k of m.nodes[i].kids) walk(k, world[i]); };
   for (const r of m.roots) walk(r, I);
+  return world;
+}
+// ある瞬間の頂点と法線を P と N に書き、広がりを返す
+export function pose(m, clip, t, P, N) {
+  const world = bones(m, clip, t);
   const B = m.joints ? m.joints.map((n, i) => mul(world[n], m.inv.subarray(i * 16, i * 16 + 16), new Float32Array(16))) : [world[m.me]];
   const box = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9], n = m.pos.length / 3;
   for (let v = 0; v < n; v++) {
@@ -145,7 +150,8 @@ const SVS = `attribute vec2 q;uniform mat4 M;uniform vec3 at;uniform vec2 r;vary
 const SFS = `precision mediump float;varying vec2 c;uniform float a;void main(){float d=clamp(1.-length(c),0.,1.);gl_FragColor=vec4(.09,.16,.16,1.)*a*d*d*(3.-2.*d);}`;
 
 let gl, prog, shade, buf, model, P, N, tex = {}, stand, home, view, raf = 0, now = null, ran = null, opened = null, times = 0, state = 0, hope = 0, want = null;
-const program = (v, f) => {
+const program = (v, f, g = gl) => {
+  const gl = g;
   const p = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
   gl.linkProgram(p);
@@ -441,6 +447,7 @@ async function fetchGlb(url) {
   return parseGlb(b);
 }
 async function start() {
+  if (ACT.stage) return (await import(new URL(ACT.stage.js, location.href))).run({ D, ACT, cv, cap, stage, calm, fetchGlb, bones, pose, mul, compose, program, PVS, PFS, colorsOf });   // 開封の演出
   paints(); lock(true);
   try {
     // 付ける物が読めなかったときは、元の素材だけを見せて、それを使う動きのボタンを出さない

@@ -1,0 +1,37 @@
+{
+  "actions": [
+    {
+      "name": "開ける",
+      "clips": [
+        {
+          "name": "open",
+          "at": 0
+        }
+      ],
+      "skip": true
+    }
+  ],
+  "stage": {
+    "kinds": [
+      "gacha-open-pillar",
+      "gacha-open-blade",
+      "gacha-open-halo"
+    ],
+    "capsule": "gacha-capsule",
+    "prizes": [
+      "polar",
+      "plane",
+      "hakaba_obake",
+      "hakaba_karasu",
+      "punk_owl",
+      "bear",
+      "dino",
+      "fox"
+    ],
+    "poses": [
+      "joy",
+      "fun",
+      "surprise"
+    ]
+  }
+}

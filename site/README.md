@@ -10,7 +10,7 @@
 |---|---|
 | `config.json` | 題名と、載せるスタイル（切り替えボタンの名前、分け方、数え方。`about` は README の表の説明） |
 | `build.py` | HTML を作り、各素材の `web/` を写す（Python 標準ライブラリだけで動く。Pillow があると、一覧用の小さい絵も作る） |
-| `assets/` | 見た目（`style.css`）、一覧の絞り込みと並ぶ数（`list.js`）、3D（`item.js`） |
+| `assets/` | 見た目（`style.css`）、一覧の絞り込みと並ぶ数（`list.js`）、3D（`item.js`）、カプセルを開ける演出（`stage.js`） |
 | `smoke.sh` | CI で Chrome を開き、3D が描けたかと絞り込みを確かめ、画面を撮る |
 
 手元で見る:

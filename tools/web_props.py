@@ -5,7 +5,7 @@ tools/init_meta.py が、取り込みのときに自動で呼ぶ。元のファ�
   web/model.glb.gz    絵を外して、部品を 1 つにまとめた形。部品の並べ方は style.json の web_parts
   web/albedo*.webp    色の絵。色ちがい（<別の名前>_albedo.png）があれば、その分も
   web/arm.webp        陰・粗さ・金属。ほかに、あれば normal.webp（凹凸）・emission.webp（光）
-  web/thumb.webp      斜めから見た小さな絵（透明な地）
+  web/thumb.webp      斜めから見た小さな絵（透明な地）。<素材名>_mihon.png があれば、それを縮めた絵
   web/web.json        元のファイルの指紋（source）と、実物から数えた値（三角形・大きさ）。指紋が元と違えば、表示用が古い（tools/check_asset.py が見る）
 形のない素材（材質の絵）は、image.webp と thumb.webp だけを作る。
 style.json の web_parts: hide＝見せない部品、at＝部品の置き場 {名前: [x, y, z]}（ない部品は右へ並べる）、names＝大きさを書くときの日本語名、with＝ひとまとめに測る相手、together＝部品を glb の置き場のまま組んで、1 つの物として見せる素材
@@ -303,6 +303,8 @@ def convert(src, force=False):
                 img = glazed(img, P, N, U, F, clear, **eye)
         else:
             img = W.render(P, N, U, F, look(tex, P, U, F), **eye, shadow=ground)
+        if os.path.isfile(os.path.join(src, n + "_mihon.png")):    # 見本の絵がある素材（ほかの物と組んで見せる演出）は、それを小さな絵にする
+            img = Image.open(os.path.join(src, n + "_mihon.png")).convert("RGBA").resize((480, 480), Image.LANCZOS)
         img.save(os.path.join(tmp, "thumb.webp"), "webp", quality=84, method=4)
         px = np.asarray(img).reshape(-1, 4)
         px = px[px[:, 3] > 250][:, :3]

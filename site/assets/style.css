@@ -111,6 +111,10 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .actbar button { min-height: 52px; padding: 4px 22px; font-size: 18px; font-weight: 800; background: var(--on); border-color: var(--on); color: var(--on-ink); }
 .actbar button[aria-disabled=true] { opacity: .5; cursor: default; }
 .acts .cap { right: 136px; bottom: 24px; padding: 0 0 0 16px; text-align: left; }
+/* 開封の演出: 画面は、ゲームと同じ 16:9。文とボタンは、その下の帯に出す */
+.stage.show { height: auto; padding-bottom: 76px; }
+.stage.show canvas, .stage.show .poster { position: relative; display: block; inset: auto; margin: 0; padding: 0; width: 100%; height: auto; max-width: none; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; background: #453f72; cursor: pointer; touch-action: manipulation; transform: none; }
+.stage.show .poster { position: absolute; top: 0; left: 0; }
 .zoom button { width: 48px; padding: 0; font-size: 15px; }
 .panel { padding-bottom: 24px; max-width: 620px; }
 .panel section { padding-top: 24px; }
@@ -192,6 +196,7 @@ summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
   .sheet img { border-radius: 14px; }
   .stage { top: 0; height: 46vh; min-height: 280px; border-radius: 0; z-index: 1; }
   .stage.acts { height: 52vh; }
+  .stage.acts.show { height: auto; min-height: 0; }
   .poster { padding: 0; }
   .panel { padding: 18px 16px 8px; max-width: none; }
   .cap { bottom: 6px; font-size: 13px; }

@@ -396,7 +396,7 @@ def toy_parts(t, words):
 def prop_parts(t):
     """家具・小物・ゲームの素材: 大きさを見せる。色ちがいは、ある物だけ。"""
     d, q, fl = t["data"], f"?v={t['key']}", t["files"]
-    PART = {"albedo": "色の絵", "ao-roughness-metallic": "陰・粗さ・金属の絵", "normal": "凹凸の絵", "emission": "光る所の絵", "flat": "2D の絵", "still": "2D の止め絵", "2d": "2D の部品の位置", "action.json": "動きと状態の設定",
+    PART = {"albedo": "色の絵", "ao-roughness-metallic": "陰・粗さ・金属の絵", "normal": "凹凸の絵", "emission": "光る所の絵", "flat": "2D の絵", "still": "2D の止め絵", "2d": "2D の部品の位置", "timing": "時刻と色の表", "mihon": "見本の絵", "action.json": "動きと状態の設定",
             **{f"{k}{i}": f"2D の部品（{v}{i}）" for k, v in (("ball", "玉"), ("star", "星"), ("streamer", "紙テープ")) for i in range(1, 10)}}
     skins = [(s, t["skins"].get(s, s)) for s in d.get("skins", [])]
 
@@ -421,6 +421,8 @@ def prop_parts(t):
 def act_parts(t, data, skins):
     """動きと状態の設定（action.json）を 3D に渡す値に足し、切り替えの操作を返す。動きのボタンは、3D の枠の中に出す（item_page）。"""
     act, q = t["act"], f"?v={t['key']}"
+    if "stage" in act:
+        return stage_parts(t, data)
     out = {k: act[k] for k in ("actions", "states", "clear", "front") if k in act}
     if "attach" in act:
         out["attach"] = {}
@@ -444,10 +446,30 @@ def act_parts(t, data, skins):
     return ctrl + segment("シリーズ", [(g["id"], g["title"]) for g in t["pics"]], first, "選ぶと、台紙と本体の色が替わります。" if colored else "選ぶと、台紙が替わります。本体の色は1つです。")
 
 
+def stage_parts(t, data):
+    """開封の演出（action.json の stage）: 開け方の 3 つと、カプセルと、景品のおもちゃを、1 つの枠で流す（assets/stage.js）。"""
+    st = t["act"]["stage"]
+    kinds, cap, prizes = [t["with"][x] for x in st["kinds"]], t["with"][st["capsule"]], [t["with"][x] for x in st["prizes"]]
+    at = lambda x, f: f"../{x['id']}/{f}?v={x['key']}"  # noqa: E731
+    skin = lambda x: {s[len(x["id"]) + 1:]: at(x, f"albedo-{s}.webp") for s in x["data"]["skins"] if s}  # noqa: E731
+    names = {x["id"]: x["title"].split("（")[-1].rstrip("）") for x in kinds}
+    data["act"] = {"actions": t["act"]["actions"], "stage": {
+        "js": f"../../assets/stage.js?v={file_hash('assets/stage.js')}", "poses": st["poses"], "timing": {x["id"]: load(ROOT, x["rel"], x["id"] + "_timing.json") for x in kinds},
+        "kinds": [{"id": x["id"], "name": names[x["id"]], "first": x is t, "model": at(x, "model.glb.gz"), "albedo": skin(x)} for x in kinds],
+        "capsule": {"model": at(cap, "model.glb.gz"), "arm": at(cap, "arm.webp"), "albedo": skin(cap)},
+        "prizes": [{"title": x["title"], "model": at(x, "model.glb.gz"), "base": at(x, "base_sakka.webp"), "zone": at(x, "zone_sakka.webp"), "colors": x["data"]["colors"]["_sakka"]} for x in prizes]}}
+    pick = "".join(f'<button type="button" data-i="{i}" aria-pressed="{"false" if i + 1 else "true"}">{esc(n)}</button>' for i, n in enumerate(["おまかせ"] + [x["title"] for x in prizes], -1))
+    return (segment("開け方", [(k, n) for k, n in names.items()] + [("*", "3つ並べて")], t["id"], "開く時刻は3つとも同じです。")
+            + f'<section><h2>景品</h2><p>おまかせは、開けるたびに替わります。カプセルの色、光の回る向き、景品のしぐさも順に替わります。</p><div class="seg" id="prize">{pick}</div></section>')
+
+
 def segment(label, vers, first=None, note=""):
     first = first or (vers[0][0] if vers else "")
     seg = "".join(f'<button type="button" data-v="{k}" aria-pressed="{"true" if k == first else "false"}">{esc(name)}</button>' for k, name in vers)
     return f'<section><h2>{label}</h2>{f"<p>{note}</p>" if note else ""}<div class="seg" id="ver">{seg}</div></section>' if len(vers) > 1 else ""
+
+
+ZOOM = '''<div class="zoom"><button type="button" id="zin" aria-label="拡大">＋</button><button type="button" id="zout" aria-label="縮小">−</button><button type="button" id="zre" aria-label="向きと大きさを戻す">戻す</button></div>'''
 
 
 def item_page(cfg, t, items, shelf, words, v, base):
@@ -476,11 +498,12 @@ def item_page(cfg, t, items, shelf, words, v, base):
         back, link = f'<a href="{up}botsu/">ボツのカタログ</a>', f'{up}botsu/?theme={t["group"]}'
     rooms = "".join(f'<a href="{up}?style={t["style"]}&amp;q={quote(r)}">{esc(r)}の部屋</a>' for r in t["rooms"])
     if data:
-        stage = f"""<div class="stage{" acts" if acts else ""}" id="stage"><img class="poster" src="thumb.webp{q}" alt="{esc(t["title"])}" width="480" height="480">
-<canvas id="cv" tabindex="0" role="img" aria-label="{esc(t["title"])}の3D。矢印キーで回し、＋と−のキーで拡大と縮小ができます"></canvas>
-{'<p class="ruler" id="ruler" aria-hidden="true" hidden><i></i><span></span></p>' if t["unit"] else ""}
+        show = "stage" in t.get("act", {})
+        stage = f"""<div class="stage{" acts" if acts else ""}{" show" if show else ""}" id="stage"><img class="poster" src="thumb.webp{q}" alt="{esc(t["title"])}" width="480" height="480">
+<canvas id="cv" tabindex="0" role="img" aria-label="{esc(t["title"])}の3D。{"押すか Enter キーで、カプセルが開きます" if show else "矢印キーで回し、＋と−のキーで拡大と縮小ができます"}"></canvas>
+{'<p class="ruler" id="ruler" aria-hidden="true" hidden><i></i><span></span></p>' if t["unit"] and not show else ""}
 <p class="cap" id="cap" role="status">3Dを読み込んでいます</p>
-<div class="zoom"><button type="button" id="zin" aria-label="拡大">＋</button><button type="button" id="zout" aria-label="縮小">−</button><button type="button" id="zre" aria-label="向きと大きさを戻す">戻す</button></div>{f'<div class="actbar" id="acts">{acts}</div>' if acts else ""}</div>"""
+{'' if show else ZOOM}{f'<div class="actbar" id="acts">{acts}</div>' if acts else ""}</div>"""
     else:
         stage = f'<div class="stage flat"><img src="image.webp{q}" alt="{esc(t["title"])}"></div>'
     body = f"""<header class="bar">{back}</header>
@@ -803,7 +826,7 @@ def main():
     os.makedirs(os.path.join(out, "items"))
     if bad:
         os.makedirs(os.path.join(out, "botsu"))
-    v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js", "assets/zip.js", "assets/copy.js", *("assets/" + n for n in ICONS)), words()
+    v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js", "assets/stage.js", "assets/zip.js", "assets/copy.js", *("assets/" + n for n in ICONS)), words()
     for t in items + bad:
         t["data"] = load(ROOT, t["rel"], "web", "web.json")
         check_web(t)
@@ -814,9 +837,12 @@ def main():
     byid = {t["id"]: t for t in items}
     for t in items:
         act = action.read(os.path.join(ROOT, t["rel"])) if "form" in t["data"] else {}
-        need = [a["id"] for a in act.get("attach", {}).values()]
+        st = act.get("stage", {})
+        need = [a["id"] for a in act.get("attach", {}).values()] + st.get("kinds", []) + ([st["capsule"]] if st else []) + st.get("prizes", [])
         if act and all(x in byid for x in need) and (gacha or "picture" not in act):      # 一部だけを組み立てるときは、相手がそろった素材にだけ付ける
             t["act"], t["with"], t["pics"] = act, {x: byid[x] for x in need}, gacha
+        if st:
+            t["unit"] = ""                                         # 画面いっぱいの光の板なので、実物の寸法はない
     for g in gacha:
         os.makedirs(os.path.join(out, "gacha", g["id"]))
         shutil.copy(os.path.join(ROOT, g["rel"], KARUI, g["id"] + ".webp"), os.path.join(out, "gacha", g["id"], "l.webp"))

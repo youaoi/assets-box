@@ -1,0 +1,47 @@
+{
+ "source": "80f45afb86a4a9e9de63825723da2e8b6bee3de04d1881a57e197e69d716f26e",
+ "form": "pbr",
+ "triangles": 556,
+ "texture": "256x256",
+ "parts": [
+  {
+   "name": "",
+   "size": [
+    6.025,
+    5.948,
+    3.673
+   ]
+  }
+ ],
+ "view": [
+  18,
+  4
+ ],
+ "ground": false,
+ "tone": "786868",
+ "skins": [
+  "",
+  "gacha-open-pillar-ao",
+  "gacha-open-pillar-mido",
+  "gacha-open-pillar-mura"
+ ],
+ "maps": [
+  "arm"
+ ],
+ "moves": [
+  "open",
+  "open_b",
+  "short",
+  "idle",
+  "idle_b"
+ ],
+ "files": [
+  "albedo-gacha-open-pillar-ao.webp",
+  "albedo-gacha-open-pillar-mido.webp",
+  "albedo-gacha-open-pillar-mura.webp",
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "thumb.webp"
+ ]
+}
