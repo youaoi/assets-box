@@ -5,6 +5,7 @@
   "kinds": ["furniture", "lamp", "rug", "wall-art", "shelf-frame", "fitting", "gacha", "texture"],
   "web": "../tools/web_props.py",
   "web_parts": {
+    "together": ["gacha-sold-out", "gacha-complete", "gacha-complete-en"],
     "hide": ["Handle", "Shine", "Daishi", "Glass", "Dome"],
     "at": {"Casing": [0, 0, 0], "Leaf": [0, 0, 0], "Frame": [2.5, 2.35, 0], "Mirror": [2.5, 0, 0.1],
            "Body": [0, 0, 0], "Knob": [0, 0, 0], "Capsules": [0, 0, 0], "Base": [0, 0, 0], "Lid": [0, 0, 0], "Lower": [0, 0, 0], "Upper": [0, 0, 0]},

@@ -8,7 +8,7 @@ tools/init_meta.py が、取り込みのときに自動で呼ぶ。元のファ�
   web/thumb.webp      斜めから見た小さな絵（透明な地）
   web/web.json        元のファイルの指紋（source）と、実物から数えた値（三角形・大きさ）。指紋が元と違えば、表示用が古い（tools/check_asset.py が見る）
 形のない素材（材質の絵）は、image.webp と thumb.webp だけを作る。
-style.json の web_parts: hide＝見せない部品、at＝部品の置き場 {名前: [x, y, z]}（ない部品は右へ並べる）、names＝大きさを書くときの日本語名、with＝ひとまとめに測る相手"""
+style.json の web_parts: hide＝見せない部品、at＝部品の置き場 {名前: [x, y, z]}（ない部品は右へ並べる）、names＝大きさを書くときの日本語名、with＝ひとまとめに測る相手、together＝部品を glb の置き場のまま組んで、1 つの物として見せる素材"""
 import argparse
 import concurrent.futures as cf
 import gzip
@@ -171,6 +171,10 @@ def convert(src, force=False):
     else:
         glb = read(n + ".glb")
         j, body = W.parse(glb)
+        whole = n in rule.get("together", [])
+        if whole:                                                  # 札や看板のように、部品が初めから組み上がっている素材
+            ns = [x["name"] for x in j["nodes"] if "mesh" in x]
+            rule = {**rule, "at": dict.fromkeys(ns, [0, 0, 0]), "with": dict.fromkeys(ns, ns[0])}
         emb, parts = embedded_images(j, body), parts_of(j, body, rule)
         P, N, U = (np.concatenate([p[i] for p in parts]) for i in (1, 2, 3))
         k, F = 0, []
@@ -189,7 +193,7 @@ def convert(src, force=False):
         maps = {k: small(emb[e], DATA_MAX) for k, e in (("arm", "ao-roughness-metallic"), ("normal", "normal"), ("emission", "emission")) if e in emb}
         for k, im in maps.items():
             save(im, k + ".webp", quality=88 if k == "normal" else 82)
-        view, ground = view_of(P, meta["kind"])
+        view, ground = view_of(P, "wall-art" if whole else meta["kind"])
         tex = {k: np.asarray(im, float) / 255 for k, im in {"albedo": small(skins[""], COLOR_MAX), **maps}.items()}
         img = W.render(P, N, U, F, look(tex, P, U, F), yaw=view[0], pitch=view[1], foot=.88 if ground else None, shadow=ground)
         img.save(os.path.join(tmp, "thumb.webp"), "webp", quality=84, method=4)

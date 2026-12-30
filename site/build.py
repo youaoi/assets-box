@@ -386,7 +386,8 @@ def toy_parts(t, words):
 def prop_parts(t):
     """家具・小物・ゲームの素材: 大きさを見せる。色ちがいは、ある物だけ。"""
     d, q, fl = t["data"], f"?v={t['key']}", t["files"]
-    PART = {"albedo": "色の絵", "ao-roughness-metallic": "陰・粗さ・金属の絵", "normal": "凹凸の絵", "emission": "光る所の絵"}
+    PART = {"albedo": "色の絵", "ao-roughness-metallic": "陰・粗さ・金属の絵", "normal": "凹凸の絵", "emission": "光る所の絵", "flat": "2D の絵", "still": "2D の止め絵", "2d": "2D の部品の位置",
+            **{f"{k}{i}": f"2D の部品（{v}{i}）" for k, v in (("ball", "玉"), ("star", "星"), ("streamer", "紙テープ")) for i in range(1, 10)}}
     skins = [(s, t["skins"].get(s, s)) for s in d.get("skins", [])]
 
     def name(f):

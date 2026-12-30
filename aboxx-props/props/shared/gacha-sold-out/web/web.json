@@ -1,0 +1,36 @@
+{
+ "source": "6a15f286cd05a4b1f533c44cd8380bca43baddb870324b1a1d8fd11508f0ef87",
+ "form": "pbr",
+ "triangles": 376,
+ "texture": "1024x1024",
+ "parts": [
+  {
+   "name": "",
+   "size": [
+    0.475,
+    0.398,
+    0.035
+   ]
+  }
+ ],
+ "view": [
+  18,
+  4
+ ],
+ "ground": false,
+ "tone": "abb0a9",
+ "skins": [
+  "",
+  "gacha-sold-out-en"
+ ],
+ "maps": [
+  "arm"
+ ],
+ "files": [
+  "albedo-gacha-sold-out-en.webp",
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "thumb.webp"
+ ]
+}
