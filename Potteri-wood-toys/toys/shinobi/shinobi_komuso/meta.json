@@ -1,0 +1,66 @@
+{
+  "name": "shinobi_komuso",
+  "title": "虚無僧に化けた忍び",
+  "tokucho": "頭をすっぽり隠す筒形の編み笠、丸いのぞき穴から大きな片目、太い尺八",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-30",
+  "generator": {
+    "script": "skills/potteri-wood-toys/scripts/tsukuru.py",
+    "args": "skills/potteri-wood-toys/sekkei/shinobi.json --dake shinobi_komuso -o <出力先> --saigo",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1376,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shinobi_komuso"
+  ],
+  "files": {
+    "shinobi_komuso.glb": 1302740,
+    "shinobi_komuso_base.png": 1054274,
+    "shinobi_komuso_iro.json": 253,
+    "shinobi_komuso_sakka.glb": 1331996,
+    "shinobi_komuso_sakka_base.png": 1077541,
+    "shinobi_komuso_sakka_iro.json": 253,
+    "shinobi_komuso_sakka_zone.png": 26964,
+    "shinobi_komuso_zone.png": 26531
+  },
+  "bytes": 4820552,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

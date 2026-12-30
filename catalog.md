@@ -3,7 +3,7 @@
 `tools/make_catalog.py` が各素材の `meta.json` から作る一覧です。**手で直さず、meta.json を直して作り直します。**
 「本体の台帳」は、ASOBI BOXX（仮）のアプリ本体の素材台帳の §5 の表の行番号です。画像の大きさは色（albedo）・AO/粗さ/金属（ao）・凹凸（normal）・発光（emission）の順です。
 
-素材 216 件、合計 851.4 MB（glb と画像。生成スクリプトは含まない）。
+素材 226 件、合計 896.0 MB（glb と画像。生成スクリプトは含まない）。
 
 ## Potteri-wood-toys の分け方
 
@@ -26,6 +26,7 @@
 | [`toys/kodai/`](Potteri-wood-toys/toys/kodai/) | 古代文明の謎の神像 | 10 | 46.7 | 一つ目の段々ピラミッド、土偶、踊る埴輪、羽毛の蛇、青銅の仮面、目玉の像、モアイ、スフィンクス、太陽の石、ジャッカル頭のつぼ |
 | [`toys/uchu/`](Potteri-wood-toys/toys/uchu/) | 宇宙から来た寄生生物 | 10 | 47.7 | 乗っとられた人工衛星、一つ目の星ヒトデ、目玉が生えたカメ、三つ目の宇宙人、歩く脳みそ、ロケットだき虫、いん石の卵、乗っとられた宇宙服、わく星くい虫、円盤ヤドカリ |
 | [`toys/micro/`](Potteri-wood-toys/toys/micro/) | 体の中のミクロ生物 | 10 | 46.3 | ビフィズス菌、白血球、血小板、クマムシ、ミトコンドリア、バクテリオファージ、ピロリ菌、赤血球、神経細胞、ウイルス |
+| [`toys/shinobi/`](Potteri-wood-toys/toys/shinobi/) | 忍びの里 | 10 | 44.6 | 里の長老、煙玉、虚無僧に化けた忍び、変わり身の丸太、見習い忍者、水遁のナマズ、わら山の荷車、兵糧のおにぎり、石垣に化けるヤモリ、からくり屋敷 |
 
 ## 全部
 
@@ -163,6 +164,16 @@
 | [`shinkai_ryugu`](Potteri-wood-toys/toys/shinkai/shinkai_ryugu/) | リュウグウノツカイ | 深海の異形 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1366 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.94 | 2026-12-29 | `skills/potteri-wood-toys/examples/shinkai_ryugu.py` | 未採用（保管のみ） | — | 0 |
 | [`shinkai_scaly`](Potteri-wood-toys/toys/shinkai/shinkai_scaly/) | スケーリーフット | 深海の異形 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1364 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 5.27 | 2026-12-29 | `skills/potteri-wood-toys/examples/shinkai_scaly.py` | 未採用（保管のみ） | — | 0 |
 | [`shinkai_tube`](Potteri-wood-toys/toys/shinkai/shinkai_tube/) | チューブワーム | 深海の異形 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1371 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.92 | 2026-12-29 | `skills/potteri-wood-toys/examples/shinkai_tube.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_choro`](Potteri-wood-toys/toys/shinobi/shinobi_choro/) | 里の長老 | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1364 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.98 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_kemuridama`](Potteri-wood-toys/toys/shinobi/shinobi_kemuridama/) | 煙玉 | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1373 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.43 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_komuso`](Potteri-wood-toys/toys/shinobi/shinobi_komuso/) | 虚無僧に化けた忍び | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1376 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.60 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_maruta`](Potteri-wood-toys/toys/shinobi/shinobi_maruta/) | 変わり身の丸太 | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 818 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.37 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_minarai`](Potteri-wood-toys/toys/shinobi/shinobi_minarai/) | 見習い忍者 | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1368 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.50 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_namazu`](Potteri-wood-toys/toys/shinobi/shinobi_namazu/) | 水遁のナマズ | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1375 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.40 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_niguruma`](Potteri-wood-toys/toys/shinobi/shinobi_niguruma/) | わら山の荷車 | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1369 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.80 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_onigiri`](Potteri-wood-toys/toys/shinobi/shinobi_onigiri/) | 兵糧のおにぎり | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1372 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.00 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_yamori`](Potteri-wood-toys/toys/shinobi/shinobi_yamori/) | 石垣に化けるヤモリ | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1370 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.59 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
+| [`shinobi_yashiki`](Potteri-wood-toys/toys/shinobi/shinobi_yashiki/) | からくり屋敷 | 忍びの里 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 820 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 3.96 | 2026-12-30 | `skills/potteri-wood-toys/scripts/tsukuru.py` | 未採用（保管のみ） | — | 0 |
 | [`bird_fly`](Potteri-wood-toys/toys/tori/bird_fly/) | とぶ鳥 | 鳥 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1377 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.09 | 2026-12-29 | `skills/potteri-wood-toys/examples/bird_fly.py` | 使用中（アバターのおもちゃ。絵を縮めて取り込み） | — | 24 |
 | [`bird_perch`](Potteri-wood-toys/toys/tori/bird_perch/) | とまる鳥 | 鳥 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1374 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 4.80 | 2026-12-29 | `skills/potteri-wood-toys/examples/bird_perch.py` | 使用中（アバターのおもちゃ。絵を縮めて取り込み） | — | 24 |
 | [`chick`](Potteri-wood-toys/toys/tori/chick/) | ヒヨコ | 鳥 | Potteri-wood-toys | おもちゃ | — | アバターのおもちゃ | 1366 | glb 1024x1024, base 1024x1024, zone 1024x1024, sakka_base 1024x1024, sakka_zone 1024x1024 | 5.02 | 2026-12-29 | `skills/potteri-wood-toys/examples/chick.py` | 使用中（アバターのおもちゃ。絵を縮めて取り込み） | — | 24 |

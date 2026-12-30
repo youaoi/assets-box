@@ -1,0 +1,57 @@
+{
+  "name": "shinobi_karakuri",
+  "title": "茶運び人形",
+  "tokucho": "釣り鐘形の着物、湯のみをのせたお盆、背中のぜんまい",
+  "level": "",
+  "kind": "toy",
+  "created": "2026-12-30",
+  "botsu": {
+    "date": "2026-12-30",
+    "kijun": [
+      4
+    ],
+    "kensa": [
+      "動くと、胴に付けた部品がゆがむ量（÷厚み）: 1.18"
+    ],
+    "warui": "お辞儀（0.8秒）で、湯のみがお盆に半分沈む。正面と斜めから見える。1回目は、同じお辞儀で湯のみが顔に突き抜けていた。胴を高く、お盆を低くして顔には当たらなくなったが、別の崩れが残った",
+    "genin": "沈む量は、湯のみの高さ .10 に対して .05（測った値）。推測: お盆と湯のみが別々に胴の曲がりに付いていき、高さが違う分だけ動きがずれる",
+    "naosu": "add の obon と yunomi を、同じ1つの骨に付けて一緒に動かす（いまは2つとも hone が dou）。または、お盆と湯のみを rokuro 1つの部品にまとめ、moyou の saki で塗り分ける",
+    "yoi": "釣り鐘形の胴、おかっぱと髪の丸い結び、背中のぜんまい、赤と黄の色。立ち姿の一覧はそのまま使える"
+  },
+  "generator": {
+    "script": "skills/potteri-wood-toys/scripts/tsukuru.py",
+    "args": "botsu/shinobi/shinobi_karakuri/sekkei.json -o <出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1372,
+  "files": {
+    "sekkei.json": 2494,
+    "shinobi_karakuri.glb": 1286400,
+    "shinobi_karakuri_base.png": 1009579,
+    "shinobi_karakuri_iro.json": 253,
+    "shinobi_karakuri_zone.png": 29901
+  },
+  "bytes": 2328627,
+  "origin": "own"
+}

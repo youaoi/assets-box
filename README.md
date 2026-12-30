@@ -1,12 +1,12 @@
 # assets-box
 
-ボードゲームアプリ「ASOBI BOXX（仮）」（Godot 製）のために作った、**自作の 3D 素材 216 件**と、その作り方です。木のおもちゃ、部屋の家具と小物、ゲームの素材が入っています。
+ボードゲームアプリ「ASOBI BOXX（仮）」（Godot 製）のために作った、**自作の 3D 素材 226 件**と、その作り方です。木のおもちゃ、部屋の家具と小物、ゲームの素材が入っています。
 
 **使うときは、名前の表示が必要です。** 素材はすべて [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja)、著者名は **youaoi** です。商用でも使えます。書き方は次の「使うときの名前の書き方」にあります。
 
 | フォルダ | 中身 | 数 | 容量 |
 |---|---|---|---|
-| [`Potteri-wood-toys/`](Potteri-wood-toys/STYLE.md) | ぽってりした木のおもちゃ。骨と 16 の動き、色替え用の絵つき | 165 | 770 MB |
+| [`Potteri-wood-toys/`](Potteri-wood-toys/STYLE.md) | ぽってりした木のおもちゃ。骨と 16 の動き、色替え用の絵つき | 175 | 815 MB |
 | [`Potteri-wood-toys-lite/`](Potteri-wood-toys-lite/STYLE.md) | 低性能の端末向けの軽い木のおもちゃ（コンピューターの席のロボット）。骨なし・470 三角形 | 5 | 1 MB |
 | [`aboxx-game-kits/`](aboxx-game-kits/STYLE.md) | ゲームの素材。いまは棚に置くゲーム（札立て・牌の盆・リバーシ・ソリティア・メモ帳と鉛筆） | 5 | 4 MB |
 | [`aboxx-props/`](aboxx-props/STYLE.md) | 部屋の家具・灯り・敷物・棚の枠・壁の絵・扉と額と鏡、机の木目の画像 | 41 | 77 MB |
@@ -164,7 +164,7 @@ python3 aboxx-props/source/make_grain.py <出力 .png>      # 机の木目。Ble
 
 ## 容量と Git LFS
 
-素材は約 851 MB、`web/` は約 44 MB で、clone は 830 MB ほどあります。いちばん大きいファイルは 1.9 MB（`shelf-cornice.glb`）です。
+素材は約 896 MB、`web/` は約 52 MB で、clone は 880 MB ほどあります。いちばん大きいファイルは 1.9 MB（`shelf-cornice.glb`）です。
 
 - **Git LFS は使っていません。** GitHub の 1 ファイルの上限（100 MB）には遠く、普通の git のまま push できます。
 - 困るのは、clone が重いことと、絵を作り直して入れるたびに履歴が増えることです。GitHub がすすめる大きさ（1 GB 未満）に近いので、直しはまとめて入れます。

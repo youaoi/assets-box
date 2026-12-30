@@ -1,0 +1,66 @@
+{
+  "name": "shinobi_onigiri",
+  "title": "兵糧のおにぎり",
+  "tokucho": "ふっくらした三角、のりの覆面、竹の皮を背負う",
+  "level": "三角に見せるため 10",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-30",
+  "generator": {
+    "script": "skills/potteri-wood-toys/scripts/tsukuru.py",
+    "args": "skills/potteri-wood-toys/sekkei/shinobi.json --dake shinobi_onigiri -o <出力先> --saigo",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1372,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shinobi_onigiri"
+  ],
+  "files": {
+    "shinobi_onigiri.glb": 1174676,
+    "shinobi_onigiri_base.png": 863975,
+    "shinobi_onigiri_iro.json": 253,
+    "shinobi_onigiri_sakka.glb": 1209644,
+    "shinobi_onigiri_sakka_base.png": 900696,
+    "shinobi_onigiri_sakka_iro.json": 253,
+    "shinobi_onigiri_sakka_zone.png": 26485,
+    "shinobi_onigiri_zone.png": 21160
+  },
+  "bytes": 4197142,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

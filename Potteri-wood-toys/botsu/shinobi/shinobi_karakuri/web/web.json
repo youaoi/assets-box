@@ -1,0 +1,35 @@
+{
+ "source": "6347095208732ebaf476062fe16464e8fbd40b44ecb44ad035c5aa7214e773c6",
+ "triangles": 1372,
+ "bones": 22,
+ "clips": [
+  "joy",
+  "frustrated",
+  "sorrow",
+  "fun",
+  "surprise",
+  "idea",
+  "shy",
+  "root",
+  "whew",
+  "nod",
+  "breath",
+  "sway",
+  "look",
+  "bow",
+  "wave",
+  "stand"
+ ],
+ "texture": 1024,
+ "colors": {
+  "": {
+   "scale": 1.5,
+   "cover": 1.0,
+   "under": "f4cfa3",
+   "main": "cb6048",
+   "sub": "eaaa42",
+   "wood": "f4cfa3",
+   "fixed": "909e92"
+  }
+ }
+}

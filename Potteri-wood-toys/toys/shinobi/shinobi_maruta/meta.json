@@ -1,0 +1,66 @@
+{
+  "name": "shinobi_maruta",
+  "title": "変わり身の丸太",
+  "tokucho": "忍び装束を着せられた丸太、年輪の頭に葉っぱ1枚",
+  "level": "体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-30",
+  "generator": {
+    "script": "skills/potteri-wood-toys/scripts/tsukuru.py",
+    "args": "skills/potteri-wood-toys/sekkei/shinobi.json --dake shinobi_maruta -o <出力先> --saigo",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 818,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shinobi_maruta"
+  ],
+  "files": {
+    "shinobi_maruta.glb": 1237024,
+    "shinobi_maruta_base.png": 1021278,
+    "shinobi_maruta_iro.json": 253,
+    "shinobi_maruta_sakka.glb": 1252352,
+    "shinobi_maruta_sakka_base.png": 1031331,
+    "shinobi_maruta_sakka_iro.json": 253,
+    "shinobi_maruta_sakka_zone.png": 20883,
+    "shinobi_maruta_zone.png": 19390
+  },
+  "bytes": 4582764,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

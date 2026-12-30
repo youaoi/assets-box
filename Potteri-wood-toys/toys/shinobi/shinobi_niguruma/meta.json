@@ -1,0 +1,66 @@
+{
+  "name": "shinobi_niguruma",
+  "title": "わら山の荷車",
+  "tokucho": "丸いわら山を積んだ荷車、わらから半分出た丸い両目",
+  "level": "わら5・車2",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-30",
+  "generator": {
+    "script": "skills/potteri-wood-toys/scripts/tsukuru.py",
+    "args": "skills/potteri-wood-toys/sekkei/shinobi.json --dake shinobi_niguruma -o <出力先> --saigo",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "car",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1369,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shinobi_niguruma"
+  ],
+  "files": {
+    "shinobi_niguruma.glb": 1301384,
+    "shinobi_niguruma_base.png": 1145385,
+    "shinobi_niguruma_iro.json": 253,
+    "shinobi_niguruma_sakka.glb": 1362228,
+    "shinobi_niguruma_sakka_base.png": 1158347,
+    "shinobi_niguruma_sakka_iro.json": 253,
+    "shinobi_niguruma_sakka_zone.png": 35823,
+    "shinobi_niguruma_zone.png": 30174
+  },
+  "bytes": 5033847,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

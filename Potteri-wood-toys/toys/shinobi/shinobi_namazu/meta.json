@@ -1,0 +1,66 @@
+{
+  "name": "shinobi_namazu",
+  "title": "水遁のナマズ",
+  "tokucho": "横に広い口と太いひげ、竹筒をくわえて息をする",
+  "level": "3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-30",
+  "generator": {
+    "script": "skills/potteri-wood-toys/scripts/tsukuru.py",
+    "args": "skills/potteri-wood-toys/sekkei/shinobi.json --dake shinobi_namazu -o <出力先> --saigo",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "fish",
+  "bones": 16,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1375,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shinobi_namazu"
+  ],
+  "files": {
+    "shinobi_namazu.glb": 1222112,
+    "shinobi_namazu_base.png": 998050,
+    "shinobi_namazu_iro.json": 253,
+    "shinobi_namazu_sakka.glb": 1281324,
+    "shinobi_namazu_sakka_base.png": 1047324,
+    "shinobi_namazu_sakka_iro.json": 253,
+    "shinobi_namazu_sakka_zone.png": 33190,
+    "shinobi_namazu_zone.png": 28307
+  },
+  "bytes": 4610813,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

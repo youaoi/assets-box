@@ -28,7 +28,7 @@
 | 「遊ぶ」の棚の台と駒 5 点 | 同上（`shelf_props.py`）。札・牌の絵柄とリバーシのマス目は素材に入れない（アプリが実行時に貼る＝外部デッキの絵は入らない、と台帳に記載） | 21 | ✅ 台帳の記載による。5 点の色の画像を目で見て、札・牌の絵がないことを確かめた（2026-12-29） |
 | 机の木目 `desk-grain` | 同上（`make_grain.py`。標準ライブラリだけの値ノイズ） | 22 | ✅ |
 | `standing-mirror`（使用していない） | 同上（`mirror.py`＋`mirror.sculta`） | 20 | ✅ |
-| 木のおもちゃ 165 体（Potteri-wood-toys。通常版と作家性版）と、CPU の席のロボット 5 体（Potteri-wood-toys-lite。骨なし・同じスクリプト系） | 自作。形も絵も `Potteri-wood-toys/skills/potteri-wood-toys/` のスクリプトから出る（bpy 5.3.1）。 | 24（最初の 65 体）・25（ロボット）。テーマの 100 体は未採用 | ✅ |
+| 木のおもちゃ 175 体（ほかにボツ 4 体）（Potteri-wood-toys。通常版と作家性版）と、CPU の席のロボット 5 体（Potteri-wood-toys-lite。骨なし・同じスクリプト系） | 自作。形も絵も `Potteri-wood-toys/skills/potteri-wood-toys/` のスクリプトから出る（bpy 5.3.1）。 | 24（最初の 65 体）・25（ロボット）。テーマの 110 体は未採用 | ✅ |
 
 - **外部素材は入っていません。** 取り込み時に、cc0-props の 12 点（`lounge-armchair-linen`・`paper-floor-lamp-walnut`・`chabudai-low-table`・`tatami-zaisu-chair`・`porcelain-teapot`・`ceramic-mug-speckled`・`hardcover-book-stack`・`midcentury-sideboard`・`nordic-dining-table`・`oak-cafe-chair`・`oak-cafe-chair-walnut`・`wall-sconce-brass`）を除いたことを、ファイル名の突き合わせで確かめています。
 - 台帳の「自作」の行は 20〜25 です（4 のコード製のおもちゃは、2026-12-29 に 24 へ置き換わった）。ほか、台帳には自作と読める記述が行 7（トランプの外部デッキ `knoll` のうら＝「いつもの」のうらを調整した自作）にありますが、外部デッキの改変物なので入れていません（§5）。
