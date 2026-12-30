@@ -1,0 +1,66 @@
+{
+  "name": "yuenchi_mokuba",
+  "title": "メリーゴーラウンドの馬",
+  "tokucho": "片目が取れて木のふたに×印、傾いたねじり棒、1本だけ付け替えた白木の足",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/yuenchi_mokuba.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "quad",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1398,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "yuenchi_mokuba"
+  ],
+  "files": {
+    "yuenchi_mokuba.glb": 1472604,
+    "yuenchi_mokuba_base.png": 1152453,
+    "yuenchi_mokuba_iro.json": 253,
+    "yuenchi_mokuba_sakka.glb": 1499196,
+    "yuenchi_mokuba_sakka_base.png": 1175361,
+    "yuenchi_mokuba_sakka_iro.json": 253,
+    "yuenchi_mokuba_sakka_zone.png": 43014,
+    "yuenchi_mokuba_zone.png": 39837
+  },
+  "bytes": 5382971,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

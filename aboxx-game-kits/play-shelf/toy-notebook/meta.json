@@ -1,0 +1,56 @@
+{
+  "name": "toy-notebook",
+  "title": "メモ帳と鉛筆",
+  "kind": "toy-stand",
+  "rooms": [],
+  "slot": "「遊ぶ」の棚",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/shelf_props.py",
+    "args": "toy-notebook[:512]",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "../aboxx-props/source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 650,
+  "images": {
+    "albedo": "512x512",
+    "ao-roughness-metallic": "256x256",
+    "normal": "256x256"
+  },
+  "parts": [
+    "Notebook",
+    "Pen"
+  ],
+  "files": {
+    "toy-notebook.glb": 234768,
+    "toy-notebook_albedo.png": 131738,
+    "toy-notebook_ao-roughness-metallic.png": 28251,
+    "toy-notebook_normal.png": 46638
+  },
+  "bytes": 441395,
+  "adoption_cards": [],
+  "app_status": "使用中（「遊ぶ」の棚）",
+  "app_paths": [
+    "assets/props/toys/toy-notebook.glb",
+    "assets/props/toys/toy-notebook_albedo.png",
+    "assets/props/toys/toy-notebook_ao-roughness-metallic.png",
+    "assets/props/toys/toy-notebook_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 21
+  },
+  "origin": "own",
+  "note": "メモ帳と鉛筆。札・牌の絵柄とリバーシのマス目は素材に入れず、アプリが実行時に貼る（外部デッキの絵は入らない）。動く物（駒・石・鉛筆）は台と同じ画像を使う別の部品"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "kyosoku-armrest",
+  "title": "脇息",
+  "kind": "furniture",
+  "rooms": [
+    "hinoki"
+  ],
+  "slot": "extra(armrest)",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/hinoki.py",
+    "args": "kyosoku-armrest",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 492,
+  "images": {
+    "albedo": "512x512",
+    "ao-roughness-metallic": "256x256",
+    "normal": "256x256"
+  },
+  "parts": [
+    "kyosoku-armrest"
+  ],
+  "files": {
+    "kyosoku-armrest.glb": 438020,
+    "kyosoku-armrest_albedo.png": 276895,
+    "kyosoku-armrest_ao-roughness-metallic.png": 85183,
+    "kyosoku-armrest_normal.png": 52135
+  },
+  "bytes": 852233,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/kyosoku-armrest.glb",
+    "assets/props/kyosoku-armrest_albedo.png",
+    "assets/props/kyosoku-armrest_ao-roughness-metallic.png",
+    "assets/props/kyosoku-armrest_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

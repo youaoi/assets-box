@@ -1,0 +1,56 @@
+{
+  "name": "rug-deco",
+  "title": "扇模様の丸い敷物",
+  "kind": "rug",
+  "rooms": [
+    "fuji"
+  ],
+  "slot": "rug",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/fuji.py",
+    "args": "rug-deco",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 320,
+  "images": {
+    "albedo": "1024x1024",
+    "ao-roughness-metallic": "256x256",
+    "normal": "256x256"
+  },
+  "parts": [
+    "rug-deco"
+  ],
+  "files": {
+    "rug-deco.glb": 1026780,
+    "rug-deco_albedo.png": 909576,
+    "rug-deco_ao-roughness-metallic.png": 1499,
+    "rug-deco_normal.png": 101581
+  },
+  "bytes": 2039436,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/rug-deco.glb",
+    "assets/props/rug-deco_albedo.png",
+    "assets/props/rug-deco_ao-roughness-metallic.png",
+    "assets/props/rug-deco_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

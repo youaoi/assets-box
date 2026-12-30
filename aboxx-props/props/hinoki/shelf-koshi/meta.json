@@ -1,0 +1,56 @@
+{
+  "name": "shelf-koshi",
+  "title": "格子戸の棚",
+  "kind": "shelf-frame",
+  "rooms": [
+    "hinoki"
+  ],
+  "slot": "shelf",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/hinoki.py",
+    "args": "shelf-koshi",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 1536,
+  "images": {
+    "albedo": "1024x1024",
+    "ao-roughness-metallic": "512x512",
+    "normal": "512x512"
+  },
+  "parts": [
+    "shelf-koshi"
+  ],
+  "files": {
+    "shelf-koshi.glb": 1891152,
+    "shelf-koshi_albedo.png": 1298540,
+    "shelf-koshi_ao-roughness-metallic.png": 443491,
+    "shelf-koshi_normal.png": 38797
+  },
+  "bytes": 3671980,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/shelf-koshi.glb",
+    "assets/props/shelf-koshi_albedo.png",
+    "assets/props/shelf-koshi_ao-roughness-metallic.png",
+    "assets/props/shelf-koshi_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "punk_rooster",
+  "title": "モヒカンのニワトリ",
+  "tokucho": "モヒカンのニワトリ（ボーカル）。赤いとげのとさか、革ベスト、鋲の首輪、厚底ブーツ",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/punk_rooster.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1352,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "punk_rooster"
+  ],
+  "files": {
+    "punk_rooster.glb": 1638292,
+    "punk_rooster_base.png": 1122288,
+    "punk_rooster_iro.json": 253,
+    "punk_rooster_sakka.glb": 1535344,
+    "punk_rooster_sakka_base.png": 1148159,
+    "punk_rooster_sakka_iro.json": 253,
+    "punk_rooster_sakka_zone.png": 43878,
+    "punk_rooster_zone.png": 40813
+  },
+  "bytes": 5529280,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

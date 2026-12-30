@@ -1,0 +1,66 @@
+{
+  "name": "poison_kinoko",
+  "title": "ベニテングタケ",
+  "tokucho": "大きな赤いかさに白木のいぼ模様。顔は柄に付き、かさが頭の骨（お辞儀で帽子のように傾く）",
+  "level": "体5・かさ3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/poison_kinoko.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1376,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "poison_kinoko"
+  ],
+  "files": {
+    "poison_kinoko.glb": 1353596,
+    "poison_kinoko_base.png": 1027053,
+    "poison_kinoko_iro.json": 253,
+    "poison_kinoko_sakka.glb": 1370644,
+    "poison_kinoko_sakka_base.png": 1037928,
+    "poison_kinoko_sakka_iro.json": 253,
+    "poison_kinoko_sakka_zone.png": 24830,
+    "poison_kinoko_zone.png": 25987
+  },
+  "bytes": 4840544,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

@@ -1,0 +1,44 @@
+{
+ "source": "ebbb7afadd1d07588cf2a928ec3e89a569ff1981aae64f59b7f587f596a39ecd",
+ "form": "pbr",
+ "triangles": 1752,
+ "texture": "512x512",
+ "parts": [
+  {
+   "name": "盤",
+   "size": [
+    1.03,
+    0.11,
+    1.03
+   ]
+  },
+  {
+   "name": "駒",
+   "size": [
+    0.111,
+    0.191,
+    0.111
+   ]
+  }
+ ],
+ "view": [
+  32,
+  28
+ ],
+ "ground": true,
+ "tone": "896d57",
+ "skins": [
+  ""
+ ],
+ "maps": [
+  "arm",
+  "normal"
+ ],
+ "files": [
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "normal.webp",
+  "thumb.webp"
+ ]
+}

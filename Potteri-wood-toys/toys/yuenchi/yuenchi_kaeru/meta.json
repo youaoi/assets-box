@@ -1,0 +1,66 @@
+{
+  "name": "yuenchi_kaeru",
+  "title": "カエルのゴミ箱",
+  "tokucho": "大きく開いた口がごみの投入口で、ふた（頭の骨）がぱくぱく動く。片方の目玉が取れて、木口だけ残る",
+  "level": "箱2・ふた3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/yuenchi_kaeru.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "round",
+  "bones": 15,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1394,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "yuenchi_kaeru"
+  ],
+  "files": {
+    "yuenchi_kaeru.glb": 1307288,
+    "yuenchi_kaeru_base.png": 1106085,
+    "yuenchi_kaeru_iro.json": 253,
+    "yuenchi_kaeru_sakka.glb": 1343188,
+    "yuenchi_kaeru_sakka_base.png": 1120522,
+    "yuenchi_kaeru_sakka_iro.json": 253,
+    "yuenchi_kaeru_sakka_zone.png": 29194,
+    "yuenchi_kaeru_zone.png": 21514
+  },
+  "bytes": 4928297,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

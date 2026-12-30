@@ -1,0 +1,47 @@
+{
+  "name": "cpu_robot_saikyou",
+  "title": "CPUロボット（最強）",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "CPU の席の駒（強さ: 最強）",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys-lite/scripts/cpu_robot_tsuyosa.py",
+    "args": "<出力先> saikyou",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "none",
+  "bones": 0,
+  "clips": [],
+  "triangles": 470,
+  "vertices": 468,
+  "images": {
+    "glb": "256x256",
+    "base": "256x256",
+    "sakka_base": "256x256",
+    "sakka_zone": "256x256",
+    "zone": "256x256"
+  },
+  "parts": [
+    "cpu_robot_saikyou"
+  ],
+  "files": {
+    "cpu_robot_saikyou.glb": 72464,
+    "cpu_robot_saikyou_base.png": 50502,
+    "cpu_robot_saikyou_iro.json": 253,
+    "cpu_robot_saikyou_sakka_base.png": 52796,
+    "cpu_robot_saikyou_sakka_iro.json": 253,
+    "cpu_robot_saikyou_sakka_zone.png": 4919,
+    "cpu_robot_saikyou_zone.png": 4206
+  },
+  "bytes": 185393,
+  "adoption_cards": [],
+  "app_status": "使用中（コンピューターの席）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 25
+  },
+  "origin": "own"
+}

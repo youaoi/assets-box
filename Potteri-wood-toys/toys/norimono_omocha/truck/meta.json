@@ -1,0 +1,66 @@
+{
+  "name": "truck",
+  "title": "トラック",
+  "tokucho": "角ばった運転席と大きな荷台。顔なし",
+  "level": "0",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/first17/build17.py",
+    "args": "<出力先> <id>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "car",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1361,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "truck"
+  ],
+  "files": {
+    "truck.glb": 1126960,
+    "truck_base.png": 859988,
+    "truck_iro.json": 253,
+    "truck_sakka.glb": 1165624,
+    "truck_sakka_base.png": 897421,
+    "truck_sakka_iro.json": 253,
+    "truck_sakka_zone.png": 15278,
+    "truck_zone.png": 13771
+  },
+  "bytes": 4079548,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

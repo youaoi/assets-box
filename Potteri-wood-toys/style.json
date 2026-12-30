@@ -1,0 +1,54 @@
+{
+  "name": "Potteri-wood-toys",
+  "summary": "ぽってりした木のおもちゃ。骨と動き入り。1 素材 = 通常版と作家性版の glb 2 本・材質 1 つ・絵 1 枚と、色替え用の base・zone・iro",
+  "license": {"spdx": "CC-BY-SA-4.0", "author": "youaoi", "attribution_required": true, "values": "skills/potteri-wood-toys/license.json"},
+  "kinds": ["toy"],
+  "categories": {
+    "mijika": "身近な動物",
+    "mori": "森の動物",
+    "savanna": "サバンナ・ジャングル",
+    "tori": "鳥",
+    "mizube_mushi": "水辺・虫",
+    "kyoryu_fantasy": "恐竜・空想",
+    "norimono_omocha": "乗り物・おもちゃ",
+    "yokai": "捨てられた道具の妖怪",
+    "junkfood": "真夜中に動きだすジャンクフード",
+    "punk": "パンク・メタルバンドの動物",
+    "poison": "毒をもつ植物と生き物",
+    "hakaba": "お墓のゆかいな住人",
+    "shinkai": "深海の異形",
+    "yuenchi": "廃遊園地のこわれた仲間",
+    "kodai": "古代文明の謎の神像",
+    "uchu": "宇宙から来た寄生生物",
+    "micro": "体の中のミクロ生物"
+  },
+  "variants": ["", "_sakka"],
+  "clips": ["joy", "frustrated", "sorrow", "fun", "surprise", "idea", "shy", "root", "whew", "nod", "breath", "sway", "look", "bow", "wave", "stand"],
+  "web": "skills/potteri-wood-toys/scripts/web.py",
+  "limits": {
+    "triangles_max": 1400,
+    "glb_bytes_max": 2097152,
+    "asset_bytes_max": 6291456,
+    "extent_max_m": 2.0,
+    "materials": 1,
+    "skins": 1,
+    "animations": 16,
+    "extensions_used": []
+  },
+  "images": {
+    "embedded_any_name": true,
+    "embedded_count": 1,
+    "required": [],
+    "optional": [],
+    "sizes_allowed": [1024],
+    "square_required_except_kinds": [],
+    "data_not_larger_than_albedo": false,
+    "emission_only_kinds": []
+  },
+  "origin": {
+    "floor_kinds": ["toy"],
+    "floor_min_y_tolerance_m": 0.005,
+    "center_x_tolerance_m": 0.05
+  },
+  "naming": "英小文字・数字・下線（例 bird_fly）。ファイルは <id>.glb・<id>_base.png・<id>_zone.png・<id>_iro.json と、同じ並びの <id>_sakka*"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "yokai_hasami",
+  "title": "古ばさみの妖怪",
+  "tokucho": "持ち手の輪がぎょろ目のめがね、留め金が鼻",
+  "level": "全体0",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/yokai_hasami.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 13,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1164,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "yokai_hasami"
+  ],
+  "files": {
+    "yokai_hasami.glb": 1454028,
+    "yokai_hasami_base.png": 1082187,
+    "yokai_hasami_iro.json": 253,
+    "yokai_hasami_sakka.glb": 1339628,
+    "yokai_hasami_sakka_base.png": 1107845,
+    "yokai_hasami_sakka_iro.json": 253,
+    "yokai_hasami_sakka_zone.png": 28055,
+    "yokai_hasami_zone.png": 26181
+  },
+  "bytes": 5038430,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

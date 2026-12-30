@@ -1,0 +1,66 @@
+{
+  "name": "uchu_kame",
+  "title": "目玉が生えたカメ",
+  "tokucho": "甲羅から高さのちがう3本の目玉の柄",
+  "level": "顔3・甲羅5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/uchu_kame.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "quad",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1372,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "uchu_kame"
+  ],
+  "files": {
+    "uchu_kame.glb": 1525840,
+    "uchu_kame_base.png": 1076956,
+    "uchu_kame_iro.json": 253,
+    "uchu_kame_sakka.glb": 1406676,
+    "uchu_kame_sakka_base.png": 1098731,
+    "uchu_kame_sakka_iro.json": 253,
+    "uchu_kame_sakka_zone.png": 37564,
+    "uchu_kame_zone.png": 34701
+  },
+  "bytes": 5180974,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

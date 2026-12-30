@@ -1,0 +1,66 @@
+{
+  "name": "plane",
+  "title": "飛行機",
+  "tokucho": "横長の丸い胴、主翼、3枚のプロペラ。顔なし",
+  "level": "胴2",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/first17/build17.py",
+    "args": "<出力先> <id>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "plane",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1391,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "plane"
+  ],
+  "files": {
+    "plane.glb": 1129408,
+    "plane_base.png": 922634,
+    "plane_iro.json": 253,
+    "plane_sakka.glb": 1184916,
+    "plane_sakka_base.png": 972033,
+    "plane_sakka_iro.json": 253,
+    "plane_sakka_zone.png": 19891,
+    "plane_zone.png": 18229
+  },
+  "bytes": 4247617,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

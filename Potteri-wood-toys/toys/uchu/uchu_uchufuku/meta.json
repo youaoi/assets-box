@@ -1,0 +1,66 @@
+{
+  "name": "uchu_uchufuku",
+  "title": "乗っとられた宇宙服",
+  "tokucho": "窓いっぱいの一つ目、そで口と頭から出る触手",
+  "level": "ヘルメット3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/uchu_uchufuku.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1360,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "uchu_uchufuku"
+  ],
+  "files": {
+    "uchu_uchufuku.glb": 1491588,
+    "uchu_uchufuku_base.png": 1156658,
+    "uchu_uchufuku_iro.json": 253,
+    "uchu_uchufuku_sakka.glb": 1522836,
+    "uchu_uchufuku_sakka_base.png": 1173553,
+    "uchu_uchufuku_sakka_iro.json": 253,
+    "uchu_uchufuku_sakka_zone.png": 44405,
+    "uchu_uchufuku_zone.png": 39859
+  },
+  "bytes": 5429405,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "shelf-walnut",
+  "title": "胡桃の棚",
+  "kind": "shelf-frame",
+  "rooms": [
+    "porcelain",
+    "ash",
+    "sage",
+    "charcoal"
+  ],
+  "slot": "shelf",
+  "created": "2026-12-27",
+  "generator": {
+    "script": "source/shelf_walnut.py",
+    "args": "shelf-walnut",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 1682,
+  "images": {
+    "albedo": "1024x1024",
+    "ao-roughness-metallic": "512x512",
+    "normal": "512x512"
+  },
+  "parts": [
+    "shelf-walnut"
+  ],
+  "files": {
+    "shelf-walnut.glb": 1594580,
+    "shelf-walnut_albedo.png": 1058231,
+    "shelf-walnut_ao-roughness-metallic.png": 385646,
+    "shelf-walnut_normal.png": 87884
+  },
+  "bytes": 3126341,
+  "adoption_cards": [],
+  "app_status": "使用中（既存 4 部屋の棚の枠）",
+  "app_paths": [
+    "assets/props/shelf-walnut.glb",
+    "assets/props/shelf-walnut_albedo.png",
+    "assets/props/shelf-walnut_ao-roughness-metallic.png",
+    "assets/props/shelf-walnut_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 23
+  },
+  "origin": "own",
+  "note": "採用カード ID は台帳に記載なし。「遊ぶ」画面の棚の枠（TopRoom の棚と同寸法）"
+}

@@ -1,0 +1,57 @@
+{
+  "name": "kotatsu-ai",
+  "title": "藍のこたつ",
+  "kind": "furniture",
+  "rooms": [
+    "porcelain"
+  ],
+  "slot": "table",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/kotatsu.py",
+    "args": "<kotatsu.sculta の出力 .glb> ai",
+    "sculta_shape": "source/kotatsu.sculta",
+    "tool": "Blender 5.3.0（Sculta v0.5.1 は全身鏡・スタンドライト・コタツの形だけ）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 4668,
+  "images": {
+    "albedo": "1024x1024",
+    "ao-roughness-metallic": "512x512",
+    "normal": "512x512"
+  },
+  "parts": [
+    "kotatsu"
+  ],
+  "files": {
+    "kotatsu-ai.glb": 1399192,
+    "kotatsu-ai_albedo.png": 830882,
+    "kotatsu-ai_ao-roughness-metallic.png": 184938,
+    "kotatsu-ai_normal.png": 271152
+  },
+  "bytes": 2686164,
+  "adoption_cards": [],
+  "app_status": "使用中（ポーセリンの机だけ）",
+  "app_paths": [
+    "assets/props/kotatsu-ai.glb",
+    "assets/props/kotatsu-ai_albedo.png",
+    "assets/props/kotatsu-ai_ao-roughness-metallic.png",
+    "assets/props/kotatsu-ai_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own",
+  "note": "Sculta で天板の形を出し、kotatsu.py が布団・材質・焼き込みを付ける。臙脂・松葉・辛子の色の設定も kotatsu.py に残してある（素材本体はない）"
+}

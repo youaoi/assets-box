@@ -1,0 +1,57 @@
+{
+  "name": "fit-hinoki",
+  "title": "ヒノキの扉・額・鏡",
+  "kind": "fitting",
+  "rooms": [
+    "hinoki"
+  ],
+  "slot": "door+sign+mirror",
+  "created": "2026-12-27",
+  "generator": {
+    "script": "source/fit.py",
+    "args": "hinoki",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 1666,
+  "images": {
+    "albedo": "512x512",
+    "ao-roughness-metallic": "512x512"
+  },
+  "parts": [
+    "Casing",
+    "Frame",
+    "Leaf",
+    "Mirror",
+    "Shine"
+  ],
+  "files": {
+    "fit-hinoki.glb": 675576,
+    "fit-hinoki_albedo.png": 233248,
+    "fit-hinoki_ao-roughness-metallic.png": 337319
+  },
+  "bytes": 1246143,
+  "adoption_cards": [],
+  "app_status": "使用中（扉・額・鏡）",
+  "app_paths": [
+    "assets/props/fit-hinoki.glb",
+    "assets/props/fit-hinoki_albedo.png",
+    "assets/props/fit-hinoki_ao-roughness-metallic.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

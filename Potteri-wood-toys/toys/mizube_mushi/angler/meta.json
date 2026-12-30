@@ -1,0 +1,66 @@
+{
+  "name": "angler",
+  "title": "アンコウ",
+  "tokucho": "頭から前へ垂れる光る玉、大きな白木のお腹、扇の尾びれ",
+  "level": "3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/first17/build17.py",
+    "args": "<出力先> <id>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "fish",
+  "bones": 16,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1396,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "angler"
+  ],
+  "files": {
+    "angler.glb": 1080112,
+    "angler_base.png": 864033,
+    "angler_iro.json": 253,
+    "angler_sakka.glb": 1118548,
+    "angler_sakka_base.png": 895911,
+    "angler_sakka_iro.json": 253,
+    "angler_sakka_zone.png": 14183,
+    "angler_zone.png": 13704
+  },
+  "bytes": 3986997,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

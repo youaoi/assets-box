@@ -1,0 +1,66 @@
+{
+  "name": "shinkai_fukuro",
+  "title": "フクロウナギ",
+  "tokucho": "体より大きい袋の口、鼻先の小さな目、くるんと巻いて先が光る尾",
+  "level": "顔3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/shinkai_fukuro.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "fish",
+  "bones": 16,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1372,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shinkai_fukuro"
+  ],
+  "files": {
+    "shinkai_fukuro.glb": 1192132,
+    "shinkai_fukuro_base.png": 1098182,
+    "shinkai_fukuro_iro.json": 253,
+    "shinkai_fukuro_sakka.glb": 1230492,
+    "shinkai_fukuro_sakka_base.png": 1112334,
+    "shinkai_fukuro_sakka_iro.json": 253,
+    "shinkai_fukuro_sakka_zone.png": 39902,
+    "shinkai_fukuro_zone.png": 37594
+  },
+  "bytes": 4711142,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

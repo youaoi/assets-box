@@ -1,0 +1,36 @@
+{
+ "source": "9b300609b699d43ef50f177823837acf2bcc37f8f516d088e4237f74a25bb854",
+ "form": "pbr",
+ "triangles": 446,
+ "texture": "512x512",
+ "parts": [
+  {
+   "name": "",
+   "size": [
+    1.16,
+    0.09,
+    0.464
+   ]
+  }
+ ],
+ "view": [
+  32,
+  28
+ ],
+ "ground": true,
+ "tone": "795f4b",
+ "skins": [
+  ""
+ ],
+ "maps": [
+  "arm",
+  "normal"
+ ],
+ "files": [
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "normal.webp",
+  "thumb.webp"
+ ]
+}

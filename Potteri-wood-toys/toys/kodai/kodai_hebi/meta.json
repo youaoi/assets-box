@@ -1,0 +1,66 @@
+{
+  "name": "kodai_hebi",
+  "title": "羽毛の蛇",
+  "tokucho": "とぐろの上に大きな頭、首のまわりに色ちがいの羽根のえり",
+  "level": "顔3・体3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/kodai_hebi.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 7,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1362,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "kodai_hebi"
+  ],
+  "files": {
+    "kodai_hebi.glb": 1270964,
+    "kodai_hebi_base.png": 1111928,
+    "kodai_hebi_iro.json": 253,
+    "kodai_hebi_sakka.glb": 1294736,
+    "kodai_hebi_sakka_base.png": 1122117,
+    "kodai_hebi_sakka_iro.json": 253,
+    "kodai_hebi_sakka_zone.png": 32112,
+    "kodai_hebi_zone.png": 27051
+  },
+  "bytes": 4859414,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

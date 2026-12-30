@@ -1,0 +1,66 @@
+{
+  "name": "punk_gorilla",
+  "title": "鋲リストバンドのゴリラ",
+  "tokucho": "鋲リストバンドのゴリラ（用心棒）。床まで届く太い腕、だいだい色の角刈り、鋲の並ぶたすき、銀の鼻輪",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/punk_gorilla.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1355,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "punk_gorilla"
+  ],
+  "files": {
+    "punk_gorilla.glb": 1610884,
+    "punk_gorilla_base.png": 1136540,
+    "punk_gorilla_iro.json": 253,
+    "punk_gorilla_sakka.glb": 1501556,
+    "punk_gorilla_sakka_base.png": 1173729,
+    "punk_gorilla_sakka_iro.json": 253,
+    "punk_gorilla_sakka_zone.png": 37059,
+    "punk_gorilla_zone.png": 32535
+  },
+  "bytes": 5492809,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

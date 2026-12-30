@@ -1,0 +1,66 @@
+{
+  "name": "eagle",
+  "title": "ワシ",
+  "tokucho": "ワシ（ハクトウワシ）。白木の頭と尾、大きな黄色いかぎ形のくちばし、左右に広げた羽先つきの翼",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/eagle.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1372,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "eagle"
+  ],
+  "files": {
+    "eagle.glb": 1457672,
+    "eagle_base.png": 1038203,
+    "eagle_iro.json": 253,
+    "eagle_sakka.glb": 1346192,
+    "eagle_sakka_base.png": 1053403,
+    "eagle_sakka_iro.json": 253,
+    "eagle_sakka_zone.png": 33554,
+    "eagle_zone.png": 31215
+  },
+  "bytes": 4960745,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

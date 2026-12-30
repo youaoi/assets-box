@@ -1,0 +1,39 @@
+{
+  "name": "Potteri-wood-toys-lite",
+  "summary": "低性能の端末向けの軽い木のおもちゃ。骨も動きもない。1 素材 = glb 1 本・材質 1 つ・256px の絵 1 枚と、色替え用の base・zone・iro（通常版と作家性版）",
+  "license": {
+    "spdx": "CC-BY-SA-4.0",
+    "author": "youaoi",
+    "attribution_required": true,
+    "values": "skills/potteri-wood-toys-lite/license.json"
+  },
+  "kinds": ["toy"],
+  "variants": ["", "_sakka"],
+  "web": "../Potteri-wood-toys/skills/potteri-wood-toys/scripts/web.py",
+  "limits": {
+    "triangles_max": 600,
+    "glb_bytes_max": 131072,
+    "asset_bytes_max": 393216,
+    "extent_max_m": 2.0,
+    "materials": 1,
+    "skins": 0,
+    "animations": 0,
+    "extensions_used": []
+  },
+  "images": {
+    "embedded_any_name": true,
+    "embedded_count": 1,
+    "required": [],
+    "optional": [],
+    "sizes_allowed": [256],
+    "square_required_except_kinds": [],
+    "data_not_larger_than_albedo": false,
+    "emission_only_kinds": []
+  },
+  "origin": {
+    "floor_kinds": ["toy"],
+    "floor_min_y_tolerance_m": 0.005,
+    "center_x_tolerance_m": 0.05
+  },
+  "naming": "英小文字・数字・下線。ファイルは <id>.glb・<id>_base.png・<id>_zone.png・<id>_iro.json と、作家性版の絵 <id>_sakka_base.png・_sakka_zone.png・_sakka_iro.json"
+}

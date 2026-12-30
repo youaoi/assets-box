@@ -1,0 +1,66 @@
+{
+  "name": "yuenchi_kanransha",
+  "title": "観覧車",
+  "tokucho": "丸い輪とゴンドラ。軸に丸い顔。ゴンドラが1つ落ちて、1つは外れかけ",
+  "level": "輪0",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/yuenchi_kanransha.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "round",
+  "bones": 7,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1281,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "yuenchi_kanransha"
+  ],
+  "files": {
+    "yuenchi_kanransha.glb": 1266548,
+    "yuenchi_kanransha_base.png": 1061361,
+    "yuenchi_kanransha_iro.json": 253,
+    "yuenchi_kanransha_sakka.glb": 1281044,
+    "yuenchi_kanransha_sakka_base.png": 1067470,
+    "yuenchi_kanransha_sakka_iro.json": 253,
+    "yuenchi_kanransha_sakka_zone.png": 29342,
+    "yuenchi_kanransha_zone.png": 30257
+  },
+  "bytes": 4736528,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

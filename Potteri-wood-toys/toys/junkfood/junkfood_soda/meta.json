@@ -1,0 +1,66 @@
+{
+  "name": "junkfood_soda",
+  "title": "ソーダのゾウ",
+  "tokucho": "倒れたカップが胴、曲がるストローが鼻、レモンの輪切りが耳",
+  "level": "ドームのふたが顔3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/junkfood_soda.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "quad",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1365,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "junkfood_soda"
+  ],
+  "files": {
+    "junkfood_soda.glb": 1443420,
+    "junkfood_soda_base.png": 1121175,
+    "junkfood_soda_iro.json": 253,
+    "junkfood_soda_sakka.glb": 1464704,
+    "junkfood_soda_sakka_base.png": 1134115,
+    "junkfood_soda_sakka_iro.json": 253,
+    "junkfood_soda_sakka_zone.png": 39309,
+    "junkfood_soda_zone.png": 37043
+  },
+  "bytes": 5240272,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

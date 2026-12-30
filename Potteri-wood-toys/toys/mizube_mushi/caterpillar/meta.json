@@ -1,0 +1,66 @@
+{
+  "name": "caterpillar",
+  "title": "イモムシ",
+  "tokucho": "床の節は腰の骨、最後の節はしっぽの骨）",
+  "level": "顔3・節3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/caterpillar.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 16,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1372,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "caterpillar"
+  ],
+  "files": {
+    "caterpillar.glb": 1476576,
+    "caterpillar_base.png": 1149327,
+    "caterpillar_iro.json": 253,
+    "caterpillar_sakka.glb": 1358716,
+    "caterpillar_sakka_base.png": 1164359,
+    "caterpillar_sakka_iro.json": 253,
+    "caterpillar_sakka_zone.png": 49914,
+    "caterpillar_zone.png": 41699
+  },
+  "bytes": 5241097,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

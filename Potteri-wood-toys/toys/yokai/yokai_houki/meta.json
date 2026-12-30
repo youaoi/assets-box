@@ -1,0 +1,66 @@
+{
+  "name": "yokai_houki",
+  "title": "ほうきの妖怪",
+  "tokucho": "逆立ちした古い座敷ぼうき。穂先がつんつん頭、柄が体。片方の目だけ大きい",
+  "level": "頭0",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/yokai_houki.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1368,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "yokai_houki"
+  ],
+  "files": {
+    "yokai_houki.glb": 1499828,
+    "yokai_houki_base.png": 1008200,
+    "yokai_houki_iro.json": 253,
+    "yokai_houki_sakka.glb": 1400936,
+    "yokai_houki_sakka_base.png": 1029212,
+    "yokai_houki_sakka_iro.json": 253,
+    "yokai_houki_sakka_zone.png": 65845,
+    "yokai_houki_zone.png": 60911
+  },
+  "bytes": 5065438,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

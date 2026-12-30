@@ -1,0 +1,66 @@
+{
+  "name": "punk_ostrich",
+  "title": "とげ髪のダチョウ",
+  "tokucho": "とげ髪のダチョウ（キーボード）。長い首の先に、放射状に立てた黄緑のとげ髪。首に鋲のチョーカー、革ブーツ",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/punk_ostrich.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1344,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "punk_ostrich"
+  ],
+  "files": {
+    "punk_ostrich.glb": 1607676,
+    "punk_ostrich_base.png": 1140822,
+    "punk_ostrich_iro.json": 253,
+    "punk_ostrich_sakka.glb": 1480108,
+    "punk_ostrich_sakka_base.png": 1149695,
+    "punk_ostrich_sakka_iro.json": 253,
+    "punk_ostrich_sakka_zone.png": 47753,
+    "punk_ostrich_zone.png": 45105
+  },
+  "bytes": 5471665,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

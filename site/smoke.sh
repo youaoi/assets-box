@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# 組み立てたサイトを Chrome で開き、3D が描けたかを確かめて、画面を撮る（CI 用）。使い方: bash site/smoke.sh <サイトのフォルダ> <絵の置き場>
+set -euo pipefail
+site=$(cd "$1" && pwd); mkdir -p "$2"; shots=$(cd "$2" && pwd)
+# 狭い画面は、幅 390 の枠の中に出して撮る（Chrome の窓は 500 より狭くできない）
+for q in 'list ./' 'props ./?style=aboxx-props' 'toy items/bear/' 'prop items/zataku-table/'; do
+  n=${q%% *}; p=${q#* }
+  cat > "$site/_sp_$n.html" <<HTML
+<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;width:390px;height:844px}</style><iframe src="$p"></iframe><script>
+onload = () => setTimeout(() => {                     // はみ出しと、押しにくいボタンを数える
+  const d = document.querySelector('iframe').contentDocument, over = d.documentElement.scrollWidth - 390;
+  const small = [...d.querySelectorAll('button')].filter(b => b.offsetWidth && (b.offsetHeight < 44 || b.scrollWidth > b.offsetWidth + 1)).map(b => b.textContent.trim());
+  const shelf = d.querySelector('.shelf'), cols = shelf ? getComputedStyle(shelf).gridTemplateColumns.split(' ').length : 0;
+  document.body.dataset.sp = 'はみ出し' + over + 'px、狭いボタン' + small.length + '個' + small.slice(0, 5).join('/') + '、札' + cols + '列';
+}, 3000);
+</script>
+HTML
+done
+python3 -m http.server 8765 --bind 127.0.0.1 --directory "$site" >/dev/null 2>&1 & srv=$!
+trap 'kill $srv; rm -f "$site"/_sp_*.html' EXIT
+sleep 1
+chrome() { timeout 90 google-chrome --headless=new --no-sandbox --hide-scrollbars --enable-unsafe-swiftshader --force-prefers-reduced-motion --virtual-time-budget=9000 "$@" 2>/dev/null; }
+u=http://127.0.0.1:8765
+chrome --window-size=1280,860 --screenshot="$shots/一覧_パソコン.png" "$u/"
+chrome --window-size=1280,1000 --screenshot="$shots/体のページ_パソコン.png" "$u/items/bear/"
+chrome --window-size=1280,860 --screenshot="$shots/一覧_小物_パソコン.png" "$u/?style=aboxx-props"
+chrome --window-size=1280,1000 --screenshot="$shots/小物のページ_パソコン.png" "$u/items/zataku-table/"
+chrome --window-size=500,844 --screenshot="$shots/一覧_スマホ.png" "$u/_sp_list.html"
+chrome --window-size=500,844 --screenshot="$shots/体のページ_スマホ.png" "$u/_sp_toy.html"
+chrome --window-size=500,844 --screenshot="$shots/小物のページ_スマホ.png" "$u/_sp_prop.html"
+# 絞り込み: 「くま」で探すと、くまが残り、全部は残らない
+n=$(chrome --dump-dom "$u/?q=%E3%82%AF%E3%83%9E" | grep -o '<li class="card"[^>]*>' | grep -vc hidden || true)
+total=$(grep -o '<li class="card"' "$site/index.html" | wc -l)
+echo "「クマ」で $n / $total 点"; [ "$n" -ge 1 ] && [ "$n" -lt "$total" ]
+# スタイルの切り替え: 小物だけが残る
+n=$(chrome --dump-dom "$u/?style=aboxx-props" | grep -o '<li class="card"[^>]*>' | grep -vc hidden || true)
+want=$(find "$(dirname "$0")/../aboxx-props" -name meta.json -not -path '*/source/*' | wc -l)
+echo "小物だけにすると $n / $want 点"; [ "$n" -eq "$want" ]
+for n in list props toy prop; do
+  s=$(chrome --window-size=500,844 --dump-dom "$u/_sp_$n.html" | grep -o 'data-sp="[^"]*"' || true)
+  echo "幅390の $n: $s"; case $s in *はみ出し0px、狭いボタン0個*) ;; *) exit 1 ;; esac
+done
+for id in bear cpu_robot zataku-table toy-tile-tray stained-lamp; do
+  s=$(chrome --dump-dom "$u/items/$id/" | grep -o 'data-state="[a-z]*"' || true)
+  echo "$id の 3D: $s"; [ "$s" = 'data-state="ready"' ]
+done

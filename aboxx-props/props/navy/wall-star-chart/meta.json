@@ -1,0 +1,60 @@
+{
+  "name": "wall-star-chart",
+  "title": "金の星図",
+  "kind": "wall-art",
+  "rooms": [
+    "navy"
+  ],
+  "slot": "shell.wall",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/navy.py",
+    "args": "wall-star-chart",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 12,
+  "images": {
+    "albedo": "2048x1024",
+    "ao-roughness-metallic": "512x256",
+    "emission": "1024x512",
+    "normal": "512x256"
+  },
+  "parts": [
+    "wall-star-chart"
+  ],
+  "files": {
+    "wall-star-chart.glb": 1555560,
+    "wall-star-chart_albedo.png": 1312583,
+    "wall-star-chart_ao-roughness-metallic.png": 48526,
+    "wall-star-chart_emission.png": 132251,
+    "wall-star-chart_normal.png": 59168
+  },
+  "bytes": 3108088,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/wall-star-chart.glb",
+    "assets/props/wall-star-chart_albedo.png",
+    "assets/props/wall-star-chart_ao-roughness-metallic.png",
+    "assets/props/wall-star-chart_emission.png",
+    "assets/props/wall-star-chart_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own",
+  "note": "実在の星座の形・文字は使っていない"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "koala",
+  "title": "コアラ",
+  "tokucho": "横に張り出した大きな耳と、縦長の大きな鼻",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/koala.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1375,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "koala"
+  ],
+  "files": {
+    "koala.glb": 1432128,
+    "koala_base.png": 1018657,
+    "koala_iro.json": 253,
+    "koala_sakka.glb": 1323112,
+    "koala_sakka_base.png": 1038994,
+    "koala_sakka_iro.json": 253,
+    "koala_sakka_zone.png": 30822,
+    "koala_zone.png": 25205
+  },
+  "bytes": 4869424,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

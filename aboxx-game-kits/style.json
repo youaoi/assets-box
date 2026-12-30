@@ -1,0 +1,35 @@
+{
+  "name": "aboxx-game-kits",
+  "summary": "ASOBI BOXX（仮）のゲームの素材（棚に置くゲーム・ゲームの箱・机に広げるゲーム）。512px 前後の焼き込み PBR。1 素材 = glb 1 つ・材質 1 つ",
+  "license": {"spdx": "CC-BY-SA-4.0", "author": "youaoi", "attribution_required": true, "values": "license.json"},
+  "kinds": ["toy-stand"],
+  "web": "../tools/web_props.py",
+  "web_parts": {
+    "at": {"Notebook": [0, 0, 0], "Pen": [0, 0.06, 0.3], "Board": [0, 0, 0], "Peg": [0.68, 0, 0.3], "Frame": [0, 0, 0], "Stone": [0.76, 0.05, 0.3]},
+    "names": {"Notebook": "メモ帳", "Pen": "鉛筆", "Board": "盤", "Peg": "駒", "Frame": "盤の枠", "Stone": "石"}
+  },
+  "limits": {
+    "triangles_max": 6500,
+    "glb_bytes_max": 2621440,
+    "asset_bytes_max": 4194304,
+    "extent_max_m": 6.0,
+    "materials": 1,
+    "skins": 0,
+    "animations": 0,
+    "extensions_used": []
+  },
+  "images": {
+    "required": ["albedo", "ao-roughness-metallic"],
+    "optional": ["normal"],
+    "sizes_allowed": [256, 512, 1024, 2048],
+    "square_required_except_kinds": [],
+    "data_not_larger_than_albedo": true,
+    "emission_only_kinds": []
+  },
+  "origin": {
+    "floor_kinds": [],
+    "floor_min_y_tolerance_m": 0.005,
+    "center_x_tolerance_m": 0.05
+  },
+  "naming": "英小文字・数字・ハイフン。本体の assets/props/toys/ の名前と同じ。画像は <glb 名>_<albedo|ao-roughness-metallic|normal>.png"
+}

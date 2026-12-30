@@ -1,0 +1,66 @@
+{
+  "name": "axolotl",
+  "title": "ウーパールーパー",
+  "tokucho": "平たく広い頭、左右3本ずつのえら、短い足、縦長の尾びれ",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/axolotl.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "quad",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1359,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "axolotl"
+  ],
+  "files": {
+    "axolotl.glb": 1461568,
+    "axolotl_base.png": 1006267,
+    "axolotl_iro.json": 253,
+    "axolotl_sakka.glb": 1359088,
+    "axolotl_sakka_base.png": 1025970,
+    "axolotl_sakka_iro.json": 253,
+    "axolotl_sakka_zone.png": 42031,
+    "axolotl_zone.png": 36640
+  },
+  "bytes": 4932070,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

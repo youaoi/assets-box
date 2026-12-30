@@ -1,0 +1,66 @@
+{
+  "name": "kodai_taiyo",
+  "title": "太陽の石",
+  "tokucho": "丸い石の顔に太い光が8本、舌をぺろり",
+  "level": "顔0・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/kodai_taiyo.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1366,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "kodai_taiyo"
+  ],
+  "files": {
+    "kodai_taiyo.glb": 1319788,
+    "kodai_taiyo_base.png": 1043865,
+    "kodai_taiyo_iro.json": 253,
+    "kodai_taiyo_sakka.glb": 1352532,
+    "kodai_taiyo_sakka_base.png": 1057856,
+    "kodai_taiyo_sakka_iro.json": 253,
+    "kodai_taiyo_sakka_zone.png": 36813,
+    "kodai_taiyo_zone.png": 30766
+  },
+  "bytes": 4842126,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "poison_haetori",
+  "title": "ハエトリグサ",
+  "tokucho": "足はない）。大きく開いた赤い口、丸い歯、鉢植え",
+  "level": "頭2",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/poison_haetori.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 15,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1362,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "poison_haetori"
+  ],
+  "files": {
+    "poison_haetori.glb": 1454240,
+    "poison_haetori_base.png": 1085136,
+    "poison_haetori_iro.json": 253,
+    "poison_haetori_sakka.glb": 1349928,
+    "poison_haetori_sakka_base.png": 1114763,
+    "poison_haetori_sakka_iro.json": 253,
+    "poison_haetori_sakka_zone.png": 39147,
+    "poison_haetori_zone.png": 34427
+  },
+  "bytes": 5078147,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

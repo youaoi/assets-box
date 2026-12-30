@@ -1,0 +1,66 @@
+{
+  "name": "uchu_tamago",
+  "title": "いん石の卵",
+  "tokucho": "割れた殻から中身が顔を出す",
+  "level": "殻3・中身3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/uchu_tamago.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 15,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1284,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "uchu_tamago"
+  ],
+  "files": {
+    "uchu_tamago.glb": 1424372,
+    "uchu_tamago_base.png": 1072110,
+    "uchu_tamago_iro.json": 253,
+    "uchu_tamago_sakka.glb": 1295488,
+    "uchu_tamago_sakka_base.png": 1085118,
+    "uchu_tamago_sakka_iro.json": 253,
+    "uchu_tamago_sakka_zone.png": 32594,
+    "uchu_tamago_zone.png": 29340
+  },
+  "bytes": 4939528,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

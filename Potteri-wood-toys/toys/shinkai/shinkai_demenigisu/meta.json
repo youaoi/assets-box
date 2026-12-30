@@ -1,0 +1,66 @@
+{
+  "name": "shinkai_demenigisu",
+  "title": "デメニギス",
+  "tokucho": "透きとおる頭を淡い水色の丸で表し、上を向いた緑の筒の目を立てる",
+  "level": "全体3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/shinkai_demenigisu.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "fish",
+  "bones": 16,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1375,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shinkai_demenigisu"
+  ],
+  "files": {
+    "shinkai_demenigisu.glb": 1202000,
+    "shinkai_demenigisu_base.png": 940363,
+    "shinkai_demenigisu_iro.json": 253,
+    "shinkai_demenigisu_sakka.glb": 1233756,
+    "shinkai_demenigisu_sakka_base.png": 961304,
+    "shinkai_demenigisu_sakka_iro.json": 253,
+    "shinkai_demenigisu_sakka_zone.png": 30809,
+    "shinkai_demenigisu_zone.png": 26986
+  },
+  "bytes": 4395724,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

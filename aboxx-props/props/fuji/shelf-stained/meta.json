@@ -1,0 +1,56 @@
+{
+  "name": "shelf-stained",
+  "title": "色ガラスの欄間の棚",
+  "kind": "shelf-frame",
+  "rooms": [
+    "fuji"
+  ],
+  "slot": "shelf",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/fuji.py",
+    "args": "shelf-stained",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 6288,
+  "images": {
+    "albedo": "1024x1024",
+    "ao-roughness-metallic": "512x512",
+    "normal": "512x512"
+  },
+  "parts": [
+    "shelf-stained"
+  ],
+  "files": {
+    "shelf-stained.glb": 1975212,
+    "shelf-stained_albedo.png": 1161713,
+    "shelf-stained_ao-roughness-metallic.png": 426357,
+    "shelf-stained_normal.png": 81000
+  },
+  "bytes": 3644282,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/shelf-stained.glb",
+    "assets/props/shelf-stained_albedo.png",
+    "assets/props/shelf-stained_ao-roughness-metallic.png",
+    "assets/props/shelf-stained_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

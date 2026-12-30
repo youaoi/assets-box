@@ -1,0 +1,59 @@
+{
+  "name": "stained-lamp",
+  "title": "色ガラスのスタンド",
+  "kind": "lamp",
+  "rooms": [
+    "fuji"
+  ],
+  "slot": "lamp",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/fuji.py",
+    "args": "stained-lamp",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 4970,
+  "images": {
+    "albedo": "512x512",
+    "ao-roughness-metallic": "256x256",
+    "emission": "512x512",
+    "normal": "256x256"
+  },
+  "parts": [
+    "stained-lamp"
+  ],
+  "files": {
+    "stained-lamp.glb": 563824,
+    "stained-lamp_albedo.png": 150015,
+    "stained-lamp_ao-roughness-metallic.png": 114630,
+    "stained-lamp_emission.png": 47601,
+    "stained-lamp_normal.png": 29404
+  },
+  "bytes": 905474,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/stained-lamp.glb",
+    "assets/props/stained-lamp_albedo.png",
+    "assets/props/stained-lamp_ao-roughness-metallic.png",
+    "assets/props/stained-lamp_emission.png",
+    "assets/props/stained-lamp_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

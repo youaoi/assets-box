@@ -1,0 +1,66 @@
+{
+  "name": "poison_hyoumon",
+  "title": "ヒョウモンダコ",
+  "tokucho": "黄色い体に青い輪の模様、先がくるりと上がった足8本",
+  "level": "頭3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/poison_hyoumon.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "jelly",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1366,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "poison_hyoumon"
+  ],
+  "files": {
+    "poison_hyoumon.glb": 1591588,
+    "poison_hyoumon_base.png": 1112014,
+    "poison_hyoumon_iro.json": 253,
+    "poison_hyoumon_sakka.glb": 1496448,
+    "poison_hyoumon_sakka_base.png": 1133509,
+    "poison_hyoumon_sakka_iro.json": 253,
+    "poison_hyoumon_sakka_zone.png": 44000,
+    "poison_hyoumon_zone.png": 35800
+  },
+  "bytes": 5413865,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

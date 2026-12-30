@@ -1,0 +1,14 @@
+{
+  "title": "ASOBI BOXX（仮）素材カタログ",
+  "lead": "ゲームに使う3Dモデルです。回して形を見て、大きさを確かめて、そのままダウンロードできます。",
+  "repository": "youaoi/assets-box",
+  "branch": "main",
+  "styles": [
+    {"dir": "Potteri-wood-toys", "label": "木のおもちゃ"},
+    {"dir": "Potteri-wood-toys-lite", "label": "軽い木のおもちゃ", "groups": {"": "CPUの席のロボット"}},
+    {"dir": "aboxx-props", "label": "部屋の家具と小物", "unit": "cm",
+     "groups": {"furniture": "家具", "lamp": "灯り", "shelf-frame": "棚の枠", "rug": "敷物", "wall-art": "壁の絵", "fitting": "扉・額・鏡", "texture": "材質の絵"},
+     "rooms": {"hinoki": "ヒノキ", "fuji": "フジ", "navy": "ネイビー", "lantern": "ランタン", "porcelain": "ポーセリン", "ash": "アッシュ", "sage": "セージ", "charcoal": "チャコール"}},
+    {"dir": "aboxx-game-kits", "label": "ゲームの素材", "unit": "px", "groups": {"toy-stand": "棚に置くゲーム"}}
+  ]
+}

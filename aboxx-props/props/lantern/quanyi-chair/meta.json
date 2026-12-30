@@ -1,0 +1,56 @@
+{
+  "name": "quanyi-chair",
+  "title": "圏椅（丸い背の椅子）",
+  "kind": "furniture",
+  "rooms": [
+    "lantern"
+  ],
+  "slot": "seat",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/lantern.py",
+    "args": "quanyi-chair",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 2600,
+  "images": {
+    "albedo": "512x512",
+    "ao-roughness-metallic": "256x256",
+    "normal": "256x256"
+  },
+  "parts": [
+    "quanyi-chair"
+  ],
+  "files": {
+    "quanyi-chair.glb": 575396,
+    "quanyi-chair_albedo.png": 301926,
+    "quanyi-chair_ao-roughness-metallic.png": 111917,
+    "quanyi-chair_normal.png": 51618
+  },
+  "bytes": 1040857,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/quanyi-chair.glb",
+    "assets/props/quanyi-chair_albedo.png",
+    "assets/props/quanyi-chair_ao-roughness-metallic.png",
+    "assets/props/quanyi-chair_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

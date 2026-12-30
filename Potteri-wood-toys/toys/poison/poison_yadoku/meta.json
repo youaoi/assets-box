@@ -1,0 +1,66 @@
+{
+  "name": "poison_yadoku",
+  "title": "ヤドクガエル",
+  "tokucho": "青い体に黒いぶち、上に飛び出た目、大きい後ろ足、指先の丸い足",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/poison_yadoku.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "quad",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1372,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "poison_yadoku"
+  ],
+  "files": {
+    "poison_yadoku.glb": 1452156,
+    "poison_yadoku_base.png": 1066236,
+    "poison_yadoku_iro.json": 253,
+    "poison_yadoku_sakka.glb": 1333168,
+    "poison_yadoku_sakka_base.png": 1084214,
+    "poison_yadoku_sakka_iro.json": 253,
+    "poison_yadoku_sakka_zone.png": 37636,
+    "poison_yadoku_zone.png": 29295
+  },
+  "bytes": 5003211,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

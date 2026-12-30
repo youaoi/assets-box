@@ -1,0 +1,56 @@
+{
+  "name": "wing-chair",
+  "title": "袖のある安楽椅子",
+  "kind": "furniture",
+  "rooms": [
+    "navy"
+  ],
+  "slot": "corner",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/navy.py",
+    "args": "wing-chair",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 3676,
+  "images": {
+    "albedo": "1024x1024",
+    "ao-roughness-metallic": "512x512",
+    "normal": "512x512"
+  },
+  "parts": [
+    "wing-chair"
+  ],
+  "files": {
+    "wing-chair.glb": 1437312,
+    "wing-chair_albedo.png": 870989,
+    "wing-chair_ao-roughness-metallic.png": 179607,
+    "wing-chair_normal.png": 242682
+  },
+  "bytes": 2730590,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/wing-chair.glb",
+    "assets/props/wing-chair_albedo.png",
+    "assets/props/wing-chair_ao-roughness-metallic.png",
+    "assets/props/wing-chair_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

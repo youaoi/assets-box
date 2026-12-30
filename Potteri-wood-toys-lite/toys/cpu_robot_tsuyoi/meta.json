@@ -1,0 +1,47 @@
+{
+  "name": "cpu_robot_tsuyoi",
+  "title": "CPUロボット（強い）",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "CPU の席の駒（強さ: 強い）",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys-lite/scripts/cpu_robot_tsuyosa.py",
+    "args": "<出力先> tsuyoi",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "none",
+  "bones": 0,
+  "clips": [],
+  "triangles": 470,
+  "vertices": 468,
+  "images": {
+    "glb": "256x256",
+    "base": "256x256",
+    "sakka_base": "256x256",
+    "sakka_zone": "256x256",
+    "zone": "256x256"
+  },
+  "parts": [
+    "cpu_robot_tsuyoi"
+  ],
+  "files": {
+    "cpu_robot_tsuyoi.glb": 72948,
+    "cpu_robot_tsuyoi_base.png": 51665,
+    "cpu_robot_tsuyoi_iro.json": 253,
+    "cpu_robot_tsuyoi_sakka_base.png": 54484,
+    "cpu_robot_tsuyoi_sakka_iro.json": 253,
+    "cpu_robot_tsuyoi_sakka_zone.png": 4814,
+    "cpu_robot_tsuyoi_zone.png": 3912
+  },
+  "bytes": 188329,
+  "adoption_cards": [],
+  "app_status": "使用中（コンピューターの席）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 25
+  },
+  "origin": "own"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "micro_pirori",
+  "title": "ピロリ菌",
+  "tokucho": "らせんにねじれた体に、おしりから広がる5本の毛",
+  "level": "全体0",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/micro_pirori.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "fish",
+  "bones": 8,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1322,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "micro_pirori"
+  ],
+  "files": {
+    "micro_pirori.glb": 1130560,
+    "micro_pirori_base.png": 1029294,
+    "micro_pirori_iro.json": 253,
+    "micro_pirori_sakka.glb": 1199688,
+    "micro_pirori_sakka_base.png": 1059666,
+    "micro_pirori_sakka_iro.json": 253,
+    "micro_pirori_sakka_zone.png": 29965,
+    "micro_pirori_zone.png": 16920
+  },
+  "bytes": 4466599,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

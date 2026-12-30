@@ -1,0 +1,66 @@
+{
+  "name": "kodai_haniwa",
+  "title": "踊る埴輪",
+  "tokucho": "筒の体、まん丸の穴の目と口、まが玉、片手を上げて片手を腰へ",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/kodai_haniwa.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 15,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1374,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "kodai_haniwa"
+  ],
+  "files": {
+    "kodai_haniwa.glb": 1279908,
+    "kodai_haniwa_base.png": 907847,
+    "kodai_haniwa_iro.json": 253,
+    "kodai_haniwa_sakka.glb": 1205824,
+    "kodai_haniwa_sakka_base.png": 953103,
+    "kodai_haniwa_sakka_iro.json": 253,
+    "kodai_haniwa_sakka_zone.png": 34166,
+    "kodai_haniwa_zone.png": 26701
+  },
+  "bytes": 4408055,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

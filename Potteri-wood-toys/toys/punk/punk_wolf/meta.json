@@ -1,0 +1,66 @@
+{
+  "name": "punk_wolf",
+  "title": "長髪のオオカミ",
+  "tokucho": "長髪のオオカミ（メタルのボーカル）。胸まで垂れる金髪、とがった耳、鋲の首輪、左手にマイク",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/punk_wolf.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1359,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "punk_wolf"
+  ],
+  "files": {
+    "punk_wolf.glb": 1581684,
+    "punk_wolf_base.png": 1228892,
+    "punk_wolf_iro.json": 253,
+    "punk_wolf_sakka.glb": 1612220,
+    "punk_wolf_sakka_base.png": 1255080,
+    "punk_wolf_sakka_iro.json": 253,
+    "punk_wolf_sakka_zone.png": 56004,
+    "punk_wolf_zone.png": 52443
+  },
+  "bytes": 5786829,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

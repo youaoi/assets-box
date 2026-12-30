@@ -1,0 +1,50 @@
+{
+ "source": "141b6507218ad7bc1466dd8aeacb00ad8e69f029d6f61a6816ccc164ba0d4b31",
+ "form": "pbr",
+ "triangles": 1166,
+ "texture": "512x512",
+ "parts": [
+  {
+   "name": "扉",
+   "size": [
+    1.32,
+    2.39,
+    0.191
+   ]
+  },
+  {
+   "name": "額",
+   "size": [
+    2.1,
+    1.206,
+    0.16
+   ]
+  },
+  {
+   "name": "鏡",
+   "size": [
+    0.58,
+    1.593,
+    0.416
+   ]
+  }
+ ],
+ "view": [
+  24,
+  9
+ ],
+ "ground": true,
+ "tone": "7c6858",
+ "skins": [
+  ""
+ ],
+ "maps": [
+  "arm"
+ ],
+ "files": [
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "thumb.webp"
+ ]
+}

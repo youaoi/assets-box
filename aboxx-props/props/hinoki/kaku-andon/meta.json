@@ -1,0 +1,59 @@
+{
+  "name": "kaku-andon",
+  "title": "角行灯",
+  "kind": "lamp",
+  "rooms": [
+    "hinoki"
+  ],
+  "slot": "lamp",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/hinoki.py",
+    "args": "kaku-andon",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 1048,
+  "images": {
+    "albedo": "512x512",
+    "ao-roughness-metallic": "256x256",
+    "emission": "512x512",
+    "normal": "256x256"
+  },
+  "parts": [
+    "kaku-andon"
+  ],
+  "files": {
+    "kaku-andon.glb": 500824,
+    "kaku-andon_albedo.png": 250141,
+    "kaku-andon_ao-roughness-metallic.png": 95503,
+    "kaku-andon_emission.png": 64596,
+    "kaku-andon_normal.png": 10647
+  },
+  "bytes": 921711,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/kaku-andon.glb",
+    "assets/props/kaku-andon_albedo.png",
+    "assets/props/kaku-andon_ao-roughness-metallic.png",
+    "assets/props/kaku-andon_emission.png",
+    "assets/props/kaku-andon_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

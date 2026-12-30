@@ -1,0 +1,66 @@
+{
+  "name": "junkfood_fries",
+  "title": "逆立ちポテト",
+  "tokucho": "ポテトがモヒカンのように立ち、前の2本が怒ったまゆになる。腕もポテト",
+  "level": "箱2",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/junkfood_fries.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 902,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "junkfood_fries"
+  ],
+  "files": {
+    "junkfood_fries.glb": 1278256,
+    "junkfood_fries_base.png": 1034247,
+    "junkfood_fries_iro.json": 253,
+    "junkfood_fries_sakka.glb": 1367688,
+    "junkfood_fries_sakka_base.png": 1101132,
+    "junkfood_fries_sakka_iro.json": 253,
+    "junkfood_fries_sakka_zone.png": 22850,
+    "junkfood_fries_zone.png": 17850
+  },
+  "bytes": 4822529,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

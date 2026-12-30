@@ -1,0 +1,66 @@
+{
+  "name": "poison_sasori",
+  "title": "サソリ",
+  "tokucho": "頭の上まで反り返った玉つなぎのしっぽ、橙の毒針、丸いはさみ",
+  "level": "頭3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/poison_sasori.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1367,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "poison_sasori"
+  ],
+  "files": {
+    "poison_sasori.glb": 1404880,
+    "poison_sasori_base.png": 1119448,
+    "poison_sasori_iro.json": 253,
+    "poison_sasori_sakka.glb": 1446888,
+    "poison_sasori_sakka_base.png": 1138637,
+    "poison_sasori_sakka_iro.json": 253,
+    "poison_sasori_sakka_zone.png": 41964,
+    "poison_sasori_zone.png": 31905
+  },
+  "bytes": 5184228,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

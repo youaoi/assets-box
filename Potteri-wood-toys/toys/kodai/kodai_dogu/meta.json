@@ -1,0 +1,66 @@
+{
+  "name": "kodai_dogu",
+  "title": "土偶",
+  "tokucho": "土偶（遮光器の形）。巨大な横一文字の目、ふくらんだ手足、かんむり、うずまき模様",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/kodai_dogu.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1362,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "kodai_dogu"
+  ],
+  "files": {
+    "kodai_dogu.glb": 1474752,
+    "kodai_dogu_base.png": 1109146,
+    "kodai_dogu_iro.json": 253,
+    "kodai_dogu_sakka.glb": 1365988,
+    "kodai_dogu_sakka_base.png": 1133663,
+    "kodai_dogu_sakka_iro.json": 253,
+    "kodai_dogu_sakka_zone.png": 38801,
+    "kodai_dogu_zone.png": 34352
+  },
+  "bytes": 5157208,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "desk-grain",
+  "title": "机の木目（灰色）",
+  "kind": "texture",
+  "rooms": [],
+  "slot": "遊び方を選ぶ画面の机（拡大したときの細かさを補う）",
+  "created": "2026-12-27",
+  "generator": {
+    "script": "source/make_grain.py",
+    "args": "desk_grain.png",
+    "tool": "Python 3（標準ライブラリだけ）",
+    "base_code": null,
+    "written_by": "AI（Claude）がスクリプトを書いた。外部の素材は使っていない"
+  },
+  "triangles": null,
+  "images": {
+    "desk_grain": "512x512"
+  },
+  "parts": null,
+  "files": {
+    "desk_grain.png": 21893
+  },
+  "bytes": 21893,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/art/desk_grain.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 22
+  },
+  "origin": "own",
+  "note": "灰色 1 色・上下左右に継ぎ目なし。明るさ 0.80〜1.00（平均 0.95 前後。シェーダーで 0.95 を基準に掛ける）",
+  "license": {
+    "style": "aboxx-props",
+    "spdx": "CC-BY-SA-4.0",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "youaoi",
+    "source": "https://github.com/youaoi/assets-box"
+  }
+}

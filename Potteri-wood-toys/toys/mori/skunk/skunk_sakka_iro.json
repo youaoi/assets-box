@@ -1,0 +1,14 @@
+{
+ "scale": 1.5,
+ "cover": 1.0,
+ "under": "f4cfa3",
+ "main": "5c5254",
+ "sub": "f0e2cc",
+ "wood": "f4cfa3",
+ "fixed": "342824",
+ "license": {
+  "spdx": "CC-BY-SA-4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "youaoi"
+ }
+}

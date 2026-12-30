@@ -1,0 +1,66 @@
+{
+  "name": "shark",
+  "title": "サメ",
+  "tokucho": "三角の背びれ、白木のお腹、えらの線",
+  "level": "3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/first17/build17.py",
+    "args": "<出力先> <id>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "fish",
+  "bones": 16,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1394,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shark"
+  ],
+  "files": {
+    "shark.glb": 985308,
+    "shark_base.png": 774366,
+    "shark_iro.json": 253,
+    "shark_sakka.glb": 1067364,
+    "shark_sakka_base.png": 830793,
+    "shark_sakka_iro.json": 253,
+    "shark_sakka_zone.png": 17910,
+    "shark_zone.png": 14766
+  },
+  "bytes": 3691013,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

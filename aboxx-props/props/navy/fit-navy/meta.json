@@ -1,0 +1,57 @@
+{
+  "name": "fit-navy",
+  "title": "ネイビーの扉・額・鏡",
+  "kind": "fitting",
+  "rooms": [
+    "navy"
+  ],
+  "slot": "door+sign+mirror",
+  "created": "2026-12-27",
+  "generator": {
+    "script": "source/fit.py",
+    "args": "navy",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 2462,
+  "images": {
+    "albedo": "512x512",
+    "ao-roughness-metallic": "512x512"
+  },
+  "parts": [
+    "Casing",
+    "Frame",
+    "Leaf",
+    "Mirror",
+    "Shine"
+  ],
+  "files": {
+    "fit-navy.glb": 759064,
+    "fit-navy_albedo.png": 265200,
+    "fit-navy_ao-roughness-metallic.png": 362810
+  },
+  "bytes": 1387074,
+  "adoption_cards": [],
+  "app_status": "使用中（扉・額・鏡）",
+  "app_paths": [
+    "assets/props/fit-navy.glb",
+    "assets/props/fit-navy_albedo.png",
+    "assets/props/fit-navy_ao-roughness-metallic.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

@@ -1,0 +1,42 @@
+{
+ "source": "d1b594356846b6b6529c706c96689bd997d6dec5f53921dddad9feaefe860cdf",
+ "form": "pbr",
+ "triangles": 3760,
+ "texture": "512x512",
+ "parts": [
+  {
+   "name": "",
+   "size": [
+    0.665,
+    0.129,
+    0.71
+   ]
+  }
+ ],
+ "view": [
+  32,
+  28
+ ],
+ "ground": true,
+ "tone": "495575",
+ "skins": [
+  "",
+  "zabuton-kinari",
+  "zabuton-matsuba",
+  "zabuton-sumi"
+ ],
+ "maps": [
+  "arm",
+  "normal"
+ ],
+ "files": [
+  "albedo-zabuton-kinari.webp",
+  "albedo-zabuton-matsuba.webp",
+  "albedo-zabuton-sumi.webp",
+  "albedo.webp",
+  "arm.webp",
+  "model.glb.gz",
+  "normal.webp",
+  "thumb.webp"
+ ]
+}

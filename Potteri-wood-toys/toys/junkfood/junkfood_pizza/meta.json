@@ -1,0 +1,66 @@
+{
+  "name": "junkfood_pizza",
+  "title": "リーゼントのピザ",
+  "tokucho": "太い耳（ふち）が前へせり出したリーゼントで、目に少しかぶさる。チーズがあごから垂れる",
+  "level": "具の面0",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/junkfood_pizza.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1368,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "junkfood_pizza"
+  ],
+  "files": {
+    "junkfood_pizza.glb": 1213916,
+    "junkfood_pizza_base.png": 984082,
+    "junkfood_pizza_iro.json": 253,
+    "junkfood_pizza_sakka.glb": 1255292,
+    "junkfood_pizza_sakka_base.png": 1010923,
+    "junkfood_pizza_sakka_iro.json": 253,
+    "junkfood_pizza_sakka_zone.png": 26759,
+    "junkfood_pizza_zone.png": 23630
+  },
+  "bytes": 4515108,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

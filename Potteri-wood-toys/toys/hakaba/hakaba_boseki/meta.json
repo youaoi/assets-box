@@ -1,0 +1,66 @@
+{
+  "name": "hakaba_boseki",
+  "title": "墓石",
+  "tokucho": "丸い頭の墓石に苔の帽子と双葉、額のひびと、読めない墓碑銘",
+  "level": "硬い体2",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/hakaba_boseki.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 988,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "hakaba_boseki"
+  ],
+  "files": {
+    "hakaba_boseki.glb": 1315744,
+    "hakaba_boseki_base.png": 935803,
+    "hakaba_boseki_iro.json": 253,
+    "hakaba_boseki_sakka.glb": 1211384,
+    "hakaba_boseki_sakka_base.png": 965262,
+    "hakaba_boseki_sakka_iro.json": 253,
+    "hakaba_boseki_sakka_zone.png": 23175,
+    "hakaba_boseki_zone.png": 19490
+  },
+  "bytes": 4471364,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

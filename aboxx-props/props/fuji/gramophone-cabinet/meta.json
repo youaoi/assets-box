@@ -1,0 +1,56 @@
+{
+  "name": "gramophone-cabinet",
+  "title": "蓄音機と台",
+  "kind": "furniture",
+  "rooms": [
+    "fuji"
+  ],
+  "slot": "corner",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/fuji.py",
+    "args": "gramophone-cabinet",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 4170,
+  "images": {
+    "albedo": "1024x1024",
+    "ao-roughness-metallic": "512x512",
+    "normal": "512x512"
+  },
+  "parts": [
+    "gramophone-cabinet"
+  ],
+  "files": {
+    "gramophone-cabinet.glb": 1880116,
+    "gramophone-cabinet_albedo.png": 1147905,
+    "gramophone-cabinet_ao-roughness-metallic.png": 399887,
+    "gramophone-cabinet_normal.png": 175487
+  },
+  "bytes": 3603395,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/gramophone-cabinet.glb",
+    "assets/props/gramophone-cabinet_albedo.png",
+    "assets/props/gramophone-cabinet_ao-roughness-metallic.png",
+    "assets/props/gramophone-cabinet_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

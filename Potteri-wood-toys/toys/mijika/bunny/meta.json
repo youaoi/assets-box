@@ -1,0 +1,66 @@
+{
+  "name": "bunny",
+  "title": "ウサギ",
+  "tokucho": "まっすぐ立った長い耳、白木のお腹と口もと、丸い綿しっぽ",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/bunny.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1364,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "bunny"
+  ],
+  "files": {
+    "bunny.glb": 1454164,
+    "bunny_base.png": 1026500,
+    "bunny_iro.json": 253,
+    "bunny_sakka.glb": 1348760,
+    "bunny_sakka_base.png": 1043507,
+    "bunny_sakka_iro.json": 253,
+    "bunny_sakka_zone.png": 31654,
+    "bunny_zone.png": 26821
+  },
+  "bytes": 4931912,
+  "adoption_cards": [],
+  "app_status": "使用中（アバターのおもちゃ。絵を縮めて取り込み）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 24
+  },
+  "origin": "own"
+}

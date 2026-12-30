@@ -1,0 +1,66 @@
+{
+  "name": "micro_bifizu",
+  "title": "ビフィズス菌",
+  "tokucho": "Y字に枝分かれした体。長さの違う2本の枝を上へ広げ、片方に小さな枝が付く",
+  "level": "体は棒0",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/micro_bifizu.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1170,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "micro_bifizu"
+  ],
+  "files": {
+    "micro_bifizu.glb": 1357328,
+    "micro_bifizu_base.png": 948925,
+    "micro_bifizu_iro.json": 253,
+    "micro_bifizu_sakka.glb": 1285576,
+    "micro_bifizu_sakka_base.png": 1003129,
+    "micro_bifizu_sakka_iro.json": 253,
+    "micro_bifizu_sakka_zone.png": 28145,
+    "micro_bifizu_zone.png": 19745
+  },
+  "bytes": 4643354,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

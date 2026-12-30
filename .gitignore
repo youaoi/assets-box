@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Godot の生成物（本体側で作る。ここには入れない）
+*.import
+*.uid

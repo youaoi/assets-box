@@ -1,0 +1,66 @@
+{
+  "name": "uchu_nou",
+  "title": "歩く脳みそ",
+  "tokucho": "左右2つのふくらみ、うねるしわ（塗り分け）、短い触手8本",
+  "level": "全体3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/uchu_nou.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "jelly",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1374,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "uchu_nou"
+  ],
+  "files": {
+    "uchu_nou.glb": 1440184,
+    "uchu_nou_base.png": 1021464,
+    "uchu_nou_iro.json": 253,
+    "uchu_nou_sakka.glb": 1352796,
+    "uchu_nou_sakka_base.png": 1048811,
+    "uchu_nou_sakka_iro.json": 253,
+    "uchu_nou_sakka_zone.png": 28621,
+    "uchu_nou_zone.png": 23760
+  },
+  "bytes": 4916142,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

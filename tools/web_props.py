@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""家具・小物・ゲームの素材 1 件の、Web 表示用の軽い版（web/ フォルダ）を作る。numpy と Pillow だけで動く（Blender もブラウザも要らない。1 件 数秒）。
+使い方: python3 tools/web_props.py <素材のフォルダ>…        # 例 aboxx-props/props/fuji/stained-lamp。元と組になっていれば何もしない（--force で作り直す）
+tools/init_meta.py が、取り込みのときに自動で呼ぶ。元のファイルと同じコミットに入れる。木のおもちゃの web/ は、スキルの scripts/web.py が作る（形を描く所は、この道具も同じ物を使う）。
+  web/model.glb.gz    絵を外して、部品を 1 つにまとめた形。部品の並べ方は style.json の web_parts
+  web/albedo*.webp    色の絵。色ちがい（<別の名前>_albedo.png）があれば、その分も
+  web/arm.webp        陰・粗さ・金属。ほかに、あれば normal.webp（凹凸）・emission.webp（光）
+  web/thumb.webp      斜めから見た小さな絵（透明な地）
+  web/web.json        元のファイルの指紋（source）と、実物から数えた値（三角形・大きさ）。指紋が元と違えば、表示用が古い（tools/check_asset.py が見る）
+形のない素材（材質の絵）は、image.webp と thumb.webp だけを作る。
+style.json の web_parts: hide＝見せない部品、at＝部品の置き場 {名前: [x, y, z]}（ない部品は右へ並べる）、names＝大きさを書くときの日本語名、with＝ひとまとめに測る相手"""
+import argparse
+import concurrent.futures as cf
+import gzip
+import io
+import json
+import os
+import shutil
+import struct
+import sys
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [TOOLS, os.path.join(os.path.dirname(TOOLS), "Potteri-wood-toys/skills/potteri-wood-toys/scripts")]
+import web as W  # noqa: E402  描くときに並べて動かす数の設定も、この中でする
+import numpy as np  # noqa: E402
+from PIL import Image  # noqa: E402
+from _common import ROOT, embedded_images, web_source  # noqa: E402
+
+COLOR_MAX, DATA_MAX = 1024, 512    # 長い辺の上限。色と、それ以外
+LAMP = np.array([-.45, 1., .9]) / np.linalg.norm([-.45, 1., .9])
+
+
+def parts_of(j, body, rule):
+    """部品ごとの (名前, 位置, 法線, UV, 三角形)。見せない部品は除き、並べ終えた位置で返す。"""
+    world, out = {}, []
+
+    def walk(i, m):
+        world[i] = m @ W.trs(j["nodes"][i])
+        for c in j["nodes"][i].get("children", []):
+            walk(c, world[i])
+    for r in j["scenes"][j.get("scene", 0)]["nodes"]:
+        walk(r, np.eye(4))
+    names = [n.get("name", "") for n in j["nodes"] if "mesh" in n]
+    many, right = len([n for n in names if n not in rule.get("hide", [])]) > 1, 0
+    for i, n in enumerate(j["nodes"]):
+        if "mesh" not in n or n.get("name", "") in rule.get("hide", []):
+            continue
+        P, N, U, F, k = [], [], [], [], 0
+        for p in j["meshes"][n["mesh"]]["primitives"]:
+            pos, nor, uv = (W.accessor(j, body, p["attributes"][x]).astype(float) for x in ("POSITION", "NORMAL", "TEXCOORD_0"))
+            F.append(W.accessor(j, body, p["indices"]).reshape(-1, 3).astype(int) + k)
+            k += len(pos)
+            P.append(pos @ world[i][:3, :3].T + world[i][:3, 3])
+            N.append(nor @ np.linalg.inv(world[i][:3, :3]))
+            U.append(uv)
+        P, N, U, F = map(np.concatenate, (P, N, U, F))
+        if many:
+            at = rule.get("at", {}).get(n.get("name", ""))
+            P = P + (at if at else [right + .2 - P[:, 0].min(), -P[:, 1].min(), 0] if right else [0, 0, 0])
+            right = max(right, P[:, 0].max())
+        out.append((n.get("name", ""), P, N, U, F))
+    return out
+
+
+def sizes(parts, rule):
+    """部品ごとの [幅, 高さ, 奥行き]。with で組にした部品は、まとめて測る。"""
+    group = {}
+    for name, P, *_ in parts:
+        group.setdefault(rule.get("with", {}).get(name, name), []).append(P)
+    out = []
+    for name, ps in group.items():
+        p = np.concatenate(ps)
+        out.append({"name": rule.get("names", {}).get(name, name) if len(group) > 1 else "", "size": [round(float(v), 3) for v in np.ptp(p, axis=0)]})
+    return out
+
+
+def glb_of(P, N, U, F, asset):
+    """部品を 1 つにまとめた、絵のない glb。著作権の表記（asset）は残す。"""
+    cols = [(P.astype("<f4"), 5126, "VEC3"), (N.astype("<f4"), 5126, "VEC3"), (U.astype("<f4"), 5126, "VEC2"),
+            (F.reshape(-1, 1).astype("<u2" if len(P) < 65536 else "<u4"), 5123 if len(P) < 65536 else 5125, "SCALAR")]
+    body, views, acc = bytearray(), [], []
+    for a, ct, ty in cols:
+        body += b"\0" * (-len(body) % 4)
+        views.append({"buffer": 0, "byteOffset": len(body), "byteLength": a.nbytes})
+        acc.append({"bufferView": len(views) - 1, "componentType": ct, "count": len(a), "type": ty})
+        body += a.tobytes()
+    acc[0].update(min=[float(x) for x in cols[0][0].min(0)], max=[float(x) for x in cols[0][0].max(0)])
+    body += b"\0" * (-len(body) % 4)
+    j = {"asset": asset, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0}], "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(body)}],
+         "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2}, "indices": 3}]}]}
+    t = json.dumps(j, ensure_ascii=False, separators=(",", ":")).encode()
+    t += b" " * (-len(t) % 4)
+    return struct.pack("<4sIIII", b"glTF", 2, 28 + len(t) + len(body), len(t), 0x4E4F534A) + t + struct.pack("<II", len(body), 0x004E4942) + bytes(body)
+
+
+def look(tex, P, U, F):
+    """材質の見え方。サイトの 3D（site/assets/item.js の PBR）と同じ式。片方を変えたら両方を直す。"""
+    e1, e2 = P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]
+    d1, d2 = U[F[:, 1]] - U[F[:, 0]], U[F[:, 2]] - U[F[:, 0]]
+    det = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]
+    sg = np.where(det < 0, -1, 1)[:, None]
+    T, B = (e1 * d2[:, 1:] - e2 * d1[:, 1:]) * sg, (e1 * d2[:, :1] - e2 * d1[:, :1]) * sg    # B は絵の上の向き
+    unit = lambda v: v / np.linalg.norm(v, axis=1, keepdims=True).clip(1e-12)  # noqa: E731
+
+    def shade(uv, n, v, tri):
+        a = W.linear(W.sample(tex["albedo"], uv))
+        ao, r, m = W.sample(tex["arm"], uv).T[:, :, None]
+        if "normal" in tex:
+            q = W.sample(tex["normal"], uv) * 2 - 1
+            t, b = T[tri], B[tri]
+            t = unit(t - n * (t * n).sum(1, keepdims=True))
+            b = unit(b - n * (b * n).sum(1, keepdims=True))
+            n = unit(t * q[:, :1] + b * q[:, 1:2] + n * np.maximum(q[:, 2:], .2))
+        dot = lambda p, q: np.clip((p * q).sum(1, keepdims=True), 0, 1)  # noqa: E731
+        nl, nv, h = dot(n, LAMP), dot(n, v).clip(.05), (LAMP + v) / np.linalg.norm(LAMP + v)
+        r2 = r.clip(.12) ** 4
+        f0 = .04 * (1 - m) + a * m
+        D = r2 / (dot(n, h) ** 2 * (r2 - 1) + 1) ** 2 / 4
+        up = (2 * nv * n - v)[:, 1:2]
+        sky = .28 + .72 * np.clip((up + .25) / 1.1, 0, 1)
+        fr = f0 + (np.maximum(1 - r, f0) - f0) * (1 - nv) ** 5
+        c = a * (1 - m) * (ao * (.56 + .16 * n[:, 1:2]) + .5 * nl) + np.minimum(D * f0 * nl, 1.5) + fr * sky * ao
+        return c + (W.linear(W.sample(tex["emission"], uv)) if "emission" in tex else 0)
+    return shade
+
+
+def view_of(P, kind):
+    """初めの向き（度）と、床に影を落とすか。平たい物は上から、壁に掛ける物は正面寄りから見る。"""
+    w, h, d = np.ptp(P, axis=0)
+    if kind == "wall-art" or d < .06 * max(w, h):
+        return [18, 4], False
+    if h < .03 * max(w, d):
+        return [28, 48], False
+    if h < .35 * max(w, d):
+        return [32, 28], True
+    return ([24, 9] if d < .35 * w else [32, 13]), True
+
+
+def small(b, top):
+    im = Image.open(io.BytesIO(b)).convert("RGB")
+    k = top / max(im.size)
+    return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS) if k < 1 else im
+
+
+def convert(src, force=False):
+    """src/web/ を作る。作ったら True。"""
+    src = os.path.abspath(src)
+    n, dest, mark = os.path.basename(src), os.path.join(src, "web"), web_source(src)
+    old = os.path.join(dest, "web.json")
+    if not force and os.path.isfile(old) and json.load(open(old, encoding="utf-8")).get("source") == mark:
+        return False
+    read = lambda f: open(os.path.join(src, f), "rb").read()  # noqa: E731
+    meta = json.loads(read("meta.json"))
+    with open(os.path.join(ROOT, os.path.relpath(src, ROOT).split(os.sep)[0], "style.json"), encoding="utf-8") as f:
+        rule = json.load(f).get("web_parts", {})
+    tmp = dest + ".tmp"
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+
+    def save(im, name, **opt):
+        im.save(os.path.join(tmp, name), "webp", method=6, **opt)
+    if not os.path.isfile(os.path.join(src, n + ".glb")):          # 絵だけの素材
+        png = [f for f in sorted(os.listdir(src)) if f.endswith(".png")]
+        if len(png) != 1:
+            raise ValueError(f"形のない素材は、絵を 1 枚だけにしてください: {png}")
+        im = small(read(png[0]), COLOR_MAX)
+        save(im, "image.webp", quality=88)
+        save(small(read(png[0]), 480), "thumb.webp", quality=84)
+        data = {"source": mark, "form": "image", "triangles": 0, "texture": "x".join(map(str, Image.open(os.path.join(src, png[0])).size)),
+                "tone": "%02x%02x%02x" % tuple(int(v) for v in np.asarray(im).reshape(-1, 3).mean(0))}
+    else:
+        glb = read(n + ".glb")
+        j, body = W.parse(glb)
+        emb, parts = embedded_images(j, body), parts_of(j, body, rule)
+        P, N, U = (np.concatenate([p[i] for p in parts]) for i in (1, 2, 3))
+        k, F = 0, []
+        for p in parts:
+            F.append(p[4] + k)
+            k += len(p[1])
+        F = np.concatenate(F)
+        with open(os.path.join(tmp, "model.glb.gz"), "wb") as f:
+            f.write(gzip.compress(glb_of(P, N, U, F, j["asset"]), 9, mtime=0))
+        skins = {"": emb["albedo"]}
+        for f in sorted(os.listdir(src)):
+            if f.endswith("_albedo.png") and f != n + "_albedo.png":
+                skins[f[:-len("_albedo.png")]] = read(f)
+        for s, b in skins.items():
+            save(small(b, COLOR_MAX), f"albedo{'-' + s if s else ''}.webp", quality=84)
+        maps = {k: small(emb[e], DATA_MAX) for k, e in (("arm", "ao-roughness-metallic"), ("normal", "normal"), ("emission", "emission")) if e in emb}
+        for k, im in maps.items():
+            save(im, k + ".webp", quality=88 if k == "normal" else 82)
+        view, ground = view_of(P, meta["kind"])
+        tex = {k: np.asarray(im, float) / 255 for k, im in {"albedo": small(skins[""], COLOR_MAX), **maps}.items()}
+        img = W.render(P, N, U, F, look(tex, P, U, F), yaw=view[0], pitch=view[1], foot=.88 if ground else None, shadow=ground)
+        img.save(os.path.join(tmp, "thumb.webp"), "webp", quality=84, method=4)
+        px = np.asarray(img).reshape(-1, 4)
+        px = px[px[:, 3] > 250][:, :3]
+        data = {"source": mark, "form": "pbr", "triangles": sum(j["accessors"][p["indices"]]["count"] // 3 for m in j["meshes"] for p in m["primitives"]),
+                "texture": "x".join(map(str, Image.open(io.BytesIO(emb["albedo"])).size)), "parts": sizes(parts, rule), "view": view, "ground": ground,
+                "tone": "%02x%02x%02x" % tuple(int(v) for v in px.mean(0)), "skins": list(skins), "maps": list(maps)}
+    data["files"] = sorted(os.listdir(tmp))
+    with open(os.path.join(tmp, "web.json"), "w", encoding="utf-8") as f:
+        f.write(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    t = max(os.path.getmtime(os.path.join(src, f)) for f in meta["files"])
+    for f in os.listdir(tmp):
+        os.utime(os.path.join(tmp, f), (t, t))
+    shutil.rmtree(dest, ignore_errors=True)
+    os.rename(tmp, dest)
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("dirs", nargs="+")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--jobs", type=int, default=os.cpu_count())
+    a = ap.parse_args()
+    made = 0
+    with cf.ProcessPoolExecutor(min(a.jobs, len(a.dirs))) as ex:
+        jobs = {ex.submit(convert, d, a.force): d for d in a.dirs}
+        for f in cf.as_completed(jobs):
+            try:
+                made += f.result()
+            except Exception as e:
+                sys.exit(f"{jobs[f]}: 表示用を作れません（{type(e).__name__}: {e}）")
+    print(f"表示用: 作った {made} 件、そのまま {len(a.dirs) - made} 件")
+
+
+if __name__ == "__main__":
+    main()

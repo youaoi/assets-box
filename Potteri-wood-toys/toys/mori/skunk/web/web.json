@@ -1,0 +1,44 @@
+{
+ "source": "8155865a10895d9800a58c23277c9cdbd7f0c59be4963854b9187f57ea03651d",
+ "triangles": 1372,
+ "bones": 22,
+ "clips": [
+  "joy",
+  "frustrated",
+  "sorrow",
+  "fun",
+  "surprise",
+  "idea",
+  "shy",
+  "root",
+  "whew",
+  "nod",
+  "breath",
+  "sway",
+  "look",
+  "bow",
+  "wave",
+  "stand"
+ ],
+ "texture": 1024,
+ "colors": {
+  "_sakka": {
+   "scale": 1.5,
+   "cover": 1.0,
+   "under": "f4cfa3",
+   "main": "5c5254",
+   "sub": "f0e2cc",
+   "wood": "f4cfa3",
+   "fixed": "342824"
+  },
+  "": {
+   "scale": 1.5,
+   "cover": 1.0,
+   "under": "f4cfa3",
+   "main": "5c5254",
+   "sub": "f0e2cc",
+   "wood": "f4cfa3",
+   "fixed": "342824"
+  }
+ }
+}

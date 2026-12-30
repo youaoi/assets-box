@@ -1,0 +1,15 @@
+# 全身鏡の形（Sculta v0.5.1。単位 m）。寸法は mirror.py と同じ。木・真鍮・鏡の材質、枠の傾き、焼き込みは mirror.py が付ける
+# 出し方: sculta eval --scene --out mirror_shape.glb mirror.sculta
+W = 0.46
+H = 1.42
+LIP = 0.036
+CZ = 0.86
+PX = 0.262
+frame = rect2d(W, H, at=(0, CZ), r=0.045, segs=5) | cut2d(rect2d(W - 2*LIP, H - 2*LIP, at=(0, CZ), r=0.012, segs=5)) | extrude2d(-0.016, 0.016, plane="xz") | bevel(sharp, 0.0036)
+glass = rect2d(W - 0.060, H - 0.060, at=(0, CZ), r=0.014, segs=5) | extrude2d(-0.004, 0.002, plane="xz")
+back = rect2d(W - 0.052, H - 0.052, at=(0, CZ), r=0.014, segs=5) | extrude2d(0.004, 0.010, plane="xz")
+post = box(0.030, 0.034, 1.0, at=(-PX, 0, 0.545)) | bevel(all, 0.005, segs=2) | mirror(x)
+foot = extrude2d([(-0.21, 0), (-0.15, 0), (-0.09, 0.016), (0.09, 0.016), (0.15, 0), (0.21, 0), (0.21, 0.014), (0.05, 0.05), (-0.05, 0.05), (-0.21, 0.014)], -PX - 0.017, -PX + 0.017, plane="yz") | bevel(all, 0.0035, segs=2) | mirror(x)
+knob = revolve([(0, 0), (0.013, 0), (0.015, 0.003), (0.015, 0.012), (0.012, 0.016), (0, 0.017)], segs=20) | rot(0, 90, 0) | move(PX + 0.015, 0, CZ) | mirror(x)
+pin = cyl(0.007, 0.024, segs=12, axis=x, at=(0.2395, 0, CZ)) | mirror(x)
+bar = cyl(0.011, 0.50, segs=14, axis=x, at=(0, 0, 0.10))

@@ -1,0 +1,66 @@
+{
+  "name": "shinkai_ryugu",
+  "title": "リュウグウノツカイ",
+  "tokucho": "とぐろを巻いた銀の長い体、赤い冠と背びれ、胸の長いひれ",
+  "level": "顔3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/shinkai_ryugu.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 15,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1366,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "shinkai_ryugu"
+  ],
+  "files": {
+    "shinkai_ryugu.glb": 1413540,
+    "shinkai_ryugu_base.png": 1125774,
+    "shinkai_ryugu_iro.json": 253,
+    "shinkai_ryugu_sakka.glb": 1443544,
+    "shinkai_ryugu_sakka_base.png": 1144084,
+    "shinkai_ryugu_sakka_iro.json": 253,
+    "shinkai_ryugu_sakka_zone.png": 28920,
+    "shinkai_ryugu_zone.png": 19796
+  },
+  "bytes": 5176164,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

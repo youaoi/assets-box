@@ -1,0 +1,66 @@
+{
+  "name": "hakaba_obake",
+  "title": "シーツおばけ",
+  "tokucho": "だれかの寝具のシーツをかぶり、舌をぺろっと出す。頭の先はくるんと曲がり、すそから赤い靴が見える",
+  "level": "全体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/hakaba_obake.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1371,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "hakaba_obake"
+  ],
+  "files": {
+    "hakaba_obake.glb": 1545044,
+    "hakaba_obake_base.png": 1030699,
+    "hakaba_obake_iro.json": 253,
+    "hakaba_obake_sakka.glb": 1424228,
+    "hakaba_obake_sakka_base.png": 1045098,
+    "hakaba_obake_sakka_iro.json": 253,
+    "hakaba_obake_sakka_zone.png": 29926,
+    "hakaba_obake_zone.png": 21679
+  },
+  "bytes": 5097180,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

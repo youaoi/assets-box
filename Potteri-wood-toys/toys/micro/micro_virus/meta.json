@@ -1,0 +1,66 @@
+{
+  "name": "micro_virus",
+  "title": "ウイルス",
+  "tokucho": "丸い体から赤い突起が生え、左右で大きさの違う目がきょろり",
+  "level": "体3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/micro_virus.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 13,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1367,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "micro_virus"
+  ],
+  "files": {
+    "micro_virus.glb": 1456964,
+    "micro_virus_base.png": 1138384,
+    "micro_virus_iro.json": 253,
+    "micro_virus_sakka.glb": 1358932,
+    "micro_virus_sakka_base.png": 1162067,
+    "micro_virus_sakka_iro.json": 253,
+    "micro_virus_sakka_zone.png": 35358,
+    "micro_virus_zone.png": 26994
+  },
+  "bytes": 5179205,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

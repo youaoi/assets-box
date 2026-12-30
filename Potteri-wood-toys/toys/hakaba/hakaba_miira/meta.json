@@ -1,0 +1,66 @@
+{
+  "name": "hakaba_miira",
+  "title": "ミイラ",
+  "tokucho": "両手を前へつき出し、包帯のすき間から青い顔がのぞく。頭のうしろで包帯がほどけている",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/hakaba_miira.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1375,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "hakaba_miira"
+  ],
+  "files": {
+    "hakaba_miira.glb": 1503412,
+    "hakaba_miira_base.png": 1025106,
+    "hakaba_miira_iro.json": 253,
+    "hakaba_miira_sakka.glb": 1409216,
+    "hakaba_miira_sakka_base.png": 1041508,
+    "hakaba_miira_sakka_iro.json": 253,
+    "hakaba_miira_sakka_zone.png": 29001,
+    "hakaba_miira_zone.png": 22602
+  },
+  "bytes": 5031351,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

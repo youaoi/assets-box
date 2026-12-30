@@ -1,0 +1,66 @@
+{
+  "name": "hakaba_karasu",
+  "title": "骨にとまるカラス",
+  "tokucho": "大きなくちばしと、大きさの違う左右の目、ぼさぼさの頭。とまり木は大きな骨",
+  "level": "顔3・体5",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/hakaba_karasu.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "bird_perch",
+  "bones": 22,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1363,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "hakaba_karasu"
+  ],
+  "files": {
+    "hakaba_karasu.glb": 1454732,
+    "hakaba_karasu_base.png": 1062962,
+    "hakaba_karasu_iro.json": 253,
+    "hakaba_karasu_sakka.glb": 1341276,
+    "hakaba_karasu_sakka_base.png": 1089611,
+    "hakaba_karasu_sakka_iro.json": 253,
+    "hakaba_karasu_sakka_zone.png": 35746,
+    "hakaba_karasu_zone.png": 34817
+  },
+  "bytes": 5019650,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "wall-moon-gate",
+  "title": "月の見える丸い門",
+  "kind": "wall-art",
+  "rooms": [
+    "lantern"
+  ],
+  "slot": "shell.wall",
+  "created": "2026-12-26",
+  "generator": {
+    "script": "source/lantern.py",
+    "args": "wall-moon-gate",
+    "sculta_shape": null,
+    "tool": "Blender 5.3.0（Sculta は使っていない）",
+    "base_code": {
+      "repo": "https://github.com/nayuengin/cc0-props",
+      "commit": "8ff008500de2a44dc28acbfc744adc57cdae3e16",
+      "files": [
+        "pipeline/craft_lib.py",
+        "pipeline/pbr_materials.py"
+      ],
+      "license": "CC0 1.0",
+      "vendored_at": "source/vendor/cc0-props"
+    },
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "triangles": 1520,
+  "images": {
+    "albedo": "1024x1024",
+    "ao-roughness-metallic": "256x256",
+    "emission": "512x512",
+    "normal": "256x256"
+  },
+  "parts": [
+    "wall-moon-gate"
+  ],
+  "files": {
+    "wall-moon-gate.glb": 504564,
+    "wall-moon-gate_albedo.png": 382463,
+    "wall-moon-gate_ao-roughness-metallic.png": 5921,
+    "wall-moon-gate_emission.png": 6890,
+    "wall-moon-gate_normal.png": 15004
+  },
+  "bytes": 914842,
+  "adoption_cards": [],
+  "app_status": "使用中",
+  "app_paths": [
+    "assets/props/wall-moon-gate.glb",
+    "assets/props/wall-moon-gate_albedo.png",
+    "assets/props/wall-moon-gate_ao-roughness-metallic.png",
+    "assets/props/wall-moon-gate_emission.png",
+    "assets/props/wall-moon-gate_normal.png"
+  ],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 20
+  },
+  "origin": "own"
+}

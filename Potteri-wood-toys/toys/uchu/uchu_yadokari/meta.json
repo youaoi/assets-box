@@ -1,0 +1,66 @@
+{
+  "name": "uchu_yadokari",
+  "title": "円盤ヤドカリ",
+  "tokucho": "円盤はろくろ挽き。空飛ぶ円盤を殻にする",
+  "level": "体3",
+  "kind": "toy",
+  "rooms": [],
+  "slot": "アバターのおもちゃ",
+  "created": "2026-12-29",
+  "generator": {
+    "script": "skills/potteri-wood-toys/examples/uchu_yadokari.py",
+    "args": "<出力先>",
+    "tool": "bpy 5.3.1（Python 3.13）",
+    "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
+  },
+  "rig": "stand",
+  "bones": 21,
+  "clips": [
+    "bow",
+    "breath",
+    "frustrated",
+    "fun",
+    "idea",
+    "joy",
+    "look",
+    "nod",
+    "root",
+    "shy",
+    "sorrow",
+    "stand",
+    "surprise",
+    "sway",
+    "wave",
+    "whew"
+  ],
+  "triangles": 1368,
+  "images": {
+    "glb": "1024x1024",
+    "base": "1024x1024",
+    "zone": "1024x1024",
+    "sakka_base": "1024x1024",
+    "sakka_zone": "1024x1024"
+  },
+  "parts": [
+    "uchu_yadokari"
+  ],
+  "files": {
+    "uchu_yadokari.glb": 1427924,
+    "uchu_yadokari_base.png": 1150334,
+    "uchu_yadokari_iro.json": 253,
+    "uchu_yadokari_sakka.glb": 1463244,
+    "uchu_yadokari_sakka_base.png": 1171138,
+    "uchu_yadokari_sakka_iro.json": 253,
+    "uchu_yadokari_sakka_zone.png": 39257,
+    "uchu_yadokari_zone.png": 32042
+  },
+  "bytes": 5284445,
+  "adoption_cards": [],
+  "app_status": "未採用（保管のみ）",
+  "app_paths": [],
+  "ledger": {
+    "doc": "本体の素材台帳",
+    "row": 0
+  },
+  "origin": "own"
+}
