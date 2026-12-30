@@ -13,7 +13,7 @@
     "base_code": null,
     "written_by": "AI（Claude）がスクリプトを書いた。形・画像はすべてスクリプトから出る"
   },
-  "triangles": 6170,
+  "triangles": 6454,
   "images": {
     "albedo": "512x512",
     "ao-roughness-metallic": "512x512"
@@ -28,11 +28,11 @@
   ],
   "files": {
     "action.json": 808,
-    "gacha-dome.glb": 293748,
-    "gacha-dome_albedo.png": 2132,
-    "gacha-dome_ao-roughness-metallic.png": 106162
+    "gacha-dome.glb": 314848,
+    "gacha-dome_albedo.png": 2506,
+    "gacha-dome_ao-roughness-metallic.png": 108569
   },
-  "bytes": 402850,
+  "bytes": 426731,
   "adoption_cards": [],
   "app_status": "未採用（保管のみ）",
   "app_paths": [

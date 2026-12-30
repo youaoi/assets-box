@@ -17,13 +17,13 @@ IRO = dict(aka="f0483e", daidai="ff8a2a", ki="ffbf1c", kimidori="86c83c", mido="
 SERIES = dict(shinobi=("aka", "ki"), mori=("kimidori", "daidai"), shinkai=("ao", "ki"), kyoryu_fantasy=("daidai", "mura"), kodai=("mizu", "ki"), punk=("ki", "aka"),
               mizube_mushi=("mido", "daidai"), poison=("mura", "kimidori"), junkfood=("aka", "ki"), uchu=("ao", "pin"), mijika=("daidai", "mido"), hakaba=("mura", "daidai"),
               norimono_omocha=("ki", "ao"), micro=("pin", "mizu"), yuenchi=("mido", "pin"), tori=("mizu", "ki"), savanna=("kimidori", "daidai"), yokai=("aka", "mizu"))
-ROUGH = dict(body=.28, acc=.24, white=.26, uchi=.55, oku=.55, gomu=.8, kuro=.6)
+ROUGH = dict(body=.28, acc=.24, **{"cap%d" % i: .24 for i in range(7)}, white=.26, uchi=.55, oku=.55, gomu=.8, kuro=.6)
 
 
 def palette(body, acc):
     b, a, w = hexc(IRO.get(body, body)), hexc(IRO.get(acc, acc)), hexc("f7f5ef")
     p = dict(body=b, acc=a, white=w, uchi=b * .35 + .65, oku=b * .40, gomu=hexc("3a3d44"), kuro=hexc("26282d"))
-    return {**p, **{"cap%d" % i: hexc(c) for i, c in enumerate(CAPS)}, **{"futa%d" % i: hexc(c) * .30 + .70 for i, c in enumerate(CAPS)}}
+    return {**p, **{"cap%d" % i: hexc(c) for i, c in enumerate(CAPS)}}
 
 
 # ---- 形。面の束（chart）= 点・向き・平らに広げた位置（m）・三角形・塗り分けの名前・絵の細かさ ----
@@ -246,8 +246,8 @@ def han(r, zone, seg=14, ring=3, sita=False):
     return c.move(R=rot(180, "x")) if sita else c
 
 
-def yama(naka, x, y, z, r, seed, top, seg=14):
-    """カプセルの山。1 個ずつ、いちばん低く置ける所へ落とす。naka(x, y, z) = 入ってよいか"""
+def yama(naka, x, y, z, r, seed, top, seg=14, ring=3):
+    """カプセルの山。1 個ずつ、いちばん低く置ける所へ落とす。naka(x, y, z) = 入ってよいか。姿は gacha-capsule と同じ（白いふた・色の器・器のふち）で、r も出てくるカプセルとそろえる"""
     g, C, o = np.random.default_rng(seed), np.zeros((0, 3)), []
     X = np.stack(np.meshgrid(np.linspace(x[0] + r, x[1] - r, 40), np.linspace(z[0] + r, z[1] - r, 24)), -1).reshape(-1, 2)
     ys = np.linspace(y[0] + r, y[1], 50)
@@ -267,7 +267,11 @@ def yama(naka, x, y, z, r, seed, top, seg=14):
         cand = [i for i in range(7) if i not in near] or list(range(7)); v = cand[int(g.integers(len(cand)))]
         C = np.vstack([C, p]); iro.append(v)
         R = rot(g.uniform(0, 360), "y") @ rot(g.uniform(-60, 60), "x") @ rot(g.uniform(-70, 70), "z")
-        o += [han(r, "futa%d" % v, seg).move(p, R), han(r, "cap%d" % v, seg, sita=True).move(p, R)]
+        o += [han(r, "white", seg, ring).move(p, R), han(r, "cap%d" % v, seg, ring, sita=True).move(p, R)]
+        w = o[-1]; w.p[-seg:] += (w.p[-seg:] - p) * .045        # 器のふち: 切り口の輪を少し張り出させて、ふたとの段を 1 周の帯でふさぐ
+        a = np.arange(seg + 1) * 2 * np.pi / seg; e = np.stack([np.cos(a), 0 * a, -np.sin(a)], 1)
+        o.append(Chart(np.concatenate([e * r * .97, e * r * 1.045]), np.tile([0, 1.0, 0], (2 * seg + 2, 1)), np.concatenate([np.stack([a * r, 0 * a + h], 1) for h in (r * .08, 0)]),
+                       [t for j in range(seg) for t in ((j, j + seg + 1, j + seg + 2), (j, j + seg + 2, j + 1))], "cap%d" % v, .6).move(p, R))
     return o, len(C)
 
 
@@ -289,7 +293,7 @@ def tsunagu(q):
     return np.array(q)
 
 
-def ugoki(x, yuka, tenjo, f, w=.0, yoko_kara=False):
+def ugoki(x, yuka, tenjo, f, w=.0, yoko_kara=False, CR=CR):
     """turn = つまみが 3 回引っかかりながら右へ半回転し、窓のカプセルがはねる。roll = カプセルが奥の上から落ち（yoko_kara なら、口の左の壁の向こうから転がり込み、右の壁に当たって）、受け皿で揺れて止まる。w = 口の幅"""
     e = lambda u: u * u * (3 - 2 * u)
     K = [(0, 0), (.10, 8), (.27, -64), (.33, -58), (.51, -124), (.57, -118), (.76, -190), (.85, -176), (.93, -181.5), (1.0, -180)]; t = np.arange(FPS + 1) / FPS
@@ -300,17 +304,17 @@ def ugoki(x, yuka, tenjo, f, w=.0, yoko_kara=False):
     # roll: 細かい刻みで落下・はね返り・転がりを解いてから、30 コマ/秒に間引く
     n, dt, y0 = 8, 1 / FPS / 8, yuka + CR; goal, hit, yure = np.array([x, y0, f - .002]), [], False
     if yoko_kara: p, v, migi = np.array([x - w / 2 - CR * 1.15, y0 + .016, f - .092]), np.array([.40, 0, .0]), x + w / 2 - CR * 1.03
-    else: p, v, migi = np.array([x + .020, tenjo + CR * 1.12, f - .108]), np.array([-.05, 0, .10]), 9.0
-    P, kabe = [p.copy()], False
+    else: p, v, migi = np.array([x + .020, tenjo + CR * 1.12, f - .15 + CR * 1.17]), np.array([-.05, 0, .10]), 9.0
+    P, hane = [p.copy()], .42 if yoko_kara else min(.42, math.sqrt(max(tenjo - yuka - 2.09 * CR, .002) / (p[1] - y0)))      # はね返りは、口の天井に当たらない高さまで
     for i in range(int((1.7 if yoko_kara else 1.4) * FPS) * n):
         if not yoko_kara or p[0] > x - w / 2 + .012: v[1] -= (3.2 if yoko_kara else 5.2) * dt     # 横からは、口に入った所で小さな段を降りる
         yuka_ = p[1] <= y0 + 1e-6 and v[1] <= 0
         if yuka_:
             if v[1] < -.12:
-                hit.append(round((i + 1) * dt, 2)); v[1] *= -.42
+                hit.append(round((i + 1) * dt, 2)); v[1] *= -hane
                 if len(hit) == 1 and not yoko_kara: v[2] = max(v[2], .34)
             else: v[1] = 0; p[1] = y0
-        if p[0] > migi and v[0] > 0: hit.append(round((i + 1) * dt, 2)); v[0] *= -.38; v[2] = .20; kabe = True      # 右の壁に当たり、手前へ向きを変える
+        if p[0] > migi and v[0] > 0: hit.append(round((i + 1) * dt, 2)); v[0] *= -.38; v[2] = .20      # 右の壁に当たり、手前へ向きを変える
         yure = yure or p[2] > f - (.075 if yoko_kara else .05)
         if yure: v[[0, 2]] += ((60 if yoko_kara else 130) * (goal - p)[[0, 2]] - (7.5 if yoko_kara else 9.5) * v[[0, 2]]) * dt      # 受け皿のくぼみに引かれて、行きすぎて戻る
         p = p + v * dt; p[1] = max(p[1], y0); P.append(p.copy())
@@ -337,7 +341,7 @@ def gacha_block():
     f = D / 2; cx, cy = -W / 2 + .042 + S / 2, H / 2; x = W / 2 - .118
     m, h1 = mado(x, .404, .170, .180, .048, f, .125, "uchi"); t, h2 = toriguchi(x, .094, .164, .100, f)
     b = hako(W, H, D, .042, .020, 0, [h1, h2]) + daishi_waku(cx, cy, S, f, .018, .024) + m + t + sara(x, .232, .058, f)
-    y, n = yama(None, (x - .085, x + .085), (.314, .5), (f - .125, f - .004), .0315, 12, .500)
+    y, n = yama(None, (x - .085, x + .085), (.314, .5), (f - .125, f - .004), CR, 84, .500)
     lid = [c.move((0, H, 0), UP) for c in obi(kaku(W - .09, D - .09, .035, 4), [(0, 0)] + fuchi(0, .016, .007), "white", n1=(0, 1), futa=True, wt=.6, futa_wt=.3)]
     return dict(name="gacha-block", color=("ao", "ki"), top=H, body=b, knob=(tsumami(.058), (x, .232, f)), caps=y, daishi=daishi_men(cx, cy, S, f + .0045), base=ashi((-.29, .29), (-.13, .13)), lid=lid,
                 glass=(x, .404, .170, .180, .048, f + .001), ugoki=(x, .044, .144, f, .164, True), stack=H, mae=True, n=n)
@@ -349,15 +353,16 @@ def gacha_window():
     f = D / 2; cy = .449
     m, h1 = mado(0, .773, .440, .124, .052, f, .150, "uchi"); t, h2 = toriguchi(.135, .100, .180, .128, f)
     b = hako(W, H, D, .055, .026, 0, [h1, h2]) + daishi_waku(0, cy, S, f, .022, .026) + m + t + sara(-.135, .110, .072, f) + coin(-.010, .142, f)
-    y, n = yama(None, (-.216, .216), (.711, .83), (f - .150, f - .004), .036, 34, .838)
+    y, n = yama(None, (-.216, .216), (.711, .83), (f - .150, f - .004), CR, 100, .838)
     return dict(name="gacha-window", color=("aka", "ki"), top=H, body=b, knob=(tsumami(.072), (-.135, .110, f)), caps=y, daishi=daishi_men(0, cy, S, f + .0045), base=ashi((-.19, .19), (-.14, .14)), lid=[],
                 glass=(0, .773, .440, .124, .052, f + .001), ugoki=(.135, .036, .164, f), mae=True, n=n)
 
 
 def gacha_dome():
     """まるカプセル。台そのものが大きなカプセル"""
+    DR = .060                                                 # この台のカプセルの半径。gacha-capsule を DR / CR 倍で使う
     R, n, dz, ym, yt, S = .330, 3.4, .84, .590, .965, .424
-    a = np.arange(56) * 2 * np.pi / 56
+    a = np.arange(52) * 2 * np.pi / 52
     sg = lambda v, k: np.sign(v) * np.abs(v) ** k
     X, Z = sg(np.cos(a), 2 / n), sg(np.sin(a), 2 / n) * dz
     N = nrm(np.stack([sg(X, n - 1), sg(Z / dz, n - 1) / dz], 1))
@@ -386,20 +391,20 @@ def gacha_dome():
     for c in b[:2]:                                           # 取り出し口の奥にあたる面を抜く（前の板でかくれる所だけ）
         q = c.p[c.f]
         c.cut(~((q[..., 2].min(1) > 0) & (q[..., 0].max(1) > .001) & (q[..., 0].min(1) < .215) & (q[..., 1].min(1) > .09) & (q[..., 1].max(1) < .26)))
-    b += lath([(1.0, ym - .020), (1.036, ym - .020), (1.046, ym - .012), (1.046, ym + .012), (1.036, ym + .020), (.985, ym + .020), (.965, ym + .010)], "white", .8, crease=62, futa=True)
-    m, h2 = toriguchi(.113, .179, .176, .126, zp)
+    b += lath([(1.0, ym - .020), (1.044, ym - .014), (1.044, ym + .012), (1.034, ym + .020)], "white", .8, crease=62, futa=True)
+    m, h2 = toriguchi(.113, .181, .182, .140, zp)
     P = kaku(.470, .300, .050, 6); c0 = (0, .220)
     b += obi(P, [(0, zp - .075)] + fuchi(0, zp, .012), "body", c0, n1=(0, 1), split=2) + [ita(rin(P, -.012) + np.array(c0), zp, "body", 1.2, [h2])] + m
     b += sara(-.118, .186, .072, zp) + daishi_waku(0, cy, S, zp + .010, .022, .028, oku=.10)
     b.append(ita(rin(kaku(S + .044, S + .044, .028, 5), 0) + np.array([0, cy]), zp - .091, "white", .3, back=True))
-    dome = lath([(.985, ym + .010), (.985, ym + .11)] + [(.985 * math.cos(q) ** .62, ym + .11 + (yt - ym - .11) * math.sin(q)) for q in np.radians([14, 29, 44, 58, 71, 83])] + [(.13, yt)], "white", .4, n1=(0, 1), futa=True)
+    dome = lath([(.985, ym + .018), (.985, ym + .11)] + [(.985 * math.cos(q) ** .62, ym + .11 + (yt - ym - .11) * math.sin(q)) for q in np.radians([15, 31, 47, 62, 77])] + [(.13, yt)], "white", .4, n1=(0, 1), futa=True)
 
     def naka(x, y, z):
-        q = np.clip((y - ym - .11) / (yt - ym - .11), 0, 1); k = R * .985 * np.maximum(1 - q ** 2, 0) ** .31 - .078
+        q = np.clip((y - ym - .11) / (yt - ym - .11), 0, 1); k = R * .985 * np.maximum(1 - q ** 2, 0) ** .31 - DR - .008
         return (np.abs(x) ** n + np.abs(z / dz) ** n) < np.maximum(k, 0) ** n
-    y, cnt = yama(naka, (-R, R), (ym + .010, yt), (-f, f - .062), .070, 5, ym + .310, seg=12)
+    y, cnt = yama(naka, (-R, R), (ym + .020, yt), (-f, f - .088), DR, 30,  ym + .290, seg=12)
     return dict(name="gacha-dome", color=("pin", "mura"), top=yt, body=b, knob=(tsumami(.072), (-.118, .186, zp)), caps=y, daishi=daishi_men(0, cy, S, zp + .0145), base=ashi((-.17, .17), (-.13, .13)), lid=[],
-                dome=dome, ugoki=(.113, .116, .242, zp), mae=False, n=cnt)
+                dome=dome, ugoki=(.113, .111, .251, zp, 0, False, DR), bai=DR / CR, mae=False, n=cnt)
 
 
 def gacha_capsule(r=.036):
@@ -512,7 +517,7 @@ def kaku_glb(path, name, parts, marks, imgs, anims=()):
         acc.append({"bufferView": put(q.tobytes(), 34963), "componentType": 5123, "count": q.size, "type": "SCALAR"})
         meshes.append({"name": n, "primitives": [{"attributes": at, "indices": len(acc) - 1, "material": 0}]})
         nodes.append({"name": n, "mesh": len(meshes) - 1, "translation": [round(float(x), 6) for x in t]})
-    for n, t in marks.items(): nodes.append({"name": n, "translation": [round(float(x), 6) for x in t]})
+    for n, (t, k) in marks.items(): nodes.append({"name": n, "translation": [round(float(x), 6) for x in t], **({"scale": [k] * 3} if k != 1 else {})})
     an, no = [], {n["name"]: i for i, n in enumerate(nodes)}
 
     def num(a, ty):
@@ -552,12 +557,13 @@ def tsukuru(d, out, px=512):
         for c in Y:
             q = c.p[c.f]; g = q.mean(1); n = nrm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])); pts = np.concatenate([g, *(g * .3 + q[:, i] * .7 for i in range(3))])
             v = kage(np.concatenate([tri(B), tri(Y)]), pts, np.tile(n, (4, 1)), 96, 2.0).reshape(4, -1).max(0)
-            c.cut((v > (.004 if d["mae"] else .05)) & ((n[:, 2] > -.25) if d["mae"] else True))
+            c.cut((v > (.004 if d["mae"] else .13)) & ((n[:, 2] > -.25) if d["mae"] else True))
         Y = d["caps"] = [c for c in Y if len(c.f)]
         up = lambda t: np.concatenate([t + np.tile([0, s * d["stack"], 0], 3) for s in (-1, 1)]) if d.get("stack") else np.concatenate([yuka, tri([c.move((0, -FEET, 0)) for c in A])])
         me = np.concatenate([tri(B), tri(kw), tri(Y)])
         oB = np.concatenate([me, up(tri(B))])                 # 積む台は、上下の台がある形で陰を焼く（つなぎ目が自然に沈む）
-        sets = [("Body", B, (0, FEET, 0), oB), ("Knob", K, (kt[0], kt[1] + FEET, kt[2]), None), ("Capsules", Y, (0, FEET, 0), oB), ("Base", A, (0, 0, 0), None)]
+        kara = np.concatenate([tri(B), tri(kw), up(tri(B))])   # 本体の陰は、カプセルが無い姿で焼く。売り切れで Capsules を隠しても、跡が残らない
+        sets = [("Body", B, (0, FEET, 0), kara), ("Knob", K, (kt[0], kt[1] + FEET, kt[2]), None), ("Capsules", Y, (0, FEET, 0), oB), ("Base", A, (0, 0, 0), None)]
         if Li: sets.append(("Lid", Li, (0, FEET, 0), np.concatenate([tri(Li), tri(B)])))
         if "dome" in d: sets.append(("Dome", d["dome"], (0, FEET, 0), tri(d["dome"])))
         pt = [(n, cs, t) for n, cs, t, _ in sets]
@@ -578,7 +584,7 @@ def tsukuru(d, out, px=512):
         x, y, w, h, r, z = d["glass"]; g = ita(rin(kaku(w, h, r, 5), 0), 0, "white"); white = np.argwhere(zi == names.index("white"))[0][::-1] + 4
         parts.append(("Glass", dict(p=g.p, n=g.n, uv=np.tile((white + .5) / px, (len(g.p), 1)), f=g.f), (x, y + FEET, z)))
     anims, marks, hit = ugoki(*d["ugoki"]) if "ugoki" in d else ((), {}, [])
-    marks = {n: np.array(t) + (0, FEET, 0) for n, t in marks.items()}
+    marks = {n: (np.array(t) + (0, FEET, 0), d.get("bai", 1.0)) for n, t in marks.items()}
     path = os.path.join(out, name + ".glb"); kaku_glb(path, name, parts, marks, imgs, anims)
     print(name, "三角形", sum(len(m["f"]) for _, m, _ in parts), {n: len(m["f"]) for n, m, _ in parts}, "点", sum(len(m["p"]) for _, m, _ in parts), "1mあたり%.0fpx" % k, "カプセル", d.get("n", 1), "%.0fKB" % (os.path.getsize(path) / 1024), *(["床に当たる時刻", hit] if hit else []))
     if name == "gacha-block":

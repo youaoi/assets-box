@@ -1,7 +1,7 @@
 {
- "source": "f0b4ea535a75032d420388af5046b354c3543bae64bf234e9d591f7d1edc5b32",
+ "source": "1ac67be42501e2f3251a3f1a56ca1a05d7191130e8eb9d805dd0099bb69d9bb0",
  "form": "pbr",
- "triangles": 3505,
+ "triangles": 3403,
  "texture": "512x512",
  "parts": [
   {
@@ -18,7 +18,7 @@
   10
  ],
  "ground": true,
- "tone": "778dad",
+ "tone": "778cad",
  "skins": [
   "",
   "gacha-block-hakaba",
