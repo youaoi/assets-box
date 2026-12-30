@@ -51,6 +51,9 @@ h2 { font-size: 21px; margin-bottom: 14px; }
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--w), (100% - (var(--n) - 1) * var(--g)) / var(--n) - .3px), 1fr)); gap: var(--gy) var(--g); }
 .card a { display: block; color: inherit; text-decoration: none; }
 .card img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--paper); border-radius: var(--r); }
+.card a { position: relative; }
+.act { position: absolute; top: 8px; left: 8px; display: grid; place-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--panel); color: var(--on); }
+.act svg { display: block; }
 .card span { display: block; font-weight: 700; font-size: 15px; line-height: 1.45; padding: 8px 4px 0; }
 @media (hover: hover) { .card a:hover img { outline: 3px solid var(--on); outline-offset: 0; } .card a:hover span { color: var(--on); } }
 footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var(--line); color: var(--soft); font-size: 14px; }
@@ -81,6 +84,8 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 [data-n="4"] .card span { font-size: 13px; padding-top: 6px; }
 [data-n="5"] .card span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* 絵だけ。名前は読み上げ用に残す */
 [data-n="5"] .card { position: relative; }
+[data-n="4"] .act, [data-n="5"] .act { top: 4px; left: 4px; width: 22px; height: 22px; }
+[data-n="4"] .act svg, [data-n="5"] .act svg { width: 16px; height: 16px; }
 [data-n="4"] .card img, [data-n="5"] .card img { border-radius: var(--r-s); }
 
 /* 素材 1 点のページ */
@@ -102,9 +107,10 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .play:empty { display: none; }
 .cap { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 14px; pointer-events: none; padding: 0 12px; }
 .zoom { position: absolute; top: 12px; right: 12px; display: grid; gap: 6px; }
-.turn { position: absolute; right: 12px; bottom: 12px; min-height: 52px; padding: 4px 22px; font-size: 18px; font-weight: 800; background: var(--on); border-color: var(--on); color: var(--on-ink); }
-.turn[aria-disabled=true] { opacity: .55; cursor: default; }
-.gacha .cap { right: 128px; bottom: 24px; padding: 0 0 0 16px; text-align: left; }
+.actbar { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; }
+.actbar button { min-height: 52px; padding: 4px 22px; font-size: 18px; font-weight: 800; background: var(--on); border-color: var(--on); color: var(--on-ink); }
+.actbar button[aria-disabled=true] { opacity: .5; cursor: default; }
+.acts .cap { right: 136px; bottom: 24px; padding: 0 0 0 16px; text-align: left; }
 .zoom button { width: 48px; padding: 0; font-size: 15px; }
 .panel { padding-bottom: 24px; max-width: 620px; }
 .panel section { padding-top: 24px; }
@@ -185,7 +191,7 @@ summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
   .sheet { position: static; padding: 0 16px; }
   .sheet img { border-radius: 14px; }
   .stage { top: 0; height: 46vh; min-height: 280px; border-radius: 0; z-index: 1; }
-  .stage.gacha { height: 52vh; }
+  .stage.acts { height: 52vh; }
   .poster { padding: 0; }
   .panel { padding: 18px 16px 8px; max-width: none; }
   .cap { bottom: 6px; font-size: 13px; }
