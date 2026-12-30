@@ -265,7 +265,7 @@ def _spin_centers(t, joints, bind, kind):
     return J
 
 def build_rigged(t, out, joints, bind, max_tris=1400, kind='stand', hard=False, **amp):
-    """bind: {部品の番号: 骨の名前 または 'spine'（細めの胴。高さで胴の骨に分ける）または 'round'（リンゴのような太い丸1つ）}。
+    """bind: {部品の番号: 骨の名前 または 'spine'（細めの胴。高さで胴の骨に分ける）または 'round'（リンゴのような太い丸1つ。'round:番号' は、その番号の部品と同じ曲がり方）}。
     kind（骨タイプ）: 'stand' 立つ / 'round' 置物 / 'quad' 4足 / 'car' 車 / 'fish' 魚 / 'bird_fly' 飛ぶ鳥 / 'bird_perch' とまる鳥 / 'plane' 飛行機 / 'jelly' クラゲ / 'top' コマ。
     hard=True でつぶれない、かたい動き。amp: arm, armf, head, body, leg（動きの大きさ。motions.drive を参照）、kubi（標準の立ち姿で首をかしげる角度。0 でまっすぐ）
     対の部品は 'Left…' と書くと、もう片方が 'Right…' になる。書かない部品は 'Head'"""
@@ -287,7 +287,7 @@ def build_rigged(t, out, joints, bind, max_tris=1400, kind='stand', hard=False, 
         for v in o.data.vertices:
             z = v.co.z+lift
             if b == 'spine': W = spine_weights(z, zs[:-1], names[:-1])
-            elif b == 'round': u = _smooth(z/top[host.get(i, i)]); W = {'Hips': 1-u, 'UpperChest': u}     # 太い塊は 2 本でゆるく。細かく分けると腹にしわが寄る
+            elif b.startswith('round'): u = _smooth(z/top[int(b[6:]) if b[6:] else host.get(i, i)]); W = {'Hips': 1-u, 'UpperChest': u}     # 太い塊は 2 本でゆるく。細かく分けると腹にしわが寄る
             else: W = {b: 1.}
             for n, w in W.items():
                 if w > 1e-3: (o.vertex_groups.get(n) or o.vertex_groups.new(name=n)).add([v.index], w, 'REPLACE')

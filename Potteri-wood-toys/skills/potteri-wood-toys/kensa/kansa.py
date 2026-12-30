@@ -233,6 +233,41 @@ def limbs(b):
     return list(out.values())
 
 
+def clash(b):
+    """動きの中での、部品どうしのずれ。(胴に付けた部品が浮く量, 部品, 動き, 秒), (頭がほかの部品へ新しくめり込む深さ, 頭の部品, 相手, 動き, 秒)
+    浮く量: 立ち姿で胴に埋まっていた点が、どれだけ外へ出るか。腕・足・頭・尾の付け根は、曲がるのがふつうなので見ない。
+    めり込み: 立ち姿で触れていない部品だけを見る。胴・腕・目は見ない。"""
+    from kage_naoshi import signed
+    P, jt, parts = b.pose("stand")[0], b.skin["joints"], [k for k in range(b.nc) if k not in b.eyes]
+    name = {k: b.j["nodes"][jt[np.bincount(b.J[b.vc == k].ravel(), weights=b.w[b.vc == k].ravel(), minlength=len(jt)).argmax()]]["name"] for k in parts}
+    V, F = {k: np.where(b.vc == k)[0] for k in parts}, {k: b.F[b.fc == k] for k in parts}
+    body = [k for k in parts if name[k] in ("Hips", "Spine", "Chest", "UpperChest")]
+    head = [k for k in parts if name[k] in ("Head", "Neck")]
+    size = {k: np.prod(np.ptp(P[V[k]], 0)) for k in parts}
+    trunk = max(body, key=size.get) if body else None
+    hold = {}
+    for i in body:
+        for j in body:
+            if i != j and size[i] <= size[j]:
+                d = signed(P[V[i]], P[F[j]])
+                if (d < 0).sum() >= 3:
+                    hold.setdefault(i, []).append((V[i][d < 0], F[j]))
+    deep = lambda Q, i, j: (lambda v: -signed(Q[v], Q[F[j]]).min() if len(v) else 0)(V[i][((Q[V[i]] > Q[F[j]].min((0, 1))) & (Q[V[i]] < Q[F[j]].max((0, 1)))).all(1)])  # noqa: E731
+    near = lambda Q, i, j: max(deep(Q, i, j), deep(Q, j, i), 0)  # noqa: E731
+    pairs = [(h, o) for h in head for o in body if o != trunk and near(P, h, o) == 0 and size[o] < size[h]]
+    loose, dig = (0.,), (0.,)
+    for n in b.clips:
+        if n == "stand":
+            continue
+        for t in np.arange(.1, b.length(n), .1):
+            Q = b.pose(n, t)[0]
+            for i, e in hold.items():
+                loose = max(loose, (round(min(float(signed(Q[v], Q[f]).max()) for v, f in e), 3), i, n, round(float(t), 1)))
+            for h, o in pairs:
+                dig = max(dig, (round(float(near(Q, h, o)), 3), h, o, n, round(float(t), 1)))
+    return loose, dig
+
+
 def overlap(b, S_):
     """絵の上で、2 つの面が同じ画素を使っている数。"""
     own, n = np.zeros((S_ + 2, S_ + 2), bool), 0
@@ -383,7 +418,7 @@ def audit(step, root, i, toys, out, everything):
         put("大きさ（幅×高さ×奥行き）", "×".join(f"{x:.2f}" for x in s), "合格" if .8 <= max(s) <= 1.6 else "見る", "いちばん長い辺を 1.0 前後に")
         put("奥行き÷幅", round(float(s[2] / s[0]), 2), "合格" if s[2] / s[0] >= .55 else "見る", "薄く見えないか、一覧の横の絵で確かめる")
         h = holes(b, P, ring)
-        put("面の裏が見える画素", h[0], "合格" if h[0] <= 25 else "見る", f"横{h[1]}° 上{h[2]}° 部品{h[3]}" if h[0] else "", h[1:3])
+        put("面の裏が見える画素", h[0], "合格" if h[0] <= 25 else "見る" if h[0] <= 100 else "直す", f"横{h[1]}° 上{h[2]}° 部品{h[3]}" if h[0] else "", h[1:3])
         lone = [k for k, x in zip(range(b.nc), gaps(b, b.P0, [np.arange(b.nc) == k for k in range(b.nc)])) if x > .004]
         put("どこにも付いていない部品", len(lone), "直す" if lone else "合格", f"部品 {lone}" if lone else "", (38, 8))
         ev = eyes_seen(b, P)
@@ -440,9 +475,13 @@ def audit(step, root, i, toys, out, everything):
         w = max(max(away), (0,)) if away else (0,)
         num["離れ"] = sorted(away, reverse=True)[:5]
         put("動いたときに体から離れる量", w[0], "合格" if w[0] <= .023 else "見る", " ".join(map(str, w[1:])), (30, 10, w[2], w[3]) if len(w) > 1 else None)
+        lo, dg = clash(b)
+        put("胴に付けた部品が、動くと浮く量", lo[0], "合格" if lo[0] <= .036 else "見る" if lo[0] <= .1 else "直す", " ".join(map(str, lo[1:])), (30, 10, *lo[2:]) if len(lo) > 1 else None)
+        put("動くと、頭がほかの部品へめり込む深さ", dg[0], "合格" if dg[0] <= .056 else "見る" if dg[0] <= .15 else "直す", " ".join(map(str, dg[1:])), (30, 10, *dg[3:]) if len(dg) > 1 else None)
+        num["浮き・めり込み"] = [lo, dg]
         e = min(eye.values()) if eye else (1,)
         put("動いている間に目が見える割合", e[0] if eye else "目なし", "合格" if e[0] >= .9 else "見る", " ".join(map(str, e[1:])), (0, 8, *e[1:]))
-        put("動いたとき、面の裏が見える画素", hole[0], "合格" if hole[0] <= 25 else "見る", " ".join(map(str, hole[1:])), hole[1:3] + hole[4:])
+        put("動いたとき、面の裏が見える画素", hole[0], "合格" if hole[0] <= 25 else "見る" if hole[0] <= 100 else "直す", " ".join(map(str, hole[1:])), hole[1:3] + hole[4:])
         put("床より下に出る量", round(float(-lift), 3), "合格" if lift > -.01 else "見る")
         st = dark(b, base, zone, P, [(y, e) for e in (10, 50) for y in range(0, 360, 60)], med)
         put("濃く焼けた影（立ち姿）", st[0], "合格" if st[0] < 50 else "見る", " ".join(map(str, st[1:])), st[1:])
@@ -474,9 +513,9 @@ def audit(step, root, i, toys, out, everything):
     if step == "sakka":
         row[1:1] = [("通常版", picture(a, a.tex, P, N, 38, 8))]
     if step == "tsujo":
-        for n, y, e in (("bow", 200, 20), ("surprise", 30, 10)):
+        for n, y, e in (("bow", 30, 10), ("surprise", 205, 18)):
             t = peak(b, n)
-            row.append((n, picture(b, tex, *b.pose(n, t), y, e)))
+            row.append(({"bow": "お辞儀", "surprise": "驚く・後ろ"}[n], picture(b, tex, *b.pose(n, t), y, e)))
     row += [(w[0][:12], picture(b, tex, *(b.pose(*w[3:5]) if len(w) > 3 else (P, N)), w[1], w[2])) for w in windows[:2]]      # 怪しい所
     if windows and everything:
         board([[(w[0][:14], picture(b, tex, *(b.pose(*w[3:5]) if len(w) > 3 else (P, N)), w[1], w[2], 340)) for w in windows[x:x + 3]] for x in range(0, len(windows), 3)], f"{out}/{i}_{step}_mado.png", 340)
@@ -490,6 +529,33 @@ def audit(step, root, i, toys, out, everything):
     num["ファイル"] = {f: sha(f"{d}/{f}") for f in sorted(os.listdir(d)) if f in [i + e for e in (".glb", "_base.png", "_zone.png", "_iro.json")]}
     json.dump(num, open(f"{out}/{i}_{step}_kansa.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float)
     return res, row
+
+
+def koma(row, d, out, step, size=200):
+    """1 体ぶんの横長の絵を残す。分けて作っても、あとで全員を 1 枚に並べられる"""
+    os.makedirs(f"{out}/koma", exist_ok=True)
+    row = [(cap.replace(d["id"], "").strip(), c) for cap, c in row]
+    board([row[:6 if step == "tsujo" else 7]], f"{out}/koma/{d['id']}_{step}.png", size)
+    with open(f"{out}/koma/{d['id']}.txt", "w", encoding="utf-8") as f:
+        f.write(d.get("title", d["id"]))
+
+
+def zenin(ids, out, step):
+    """残した絵を、名前を付けて 1 枚に並べる（6 体より多ければ 2 列）"""
+    P = [(n, f"{out}/koma/{i}") for n, i in enumerate(ids, 1) if os.path.exists(f"{out}/koma/{i}_{step}.png")]
+    ims = [Image.open(f"{p}_{step}.png") for _, p in P]
+    if not ims:
+        return 0
+    cols, w, h = 2 if len(ims) > 6 else 1, max(x.width for x in ims) + 16, ims[0].height + 34
+    im = Image.new("RGB", (w * cols, -(-len(ims) // cols) * h), S.BG)
+    dr = ImageDraw.Draw(im)
+    for q, ((n, p), x) in enumerate(zip(P, ims)):
+        at = (q % cols * w, q // cols * h)
+        dr.text((at[0] + 10, at[1] + 4), f"{n}. " + open(p + ".txt", encoding="utf-8").read(), S.INK, S.font(22))
+        im.paste(x, (at[0], at[1] + 32))
+        dr.line((at[0], at[1] + h - 1, at[0] + w, at[1] + h - 1), (205, 196, 185), 2)
+    im.save(f"{out}/ichiran_{step}.png")
+    return len(ims)
 
 
 def hitotsu(x):

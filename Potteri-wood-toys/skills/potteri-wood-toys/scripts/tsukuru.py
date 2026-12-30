@@ -9,7 +9,7 @@ KATA = {'stand': dict(ashi=[.115, .145, .088], te=[.075, .082, .138]), 'quad': d
 IRO = 'natural red orange deeporange yellow green darkgreen pink ink brown darkbrown rust blue sky slate teal purple plum'.split(); KATACHI = 'ball box maru happa sankaku ita bou rokuro'.split()
 MAE = {'ue': (0, 1, 2, 1), 'mae': (0, 2, 1, -1), 'ushiro': (0, 2, 1, 1), 'yoko': (1, 2, 0, 1), 'shita': (0, 1, 2, -1)}      # 面: (1つ目の軸, 2つ目の軸, 外へ向く軸, 向き)
 
-def roku(v): a, b = zip(*v['rokuro']); return [max(a), max(a), (max(b)-min(b))/2]      # ろくろ挽きの {大きさ}
+def roku(v): a, b = zip(*v['rokuro']); r, h = max(a), (max(b)-min(b))/2; return {'x': [h, r, r], 'y': [r, h, r]}.get(v.get('neru'), [r, r, h])      # ろくろ挽きの {大きさ}
 def eyes(D):
     """目の一覧 [[x, z, 半径, 部品, 1つだけか]…]"""
     f = 'atama' if D.get('atama') else 'dou'; m = D.get('me', [.5, -.17, .031] if D.get('atama') or D['kata'] == 'fish' else []) or []
@@ -27,7 +27,7 @@ def oku(D):
         if h: put('atama', h, [0, -.03, z+d[2]+.6*h[2]])
     elif k == 'quad':
         put('dou', d, [0, .14, 1.86*a[2]+.5*d[2]]); y, z = S['dou']['at'][1:]
-        put('ashi', a, [.55*d[0], y-.58*d[1], a[2]-.006]); S['ato'] = dict(r=a, at=[.56*d[0], y+.5*d[1], a[2]-.006]); put('atama', h, [0, y-.83*d[1], z+.5*d[2]+.67*h[2]])
+        put('ashi', a, [.55*d[0], y-.58*d[1], a[2]-.006]); S['ato'] = dict(r=a, at=(D.get('ato') or {}).get('at', [.56*d[0], y+.5*d[1], a[2]-.006])); put('atama', h, [0, y-.83*d[1], z+.5*d[2]+.67*h[2]])
     elif k == 'car': put('dou', d, [0, 0, d[2]+a[0]*.75]); S['wa'] = dict(r=a, at=[d[0]-.01, .56*d[1], a[0]])
     else: put('dou', d, [0, 0, d[2]-(.005 if k == 'fish' else 0)])
     return S
@@ -63,12 +63,15 @@ def kiso(D):
         if len(x) < 5: w.append(f'部品 {x[0]} は [名前, 形, 大きさ, 色, 場所, {{…}}]'); continue
         c.append(x[3]); N.add(x[0])
         if x[1] not in KATACHI: w.append(f'形 {x[1]} はない')
+        if x[1] == 'ita':      # まん中から見て、輪郭が折れ返っていると、面が裏返る
+            q = x[2][0]; m = len(q); cx, cz = sum(p[0] for p in q)/m, sum(p[1] for p in q)/m; z = [(q[i][0]-cx)*(q[(i+1) % m][1]-cz)-(q[i][1]-cz)*(q[(i+1) % m][0]-cx) for i in range(m)]
+            if any(v*sum(z) < -1e-6 for v in z): w.append(f'板 {x[0]} の輪郭が折れ返っていて、面が裏返る（まん中から全部のふちが見える形に）')
         if x[4] and isinstance(x[4][0], str) and (x[4][0] not in N or x[4][1] not in MAE): w.append(f'部品 {x[0]} の場所 {x[4][:2]} はない')
     w += [f'色 {x} はない' for x in c if isinstance(x, str) and x[0] != '#' and x not in IRO]+[f'模様の部品 {m[0]} はない' for m in D.get('moyou', []) if m[0] not in N]
     S = oku(D); d = S['dou']['r']
     if 'atama' in S:
         h = S['atama']['r']
-        if h[0] < .98*d[0]: w.append(f'頭の幅÷胴の幅 {h[0]/d[0]:.2f}（1 以上に）')
+        if h[0] < .98*d[0] and not D.get('hiroi') and not (isinstance(D['dou'], dict) and 'rokuro' in D['dou']): w.append(f'頭の幅÷胴の幅 {h[0]/d[0]:.2f}（1 以上に。膜や着物のように、わざと胴を広くするなら "hiroi":1）')
         if h[1] < .8*h[0]: w.append(f'頭の奥行き÷幅 {h[1]/h[0]:.2f}（.84〜.99）')
     if d[1] < .55*d[0]: w.append(f'胴の奥行き÷幅 {d[1]/d[0]:.2f}（薄い）')
     w += [f'目の部品 {e[3]} はない' for e in eyes(D) if e[3] not in N]+[f'目 {e[:3]} が大きすぎるか小さすぎる（半径 .028〜.06）' for e in eyes(D) if not .028 <= e[2] <= .06]
@@ -103,8 +106,12 @@ def tsukuru(D, out):
         FN[name] = nuri(name, c); i = N[name] = t.add(bm, FN[name], at=tuple(at), wear=.15, **kw); order.append((name, i, c)); bind[i] = bone; return i
     v = lambda n, q, d: (D.get(n) or {}).get(q, d) if isinstance(D.get(n), dict) else d; own = lambda n, d: v(n, 'c', d)
     r = S['dou']['r']; at = S['dou']['at']; body = {'stand': 'spine', 'quad': 'Spine', 'fish': 'Hips', 'round': 'round', 'car': 'Spine'}[k]; L = {'stand': 5, 'quad': 5, 'car': 2}.get(k, 3); hako = v('dou', 'hako', k == 'car')
-    ro = lambda n: pottari(lathe([(max(a, .0), b-(min(q[1] for q in v(n, 'rokuro', 0))+max(q[1] for q in v(n, 'rokuro', 0)))/2) for a, b in v(n, 'rokuro', 0)], 20, 1), v(n, 'L', 0))
-    if v('dou', 'rokuro', 0): add('dou', ro('dou'), own('dou', main), at, body, grain=v('dou', 'g', 'x'))
+    def ro(n):
+        bm = ro_(n); q = v(n, 'neru', None)
+        for e in bm.verts if q else (): x, y, z = e.co; e.co = (z, y, -x) if q == 'x' else (x, z, -y)      # 横に寝かせる。模様と作家性の座標は、寝かせたあとの向き
+        return bm
+    ro_ = lambda n: pottari(lathe([(max(a, .0), b-(min(q[1] for q in v(n, 'rokuro', 0))+max(q[1] for q in v(n, 'rokuro', 0)))/2) for a, b in v(n, 'rokuro', 0)], 20, 1), v(n, 'L', 0))
+    if v('dou', 'rokuro', 0): add('dou', ro('dou'), own('dou', main), at, body, grain=v('dou', 'g', v('dou', 'neru', 'x')))
     elif hako: add('dou', pottari(rbox(2*r[0], 2*r[1], 2*r[2], .07, 4), v('dou', 'L', 2)), own('dou', main), at, body, grain='y')
     else: add('dou', ball(*r, v('dou', 'L', L), n=v('dou', 'n', 2.2 if k == 'round' else 2.1 if k == 'fish' else 2), k=8, seat=0 if k in ('stand', 'quad') and 'ashi' in S else .04, dimple=v('dou', 'kubomi', None)), own('dou', main), at, body, grain='y' if k in ('quad', 'fish') else 'x')
     if 'atama' in S: add('atama', ro('atama') if v('atama', 'rokuro', 0) else ball(*S['atama']['r'], v('atama', 'L', 3), n=v('atama', 'n', 2.2), k=8), own('atama', main), S['atama']['at'], 'Head', grain='x')
@@ -119,7 +126,8 @@ def tsukuru(D, out):
         if D.get('obire', 1): add('obire', plate([(a*q, b*q) for a, b in heart], .105, .028, n=2, seg=1), sub, (0, .82*r[1], at[2]+.02), 'Tail', rot=(0, -14, 90), grain='x')
         if D.get('sebire', 1): add('sebire', plate([(a*q, b*q) for a, b in ((-.15, -.02), (-.10, .10), (.02, .155), (.13, .12), (.165, .02), (.10, -.07), (-.10, -.08))], .10, .027, n=2, seg=1), sub, (0, .035, at[2]+.95*r[2]), 'Hips', rot=(0, 0, 90), grain='x')
         if D.get('munabire', 1): add('munabire', plate([(-.03, .05), (.08, .085), (.18, .05), (.205, -.03), (.14, -.09), (.03, -.075), (-.03, -.04)], .085, .024, n=2, seg=1), sub, (.86*r[0], -.03, at[2]-.085), 'LeftUpperArm', rot=(-58, 24, -14), mirror=True, grain='x')
-    PB = {'atama': 'Head', 'dou': 'Hips' if k == 'fish' else body, 'te': 'LeftUpperArm', 'ashi': bind.get(N.get('ashi')), 'ato': 'LeftUpperLeg', 'o': 'Tail', 'yuka': 'Root'}
+    mata = f"round:{N['dou']}" if k == 'round' else body      # 胴に付ける部品は、胴と同じ曲がり方をする
+    PB = {'atama': 'Head' if 'atama' in S else mata, 'dou': 'Hips' if k == 'fish' else mata, 'te': 'LeftUpperArm', 'ashi': bind.get(N.get('ashi')), 'ato': 'LeftUpperLeg', 'o': 'Tail', 'yuka': 'Root'}
     for name, kind, size, c, where, *o in D.get('add', []):
         o = o[0] if o else {}; g = o.get('g', 'x')
         if kind == 'ball': bm = ball(*size, o.get('L', 0), n=o.get('n', 2.2), k=4); dep = size
@@ -138,7 +146,7 @@ def tsukuru(D, out):
         elif where: host = min((q for q in S if q in ('dou', 'atama', 'te', 'ashi', 'ato')), key=lambda q: sum(((where[x]-S[q]['at'][x])/max(S[q]['r'][min(x, len(S[q]['r'])-1)], .05))**2 for x in range(3)))
         b = o.get('hone', host); b = PB.get(b, b) or 'Hips'; PB[name] = b
         if where: S[name] = dict(r=[max(abs(x), .02) for x in dep], at=where)      # あとの部品を、この上に置ける
-        add(name, bm, c, where or (0, 0, 0), 'Hips' if b == 'spine' else b, rot=tuple(o.get('rot', (0, 0, 0))), mirror=bool(o.get('pair')), grain=g, paint=c == 'ink')
+        add(name, bm, c, where or (0, 0, 0), b, rot=tuple(o.get('rot', (0, 0, 0))), mirror=bool(o.get('pair')), grain=g, paint=c == 'ink')
     for x, z, e, face, one in eyes(D):
         R, A = S[face]['r'], S[face]['at']; h = N[face]
         if k == 'fish' and face == 'dou': t.eye(h, 0, A[2]+(z+.18)*R[2], e, y=-.61*R[1], d=(1, -.6, .05))
@@ -197,7 +205,9 @@ def main():
             items, row = r; ng = [f'{n} {x}' for n, x, z, _ in items if z == '直す']; mi = [f'{n} {x}' for n, x, z, _ in items if z == '見る']
             print(('ボツ ' if ng else '残る ')+f"{d['id']} {d.get('title', '')}: 合格 {sum(q[2] == '合格' for q in items)}/{len(items)}"+(' ／ 落ちた: '+'、'.join(ng) if ng else '')+(' ／ 絵で見る: '+'、'.join(mi) if mi else '')); K[d['id']] = 'ボツ' if ng else step
             if not ng: ok.append((f, i, d)); rows.append(row)
-        if rows: p = os.path.join(a.out, f'ichiran_{step}.png'); kansa.board(rows, p, 170); print(f'開く絵は 1 枚: {p}')
+        for (_, _, d), row in zip(ok, rows): kansa.koma(row, d, a.out, step)
+        n = kansa.zenin([i for i in K if K[i] != 'ボツ'], a.out, step) if rows else 0
+        if n: print(f'開く絵は 1 枚: {a.out}/ichiran_{step}.png（{n} 体。同じ出力フォルダで前に作った体も並ぶ）')
         json.dump(K, open(st, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return ok
     if a.sakka: return run('sakka', [x for x in L if (K.get(x[2]['id']) in ('tsujo', 'sakka') if a.sakka == '*' else x[2]['id'] in a.sakka.split(','))])
     todo = []
