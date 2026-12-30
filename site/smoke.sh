@@ -10,7 +10,7 @@ for q in 'list ./' 'props ./?style=aboxx-props' 'toy items/bear/' 'prop items/za
 onload = () => setTimeout(() => {                     // はみ出しと、押しにくいボタンを数える
   const d = document.querySelector('iframe').contentDocument, over = d.documentElement.scrollWidth - 390;
   const small = [...d.querySelectorAll('button')].filter(b => b.offsetWidth && (b.offsetHeight < 44 || b.scrollWidth > b.offsetWidth + 1 || b.scrollHeight > b.offsetHeight + 1)).map(b => b.textContent.trim());
-  const shelf = d.querySelector('.shelf'), cols = shelf ? getComputedStyle(shelf).gridTemplateColumns.split(' ').length : 0;
+  const shelf = [...d.querySelectorAll('.shelf')].find(e => e.offsetWidth), cols = shelf ? getComputedStyle(shelf).gridTemplateColumns.split(' ').length : 0;
   const lost = [...d.querySelectorAll('.chips [aria-pressed=true]')].filter(b => b.offsetWidth && (b.getBoundingClientRect().left < 0 || b.getBoundingClientRect().right > 390)).length;   // 選んだのに画面の外にあるボタン
   document.body.dataset.sp = 'はみ出し' + over + 'px、狭いボタン' + small.length + '個' + small.slice(0, 5).join('/') + '、札' + cols + '列、見えない選択' + lost + '個';
 }, 3000);
@@ -52,9 +52,10 @@ try {
   const bad = [];
   for (const w of [500, 700, 800]) {
     const got = await document.fonts.load(`${w} 40px "M PLUS Rounded 1c"`, t.join('')); if (!got.length) throw new Error('全部の字のフォントが届かない');
-    for (const ch of t) { const [a, p] = draw('M PLUS Rounded 1c', w, ch), [b, q] = draw('Sub', w, ch); let ink = 0; for (let i = 3; i < p.length; i += 4) ink += Math.abs(p[i] - q[i]) > 64; if (Math.abs(a - b) > .1 || ink > 12) bad.push(ch + w + ':' + ink); }
+    for (const ch of t) { const [a, p] = draw('M PLUS Rounded 1c', w, ch), [b, q] = draw('Sub', w, ch); let ink = 0; for (let i = 3; i < p.length; i += 4) ink += Math.abs(p[i] - q[i]) > 64; if (Math.abs(a - b) > .1 || ink > 12) bad.push([ink, ch, w, a - b]); }
   }
-  say(faces.length === 3 && !bad.length ? `字の形よし（${t.length}種類）` : `字の形が違う ${bad.length}: ` + bad.slice(0, 20).join(' '));
+  say(faces.length === 3 && !bad.length ? `字の形よし（${t.length}種類）` : `字の形が違う ${bad.length}: ` + bad.sort((a, b) => b[0] - a[0]).slice(0, 20).map(b => b[1] + b[2] + ':' + b[0]).join(' ') + ' 幅が違う ' + bad.filter(b => Math.abs(b[3]) > .1).length);
+  for (const [, ch, w] of bad.slice(0, 16)) document.body.insertAdjacentHTML('beforeend', `<span style="display:inline-block;margin:6px;font:${w} 64px/1 'M PLUS Rounded 1c',monospace">${ch}<i style="font-family:Sub,monospace;font-style:normal;color:#0f766e">${ch}</i></span>`);
 } catch (e) { say('確かめられず ' + e.message); }
 </script>
 HTML
@@ -87,6 +88,7 @@ for n in list props toy prop; do
   echo "幅390の $n: $s"; case $s in *はみ出し0px、狭いボタン0個*見えない選択0個*) ;; *) exit 1 ;; esac
 done
 s=$(chrome --window-size=500,844 --dump-dom "$u/_sp_cols.html" | grep -o 'data-sp="[^"]*"' || true); echo "並ぶ数の切り替え: $s"; [ "$s" = 'data-sp="並ぶ数よし"' ]
+chrome --window-size=900,500 --screenshot="$shots/字の比べ.png" "$u/_sp_font.html"      # 黒が全部の字、緑が使う字だけ
 s=$(chrome --dump-dom "$u/_sp_font.html" | grep -o 'data-sp="[^"]*"' || true); echo "フォント: $s"; case $s in *違う*) exit 1 ;; esac      # Google に届かないときは知らせるだけ
 # 共有したときの絵と、使う字だけのフォント
 test -s "$site/assets/share.jpg"; grep -q 'fonts.googleapis.com[^"]*text=' "$site/index.html"; grep -q 'thumb_s.webp' "$site/index.html"
