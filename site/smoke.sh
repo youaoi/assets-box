@@ -41,6 +41,13 @@ for n in list props toy prop; do
   s=$(chrome --window-size=500,844 --dump-dom "$u/_sp_$n.html" | grep -o 'data-sp="[^"]*"' || true)
   echo "幅390の $n: $s"; case $s in *はみ出し0px、狭いボタン0個*見えない選択0個*) ;; *) exit 1 ;; esac
 done
+# ボツのカタログ（ボツがあるときだけ）
+if [ -f "$site/botsu/index.html" ]; then
+  chrome --window-size=1280,860 --screenshot="$shots/ボツの一覧_パソコン.png" "$u/botsu/"
+  b=$(ls -d "$site"/botsu/*/ | head -1); b=$(basename "$b")
+  chrome --window-size=1280,1000 --screenshot="$shots/ボツのページ_パソコン.png" "$u/botsu/$b/"
+  s=$(chrome --dump-dom "$u/botsu/$b/" | grep -o 'data-state="[a-z]*"' || true); echo "ボツ $b の 3D: $s"; [ "$s" = 'data-state="ready"' ]
+fi
 for id in bear cpu_robot zataku-table toy-tile-tray stained-lamp; do
   s=$(chrome --dump-dom "$u/items/$id/" | grep -o 'data-state="[a-z]*"' || true)
   echo "$id の 3D: $s"; [ "$s" = 'data-state="ready"' ]

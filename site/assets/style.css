@@ -109,6 +109,20 @@ summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
 .rest span { color: var(--soft); }
 .near { padding-block: 40px 0; }
 
+/* ボツのカタログ。採用した素材と見間違えないように、地を灰色にして、上に斜めのしま、札に印を付ける */
+.botsu { --ground: #dddcd8; --on: #9a3b2c; --line: #c4c2bc; border-top: 12px solid; border-image: repeating-linear-gradient(135deg, #9a3b2c 0 14px, #f1d7cf 14px 28px) 12; }
+.botsu .card a { position: relative; }
+.botsu .shelf .card a::before { content: "ボツ"; position: absolute; left: 8px; top: 8px; z-index: 1; }
+.botsu .shelf .card a::before, .stamp { background: var(--on); color: var(--on-ink); font-size: 13px; font-weight: 800; line-height: 1.5; padding: 1px 9px; border-radius: 7px; }
+.botsu .card img { filter: saturate(.75); }
+.why { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; line-height: 1.5; font-weight: 500; }
+.whybox { background: var(--panel); border-radius: var(--r); padding: 16px 18px !important; margin-top: 20px; }
+.whybox h2 small { margin-left: 10px; color: var(--soft); }
+.whybox dt { font-size: 13px; color: var(--soft); }
+.whybox dd { margin-bottom: 10px; }
+.whybox ul { list-style: disc; padding-left: 1.3em; font-size: 14px; }
+.whybox .link { margin-top: 10px; font-weight: 700; }
+
 @media (max-width: 820px) {
   .item { display: block; padding-inline: 0; }
   .stage { top: 0; height: 46vh; min-height: 280px; border-radius: 0; z-index: 1; }

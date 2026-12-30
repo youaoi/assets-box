@@ -17,10 +17,21 @@ def styles():
 
 
 def metas(style=None):
-    """(素材 dir の絶対パス, meta の dict) を、スタイル・素材名の順に返す。"""
+    """(素材 dir の絶対パス, meta の dict) を、スタイル・素材名の順に返す。ボツ（<スタイル>/botsu/）は入れない。"""
+    return sorted((t for st in ([style] if style else styles()) for t in _walk(os.path.join(ROOT, st), skip="botsu")), key=lambda t: os.path.relpath(t[0], ROOT))
+
+
+def botsu(style=None):
+    """ボツにした素材の (dir, meta)。tools/botsu.py が入れる。"""
+    return [t for st in ([style] if style else styles()) for t in _walk(os.path.join(ROOT, st, "botsu"))]
+
+
+def _walk(top, skip=None):
     out = []
-    for st in ([style] if style else styles()):
-        for dp, _dn, fn in os.walk(os.path.join(ROOT, st)):
+    if os.path.isdir(top):
+        for dp, dn, fn in os.walk(top):
+            if dp == top:
+                dn[:] = [d for d in dn if d != skip]
             if "meta.json" in fn:
                 with open(os.path.join(dp, "meta.json"), encoding="utf-8") as f:
                     out.append((dp, json.load(f)))

@@ -18,7 +18,7 @@ from urllib.parse import quote
 
 SITE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [SITE, os.path.join(os.path.dirname(SITE), "tools")]
-from _common import ROOT, metas, styles  # noqa: E402
+from _common import ROOT, botsu, metas, styles  # noqa: E402
 
 VERSIONS = [("_sakka", "作家性版"), ("", "通常版")]     # 先頭が既定（ゲームで使う方）
 SKILL_REF = os.path.join(ROOT, "Potteri-wood-toys", "skills", "potteri-wood-toys", "references")
@@ -74,6 +74,25 @@ def collect(cfg):
     return items, shelves
 
 
+def collect_botsu(cfg, items, shelves):
+    """ボツの一覧。全体の一覧・件数・catalog.json には入れない。直して採用した体（同じ ID か、saiyou に書いた ID）と互いにつなぐ。"""
+    out, byid = [], {t["id"]: t for t in items}
+    lines = dict(re.findall(r"^(\d+)\. (.+)$", text(SKILL_REF, "kansa.md"), re.M))      # 1 枚で見るときの線
+    for h in shelves:
+        style = load(ROOT, h["id"], "style.json")
+        for dp, m in botsu(h["id"]):
+            rel = os.path.relpath(dp, ROOT).replace(os.sep, "/")
+            g, b = rel.split("/")[2], m["botsu"]
+            if not re.fullmatch(r"[a-z0-9_]+", m["name"]) or g not in style["categories"]:
+                sys.exit(f"{rel}: ID か分け方が決まりに外れています")
+            t = {"id": m["name"], "rel": rel, "title": m["title"], "style": h["id"], "group": g, "theme": style["categories"][g], "rig": m["rig"], "files": m["files"], "limit": style["limits"]["triangles_max"],
+                 "lic": h["lic"], "unit": None, "skins": {}, "rooms": [], "dir": "botsu", "botsu": b, "kijun": [lines.get(str(k), str(k)) for k in b.get("kijun", [])], "after": byid.get(b.get("saiyou") or m["name"])}
+            if t["after"]:
+                t["after"].setdefault("before", []).append(t)
+            out.append(t)
+    return out
+
+
 def groups_of(items, h):
     """スタイルの中で、素材がある分け方だけを (id, 名前, 素材) で返す。"""
     out = [(g, name, [t for t in items if t["style"] == h["id"] and t["group"] == g]) for g, name in h["names"].items()]
@@ -96,7 +115,7 @@ def mb(n):
     return f"{n / 1048576:.1f}\u00a0MB" if n >= 1000 * 1024 else f"{max(1, round(n / 1024))}\u00a0KB"
 
 
-def page(cfg, title, desc, body, up, v, image="", url="", scripts=()):
+def page(cfg, title, desc, body, up, v, image="", url="", scripts=(), cls=""):
     og = f'<meta property="og:image" content="{esc(image)}">\n' if image else ""
     can = f'<link rel="canonical" href="{esc(url)}">\n<meta property="og:url" content="{esc(url)}">\n' if url else ""
     js = "".join(f'<script type="module" src="{up}assets/{s}?v={v}"></script>\n' for s in scripts)
@@ -115,7 +134,7 @@ def page(cfg, title, desc, body, up, v, image="", url="", scripts=()):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&amp;display=swap">
 <link rel="stylesheet" href="{up}assets/style.css?v={v}">
 {js}</head>
-<body>
+<body{f' class="{cls}"' if cls else ""}>
 {body}
 </body>
 </html>
@@ -143,8 +162,11 @@ def card(t, up, eager=False):
     size = dims(t)
     sub = f'<small>{esc(size[0][1])}</small>' if len(size) == 1 else ""
     key = " ".join([t["theme"], *t["rooms"]])
-    return (f'<li class="card" data-id="{t["id"]}" data-key="{esc(key)}"><a href="{up}items/{t["id"]}/" style="--paper:{t["paper"]}">'
-            f'<img src="{up}items/{t["id"]}/thumb.webp?v={t["key"]}" alt="" width="480" height="480"{"" if eager else " loading=lazy"} decoding="async">'
+    at = t.get("dir", "items")
+    if at == "botsu":
+        sub, key = f'<small class="why">{esc(t["botsu"]["warui"])}</small>', " ".join([key, *t["botsu"].get("kensa", []), *t["kijun"], *(t["botsu"][k] for k in ("warui", "genin", "naosu", "yoi"))])
+    return (f'<li class="card" data-id="{t["id"]}" data-key="{esc(key)}"><a href="{up}{at}/{t["id"]}/" style="--paper:{t["paper"]}">'
+            f'<img src="{up}{at}/{t["id"]}/thumb.webp?v={t["key"]}" alt="" width="480" height="480"{"" if eager else " loading=lazy"} decoding="async">'
             f'<span>{esc(t["title"])}{sub}</span></a></li>')
 
 
@@ -165,7 +187,7 @@ def footer(shelves):
     return f'<footer><ul>{rows}</ul><p>使うときは、著者名とライセンスを表示してください。書き方の例: <span class="eg">{esc(line)}</span></p></footer>'
 
 
-def index_page(cfg, items, shelves, v, base):
+def index_page(cfg, items, shelves, v, base, bad=0):
     def chip(kind, k, label, n, on, small=""):
         return f'<button type="button" data-{kind}="{k}" aria-pressed="{"true" if on else "false"}"><b>{esc(label)}</b> <small>{esc(small) + " " if small else ""}{n}</small></button>'
     tabs = chip("style", "", "すべて", len(items), True, "全部で")
@@ -189,6 +211,7 @@ def index_page(cfg, items, shelves, v, base):
     body = f"""<header class="top">
 <h1>{esc(cfg["title"])}</h1>
 <p>{esc(cfg["lead"])}</p>
+{f'<p><a href="botsu/">ボツのカタログ（{bad}点）</a></p>' if bad else ""}
 </header>
 <search class="find">
 <div class="chips tabs" role="group" aria-label="スタイル">{tabs}</div>
@@ -201,6 +224,39 @@ def index_page(cfg, items, shelves, v, base):
 </main>
 {footer(shelves)}"""
     return page(cfg, cfg["title"], cfg["lead"], body, "", v, base and base + f"items/{items[0]['id']}/thumb.webp", base, ["list.js"])
+
+
+def botsu_page(cfg, items, bad, shelves, v, base):
+    """ボツだけのカタログ。絞り込みは全体の一覧と同じ list.js（スタイルの切り替えがない形）。"""
+    themes = list(dict.fromkeys((t["group"], t["theme"]) for t in bad))
+    chip = lambda k, label, n, on: f'<button type="button" data-theme="{k}" aria-pressed="{"true" if on else "false"}"><b>{esc(label)}</b> <small>{n}</small></button>'  # noqa: E731
+    chips = chip("", "すべて", len(bad), True) + "".join(chip(g, name, sum(t["group"] == g for t in bad), False) for g, name in themes)
+    secs = "".join(f'<section data-theme="{g}" aria-labelledby="h-{g}"><h3 id="h-{g}">{esc(name)}</h3><ul class="shelf">{"".join(card(t, "../") for t in bad if t["group"] == g)}</ul></section>' for g, name in themes)
+    lead = "採用しなかった体と、その理由です。直して使えるように、設計データも残しています。"
+    body = f"""<div class="bar"><a href="../">素材カタログ（{len(items)}点）</a></div>
+<header class="top">
+<h1>ボツのカタログ</h1>
+<p>{lead}</p>
+</header>
+<search class="find">
+<label class="q"><span class="hide">名前や理由で探す</span><input type="search" id="q" placeholder="名前や理由で探す" autocomplete="off" enterkeyhint="search"></label>
+<div class="chips" role="group" aria-label="テーマ" data-for="">{chips}</div>
+</search>
+<main>
+<p id="found" class="found" role="status" hidden></p>
+<div class="kind" data-style="">{secs}</div>
+</main>
+{footer(shelves)}"""
+    return page(cfg, f'ボツのカタログ | {cfg["title"]}', lead, body, "../", v, "", base and base + "botsu/", ["list.js"], "botsu")
+
+
+def why_section(t):
+    """ボツの理由。書き方は tools/botsu.py。"""
+    b = t["botsu"]
+    hit = "".join(f"<li>{esc(x)}</li>" for x in [*t["kijun"], *(f"機械の検査で落ちた: {x}" for x in b.get("kensa", []))])
+    rows = "".join(f"<dt>{label}</dt><dd>{esc(b[k])}</dd>" for k, label in (("warui", "どこが悪いか"), ("genin", "原因"), ("naosu", "直すなら"), ("yoi", "そのまま使える所")))
+    after = f'<p class="link"><a href="../../items/{t["after"]["id"]}/">直して採用した「{esc(t["after"]["title"])}」を見る</a></p>' if t["after"] else ""
+    return f'<section class="whybox"><h2>ボツの理由<small>{esc(b["date"])}</small></h2><dl>{rows}</dl><h3>当たった基準</h3><ul>{hit}</ul>{after}</section>'
 
 
 def swatches(z, label, colors, paints):
@@ -235,6 +291,8 @@ def toy_parts(t, words):
     def name(f):
         kind = re.sub(r"\.\w+$", "", f).split("_")[-1]
         return ("作家性版" if "_sakka" in f else "通常版") + "の" + PART.get(kind, kind)
+    if "sekkei.json" in fl:
+        big.append(("sekkei.json", "設計データ"))
     return data, ctrl, facts, big, name, "色替えに使う絵と値"
 
 
@@ -277,9 +335,14 @@ def item_page(cfg, t, items, shelf, words, v, base):
     i = same.index(t)
     near = [same[(i + k) % len(same)] for k in range(1, min(len(same), 7))]
     line = credit_line(t["lic"])
-    url = f"{base}items/{t['id']}/" if base else ""
+    bad = t.get("dir") == "botsu"
+    url = f"{base}{'botsu' if bad else 'items'}/{t['id']}/" if base else ""
     one = len(groups_of(items, shelf)) < 2
     link = f'{up}?style={t["style"]}' + ("" if one else f'&amp;theme={t["group"]}')
+    back = f'<a href="{up}?style={t["style"]}">{esc(shelf["label"])}の一覧</a>'
+    before = "".join(f'<p><a href="{up}botsu/{x["id"]}/">ボツになった前の版（{esc(x["botsu"]["date"])}）</a></p>' for x in t.get("before", []))
+    if bad:
+        back, link = f'<a href="{up}botsu/">ボツのカタログ</a>', f'{up}botsu/?theme={t["group"]}'
     rooms = "".join(f'<a href="{up}?style={t["style"]}&amp;q={quote(r)}">{esc(r)}の部屋</a>' for r in t["rooms"])
     if data:
         stage = f"""<div class="stage" id="stage"><img class="poster" src="thumb.webp{q}" alt="{esc(t["title"])}" width="480" height="480">
@@ -289,11 +352,12 @@ def item_page(cfg, t, items, shelf, words, v, base):
 <div class="zoom"><button type="button" id="zin" aria-label="拡大">＋</button><button type="button" id="zout" aria-label="縮小">−</button><button type="button" id="zre" aria-label="向きと大きさを戻す">戻す</button></div></div>"""
     else:
         stage = f'<div class="stage flat"><img src="image.webp{q}" alt="{esc(t["title"])}"></div>'
-    body = f"""<header class="bar"><a href="{up}?style={t["style"]}">{esc(shelf["label"])}の一覧</a></header>
+    body = f"""<header class="bar">{back}</header>
 <main class="item" style="--paper:{t["paper"]}">
 {stage}
 <div class="panel">
-<div class="name"><h1>{esc(t["title"])}</h1><p><a href="{link}">{esc(t["theme"])}</a>{rooms} <code>{t["id"]}</code></p></div>
+<div class="name">{'<p><b class="stamp">ボツ</b></p>' if bad else ""}<h1>{esc(t["title"])}</h1><p><a href="{link}">{esc(t["theme"])}</a>{rooms} <code>{t["id"]}</code></p>{before}</div>
+{why_section(t) if bad else ""}
 {sized}
 <div class="play">
 {ctrl}
@@ -306,12 +370,12 @@ def item_page(cfg, t, items, shelf, words, v, base):
 <p><a href="https://github.com/{repo}/tree/{br}/{t["rel"]}">GitHub のフォルダを開く</a></p></section>
 </div>
 </main>
-{f'<section class="near" aria-labelledby="near"><h2 id="near">ほかの{esc(t["theme"])}</h2><ul class="shelf">{"".join(card(x, up) for x in near)}</ul></section>' if near else ""}
+{f'<section class="near" aria-labelledby="near"><h2 id="near">{"ほかのボツ: " if bad else "ほかの"}{esc(t["theme"])}</h2><ul class="shelf">{"".join(card(x, up) for x in near)}</ul></section>' if near else ""}
 {footer([shelf])}
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>"""
     what = "、".join(f"{n}{x}" for n, _s, x in size) if size else f'三角形 {d["triangles"]:,}'
     desc = f'{shelf["label"]}「{t["title"]}」（{t["theme"]}）。{what}。{t["lic"]["name"]} © {t["lic"]["author"]}'
-    return page(cfg, f'{t["title"]} | {cfg["title"]}', desc, body, up, v, url and url + "thumb.webp", url, ["item.js"])
+    return page(cfg, f'{t["title"]}{"（ボツ）" if bad else ""} | {cfg["title"]}', desc, body, up, v, url and url + "thumb.webp", url, ["item.js"], "botsu" if bad else "")
 
 
 def check_web(t):
@@ -353,10 +417,11 @@ def main():
     a = ap.parse_args()
     cfg = load(SITE, "config.json")
     items, shelves = collect(cfg)
+    bad = collect_botsu(cfg, items, shelves)
     if a.only:
         items = [t for t in items if t["id"] in a.only.split(",")]
     shelves = [h for h in shelves if any(t["style"] == h["id"] for t in items)]
-    lost = [t["rel"] for t in items if not os.path.isfile(os.path.join(ROOT, t["rel"], "web", "web.json"))]
+    lost = [t["rel"] for t in items + bad if not os.path.isfile(os.path.join(ROOT, t["rel"], "web", "web.json"))]
     if lost:
         sys.exit("表示用（web/）がない素材があります。python3 tools/refresh_meta.py で作れます: " + " ".join(lost))
     out = os.path.abspath(a.out)
@@ -366,20 +431,25 @@ def main():
         sys.exit(f"{out} は、このサイトの出力フォルダではないようです（空のフォルダを指定してください）")
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, "items"))
+    if bad:
+        os.makedirs(os.path.join(out, "botsu"))
     v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js"), words()
-    for t in items:
+    for t in items + bad:
         t["data"] = load(ROOT, t["rel"], "web", "web.json")
         check_web(t)
         t["key"] = t["data"]["source"][:10]
         t["paper"] = paper(t["data"].get("tone") or next(iter(t["data"]["colors"].values()))["main"])
-        dest = os.path.join(out, "items", t["id"])
+        dest = os.path.join(out, t.get("dir", "items"), t["id"])
         shutil.copytree(os.path.join(ROOT, t["rel"], "web"), dest, ignore=shutil.ignore_patterns("web.json"))
     base = a.base_url.rstrip("/") + "/" if a.base_url else ""
-    for t in items:
-        with open(os.path.join(out, "items", t["id"], "index.html"), "w", encoding="utf-8") as f:
-            f.write(item_page(cfg, t, items, next(h for h in shelves if h["id"] == t["style"]), w, v, base))
+    for t in items + bad:
+        with open(os.path.join(out, t.get("dir", "items"), t["id"], "index.html"), "w", encoding="utf-8") as f:
+            f.write(item_page(cfg, t, bad if t.get("dir") else items, next(h for h in shelves if h["id"] == t["style"]), w, v, base))
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(index_page(cfg, items, shelves, v, base))
+        f.write(index_page(cfg, items, shelves, v, base, len(bad)))
+    if bad:
+        with open(os.path.join(out, "botsu", "index.html"), "w", encoding="utf-8") as f:
+            f.write(botsu_page(cfg, items, bad, shelves[:1], v, base))
     shutil.copytree(os.path.join(SITE, "assets"), os.path.join(out, "assets"))
     with open(os.path.join(out, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump({"license": {h["id"]: h["lic"] for h in shelves}, "styles": [{"id": h["id"], "label": h["label"], "groups": {g: name for g, name, _ in groups_of(items, h)}} for h in shelves],
@@ -390,7 +460,7 @@ def main():
     for dp, _dn, fn in os.walk(out):
         files += len(fn)
         size += sum(os.path.getsize(os.path.join(dp, x)) for x in fn)
-    print(f"{len(items)} 点、{files} ファイル、{size / 1e6:.1f} MB")
+    print(f"{len(items)} 点" + (f"とボツ {len(bad)} 点" if bad else "") + f"、{files} ファイル、{size / 1e6:.1f} MB")
     if size > 900e6:
         sys.exit("サイトが 900 MB を超えました（GitHub Pages の上限は 1 GB）")
 

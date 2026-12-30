@@ -20,6 +20,10 @@ python3 site/build.py --out /tmp/site
 python3 -m http.server 8000 --directory /tmp/site
 ```
 
+## ボツのカタログ
+
+`<スタイル>/botsu/` に体があると、`/botsu/` にボツだけのカタログができます（検索、テーマの絞り込み、3D、ボツの理由）。全体の一覧・件数・`catalog.json` には入れず、全体の一覧の上から 1 行でつなぎます。直して採用した体（同じ ID か、理由の `saiyou` に書いた ID）があると、2 つのページが互いにつながります。CI では、理由が空のときだけ失敗し、形や動きの良し悪しでは失敗しません（`tools/botsu.py`）。
+
 ## スタイルを足す
 
 1. スタイルの `style.json` に `"web"`（`web/` を作るスクリプト）を書く。骨のない素材なら、`"../tools/web_props.py"` がそのまま使える

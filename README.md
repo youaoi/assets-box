@@ -77,6 +77,7 @@ assets-box/
   .github/workflows/           … 自動の点検、メタ情報の更新、サイトの配置（CI）
   Potteri-wood-toys/
     toys/<種類かテーマ>/<id>/   … 1 体ぶんの glb・色替え用の絵・meta.json・web/（フォルダ名の一覧は style.json の categories）
+    botsu/<テーマ>/<id>/         … 採用しなかった体。理由と設計データつき（全体の一覧・件数には入れない）
     skills/potteri-wood-toys/   … 作り方のスキル（scripts/・examples/・references/・kensa/・first17/）
   Potteri-wood-toys-lite/      … 数が少ないので toys/<id>/ に直接置く。スキルは skills/potteri-wood-toys-lite/
   aboxx-game-kits/
@@ -135,6 +136,7 @@ main に入ると、CI が同じ点検をし、`meta.json`・`web/`・`catalog.m
 python3 tools/inspect_glb.py <glb…>          # 三角形数・部品名・画像の大きさを見る
 python3 tools/init_toy.py --from <出力フォルダ> --category <フォルダ> --sekkei <設計データ> <id>…   # 木のおもちゃ
 python3 tools/init_meta.py --glb <glb> --style <スタイル> --group <置き場> --kind <種類> --title <日本語の名前> --slot <使う所> --script <スクリプト>   # 家具・小物・ゲームの素材
+python3 tools/botsu.py ireru --from <出力フォルダ> --theme <フォルダ> --sekkei <設計データ> --riyu <理由.json>   # ボツにした木のおもちゃ
 python3 tools/stamp_license.py <スタイル>    # 家具・小物・ゲームの素材の glb に、著者名とライセンスを付け直す
 ```
 

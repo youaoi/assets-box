@@ -26,6 +26,10 @@ ASOBI BOXX（仮）でアバターの代わりに使う、ぽってりした木�
 
 **4つのファイルは、必ず同じ版どうしで組にします。** 通常版の GLB に作家性版の zone を合わせると、塗り残しや蝶の模様がずれます。色替えの計算式は [`references/paint.md`](skills/potteri-wood-toys/references/paint.md) にあります。
 
+### ボツ（`botsu/<テーマ>/<id>/`）
+
+採用しなかった体を、あとで調整して使えるように残します。通常版のファイル、設計データ（`sekkei.json`）、`web/`、`meta.json`（どこが悪いか・原因・直すならどこか・良い所・当たった基準・日付）が入ります。`catalog.md`・件数・決まりの検査・ゲームへの取り込みには入れません。入れ方は [`tools/botsu.py`](../tools/botsu.py)、理由の一覧は [`references/botsu.md`](skills/potteri-wood-toys/references/botsu.md) です。
+
 ## 3. 技術の決まり
 
 - 1体 1,400 三角形以下（ゲームの上限）、材質1つ、絵は 1024px、骨は Godot の人型の名前＋Tail。

@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import ROOT, metas, styles  # noqa: E402
+from _common import ROOT, botsu, metas, styles  # noqa: E402
 
 KIND = {"fitting": "扉・額・鏡", "furniture": "家具", "lamp": "灯り", "rug": "敷物", "wall-art": "奥の壁の絵", "shelf-frame": "棚の枠", "toy-stand": "遊ぶ棚の台と駒", "texture": "テクスチャ", "toy": "おもちゃ"}
 rows, tot = [], 0
@@ -38,6 +38,8 @@ for st in styles():
         out += [f"## {st} の分け方", "", "| フォルダ | 中身 | 数 | MB | おもちゃ |", "|---|---|---|---|---|"]
         for c, label in CATS[st].items():
             g = hits.get((st, c), [])
+            if not g:
+                continue
             out.append(f"| [`toys/{c}/`]({st}/toys/{c}/) | {label} | {len(g)} | {sum(m['bytes'] for m in g) / 1048576:.1f} | {'、'.join(m.get('title') or m['name'] for m in g)} |")
         out.append("")
 out += ["## 全部", "",
@@ -66,6 +68,8 @@ for st, cats in CATS.items():
             "全部は読まず、近い分け方だけを見る: `grep -A40 '^## 妖怪' references/daizai.md`、名前なら `grep 'ねこ' references/daizai.md`。", ""]
     for c, label in cats.items():
         g = hits.get((st, c), [])
+        if not g:
+            continue
         text += [f"## {label}（{c}、{len(g)}）", ""]
         for m in g:
             with open(os.path.join(ROOT, st, "toys", c, m["name"], m["name"] + "_iro.json"), encoding="utf-8") as f:
@@ -76,3 +80,16 @@ for st, cats in CATS.items():
     with open(dest, "w", encoding="utf-8") as f:
         f.write("\n".join(text))
     print(os.path.relpath(dest, ROOT), sum(map(len, text)), "字")
+
+    # ボツの一覧。同じ失敗を避けるために、計画のときに読む
+    bad = botsu(st)
+    text = ["# ボツにした題材と理由", "", "新しい体を考えるときに読む。`tools/make_catalog.py` が作る（手で直さない）。1 行 = `ID|名前|型|特徴|どこが悪いか|直すなら`。原因と良い所、設計データは `botsu/<テーマ>/<ID>/`。", ""]
+    for c, label in cats.items():
+        g = [m for dp, m in bad if os.path.basename(os.path.dirname(dp)) == c]
+        if g:
+            text += [f"## {label}（{c}、{len(g)}）", ""] + ["|".join(str(x).replace("|", "／").replace("\n", " ") for x in (m["name"], m["title"], m["rig"], m["tokucho"], m["botsu"]["warui"], m["botsu"]["naosu"])) for m in g] + [""]
+    if not bad:
+        text += ["まだない。", ""]
+    with open(os.path.join(os.path.dirname(dest), "botsu.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(text))
+    print("ボツ", len(bad), "件")

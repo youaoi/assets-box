@@ -246,14 +246,15 @@ def convert(src, force=False):
     with open(os.path.join(tmp, "model.glb.gz"), "wb") as f:
         f.write(gzip.compress(slim_glb(glb), 9, mtime=0))
     colors, size = {}, None
-    for v, _label in VERSIONS:
+    vers = [v for v, _label in VERSIONS if os.path.isfile(os.path.join(src, f"{n}{v}_iro.json"))]      # ボツは、通常版だけのことがある
+    for v in vers:
         iro = json.loads(read(f"{n}{v}_iro.json"))
         colors[v] = {k: iro[k] for k in ("scale", "cover", "under", "main", "sub", "wood", "fixed") if iro.get(k) is not None}
         for e, opt in (("base", {"quality": 82}), ("zone", {"lossless": True})):
             im = Image.open(io.BytesIO(read(f"{n}{v}_{e}.png"))).convert("RGB")
             size = im.size[0]
             im.save(os.path.join(tmp, f"{e}{v}.webp"), "webp", method=6, **opt)
-    v = VERSIONS[0][0]
+    v = vers[0]
     thumbnail(glb, read(f"{n}{v}_base.png"), read(f"{n}{v}_zone.png"), colors[v]).save(os.path.join(tmp, "thumb.webp"), "webp", quality=84, method=4)   # 透明つきの絵は、6 だと 1 枚に 2 秒かかる
     data = {"source": mark, "triangles": sum(j["accessors"][p["indices"]]["count"] // 3 for m in j["meshes"] for p in m["primitives"]),
             "bones": len(j["skins"][0]["joints"]) if j.get("skins") else 0, "clips": [a["name"] for a in j.get("animations", [])], "texture": size, "colors": colors}

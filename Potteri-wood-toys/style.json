@@ -20,7 +20,8 @@
     "yuenchi": "廃遊園地のこわれた仲間",
     "kodai": "古代文明の謎の神像",
     "uchu": "宇宙から来た寄生生物",
-    "micro": "体の中のミクロ生物"
+    "micro": "体の中のミクロ生物",
+    "shinobi": "忍びの里"
   },
   "variants": ["", "_sakka"],
   "clips": ["joy", "frustrated", "sorrow", "fun", "surprise", "idea", "shy", "root", "whew", "nod", "breath", "sway", "look", "bow", "wave", "stand"],

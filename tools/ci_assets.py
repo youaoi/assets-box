@@ -28,7 +28,7 @@ def git(*a, check=True):
     return r.stdout if check else r
 
 
-DAIZAI = ["Potteri-wood-toys/skills/potteri-wood-toys/references/daizai.md"]        # make_catalog.py が一緒に作る題材の一覧
+DAIZAI = ["Potteri-wood-toys/skills/potteri-wood-toys/references/" + n for n in ("daizai.md", "botsu.md")]        # make_catalog.py が一緒に作る題材の一覧
 
 
 def tool(name, *a):
@@ -39,7 +39,7 @@ def tool(name, *a):
 def asset_dirs(ref):
     """ref にある素材のフォルダ（meta.json のある所）。"""
     names = git("-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", ref, "--", *styles()).splitlines()
-    return {os.path.dirname(p) for p in names if p.endswith("/meta.json")}
+    return {os.path.dirname(p) for p in names if p.endswith("/meta.json") and p.split("/")[1] != "botsu"}      # ボツは tools/botsu.py が軽く見る
 
 
 def changed(base):
@@ -47,7 +47,7 @@ def changed(base):
     dirs = asset_dirs("HEAD")
     # meta.json を消した・置き忘れた素材は、どの経路でも見つける（検査は meta.json のあるフォルダだけを見るため）
     lone = [p for p in git("-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", "HEAD", "--", *styles()).splitlines()
-            if p.endswith(".glb") and "/web/" not in p and os.path.dirname(p) not in dirs]
+            if p.endswith(".glb") and "/web/" not in p and p.split("/")[1] != "botsu" and os.path.dirname(p) not in dirs]
     if not base.strip("0") or git("cat-file", "-e", base + "^{commit}", check=False).returncode:
         print("比べる元がないので、全部を見ます")
         return dirs, lone
@@ -115,6 +115,7 @@ def main():
     if dirs:
         ng |= bool(tool("check_asset.py", *sorted(dirs)))
     ng |= bool(tool("check.py", "--only", *sorted(dirs)))
+    ng |= bool(tool("botsu.py"))
     if a.write and fixed and ng:
         print("::warning::決まりに外れる素材があるので、直した物は main に足しませんでした")
     elif a.write and fixed:
