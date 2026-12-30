@@ -152,14 +152,100 @@ def kanban(lang):
     return o
 
 
-def kakidasu(path, name, parts, imgs):
-    """gacha.py の書き出しに、親子を足す。parts=[(名前, 形, 位置, 親)]"""
+# ---- 看板の動き ----
+def shisu(x, y, z):
+    """度の回転（Z → Y → X の順に掛けた姿）→ 四元数"""
+    a, b, c = (math.radians(v) / 2 for v in (x, y, z)); q = lambda p, r: (p[3] * r[0] + p[0] * r[3] + p[1] * r[2] - p[2] * r[1], p[3] * r[1] - p[0] * r[2] + p[1] * r[3] + p[2] * r[0], p[3] * r[2] + p[0] * r[1] - p[1] * r[0] + p[2] * r[3], p[3] * r[3] - p[0] * r[0] - p[1] * r[1] - p[2] * r[2])
+    return q(q((0, 0, math.sin(c), math.cos(c)), (0, math.sin(b), 0, math.cos(b))), (math.sin(a), 0, 0, math.cos(a)))
+
+
+def mabiku(t, v, tol):
+    """直線でつないでも tol より外れない所まで、コマを間引く"""
+    keep, st = {0, len(t) - 1}, [(0, len(t) - 1)]
+    while st:
+        a, b = st.pop()
+        if b - a < 2: continue
+        s = ((t[a + 1:b] - t[a]) / (t[b] - t[a]))[:, None]; e = np.abs(v[a + 1:b] - v[a] * (1 - s) - v[b] * s).max(1); i = int(e.argmax())
+        if e[i] > tol: i += a + 1; keep.add(i); st += [(a, i), (i, b)]
+    return sorted(keep)
+
+
+def iwai(P):
+    """celebrate = お祝いの動き（3.6 秒）。玉が読む順に落ちて、つぶれてはね、「！」が着くと、星・紙テープ・紙吹雪が出る。終わりは、置いたままの姿と同じ。
+    P = 部品 [(名前, 面の束, 位置, 親)]。戻り = 動き [dict(名前, 部品ごとの軌道)]。時刻の表は aboxx-props/GACHA_SIGNS.md"""
+    FALL, LAST, OWARI, HZ = .26, 1.25, 3.6, 120; pos = {n: np.array(t, float) for n, _, t, _ in P}; B = [n for n in pos if n[:4] == "Ball"]; N = len(B)
+    hit = [.61 + .52 * i / (N - 2) for i in range(N - 1)] + [LAST]; clip = lambda x: min(max(x, 0.), 1.); yawa = lambda u: clip(u) ** 2 * (3 - 2 * clip(u))
+    X, Y = np.array([pos[n][0] for n in B]), np.array([pos[n][1] for n in B]); ue = Y > 0; dy = Y[ue].max() - Y[~ue].min() + .012
+    shizu = lambda t: 1 - yawa((t - 2.4) / 1.0)                    # 終わりへ向けて、ゆれを消す
+
+    def tama(i, t):
+        d = t - hit[i]
+        if d < -FALL: return None
+        y, sx, sy, r = 0, 1, 1, 0
+        if d < 0: u = (d + FALL) / FALL; y, sx, sy, r = .85 * (1 - u * u), .97, 1.05, (-1) ** i * 22 * (1 - u)
+        else:
+            if d < .12: s = math.sin(d / .12 * math.pi); sx, sy, y = 1 + .13 * s, 1 - .17 * s, -.017 * s
+            elif d < .36: s = (d - .12) / .24; y = .16 * s * (1 - s); sx, sy = 1 - .03 * math.sin(s * math.pi), 1 + .04 * math.sin(s * math.pi)
+            elif d < .46: s = math.sin((d - .36) / .10 * math.pi); sx, sy = 1 + .04 * s, 1 - .05 * s
+            r = (-1) ** (i + 1) * 7 * math.exp(-d * 7) * math.sin(d * 18) * shizu(t)
+            for k in range(N):                                     # となりに玉が着くと、少し沈む
+                e = t - hit[k]
+                if k != i and 0 < e < .25 and abs(X[k] - X[i]) < .30: y -= .007 * math.sin(e / .25 * math.pi) * (1 - e / .25)
+            e = (t - LAST - .13 - .028 * i) / .30                  # そろったあと、読む順に 1 回はねる
+            if 0 < e < 1: y += .208 * e * (1 - e)
+        h = min(max(y, 0), dy); z = 0 if ue[i] else math.sqrt(h * (2 * dy - h))      # 下の段の玉は、上の段の玉の手前を通る（すり抜けない）
+        return (0, y, z), (0, 0, r), (sx, sy, sx if d >= 0 else 1)
+    back = lambda u, s=2.2: 1 + (clip(u) - 1) ** 2 * ((s + 1) * (clip(u) - 1) + s)
+
+    def hoshi_(i, t):
+        e = t - LAST - (.14, .05, .05)[i]
+        return None if e <= 0 else ((0, 0, 0), (0, 0, (1 - clip(e / .4)) * (-80, -60, 60)[i] + 3 * math.sin(t * 2.5 + (4, 0, 2)[i]) * shizu(t) * yawa(e / .4)), (max(.02, back(e / .26)),) * 3)
+
+    def teepu_(i, t):
+        e = t - LAST - .06 - .04 * i; v = 1 - (1 - clip(e / .38)) ** 3
+        return None if e <= 0 else ((0, 0, 0), (0, 0, 1.6 * math.sin(t * 2.6 + i) * shizu(t)), (.5 + .5 * v, max(.02, v), .5 + .5 * v))
+
+    def kami__(i, t):
+        """左右の下からふき出して上がり、ひらひら落ちて、置いた所で止まる"""
+        p = pos["Confetti%d" % (i + 1)]; e = t - LAST - .02 - .013 * (i * 3 % 7)
+        if e <= 0: return None
+        m = 1.55 + .09 * (i * 4 % 7); u = clip(e / m); a = np.array([math.copysign(.24, p[0]) * (1 + .1 * i), -.02, .19]); top = p + (p[0] * .10, .06 + .018 * (i * 5 % 7), .17)
+        k = .27; f = 1 - (1 - clip(u / k)) ** 2.4; g = yawa((u - k) / (1 - k)); q = a + (top - a) * f + (p - top) * g; w = (1 - u) * clip(u / k)
+        q[0] += .035 * math.sin(e * 6 + i) * w; mawaru = 360 * (1 - u) ** 1.6 * (2 + i % 2)
+        return tuple(q - p), (mawaru * (-1) ** i, mawaru * .6, mawaru * .35 * (-1) ** (i // 2)), (clip(e / .05) * (1.35 - .35 * yawa(u)),) * 3
+    T = np.arange(round(OWARI * HZ) + 1) / HZ; tr = []
+    for n in pos:
+        fn = {"Ball": tama, "Star": hoshi_, "Stre": teepu_, "Conf": kami__}.get(n[:4])
+        if not fn: continue
+        q = [fn(int(n[-1]) - 1, t) for t in T]; q[-1] = ((0, 0, 0), (0, 0, 0), (1, 1, 1)); at = next(i for i, v in enumerate(q) if v)
+        go = [v or (q[at][0], q[at][1], (0, 0, 0)) for v in q]     # 出てくるまでは、大きさ 0 で隠す
+        mv = pos[n] + np.array([v[0] for v in go]); ro = np.array([shisu(*v[1]) for v in go]); sc = np.array([v[2] for v in go], float)
+        for k, v, tol in (("translation", mv, .0004), ("rotation", G.tsunagu(list(ro)), .006 if n[:4] == "Conf" else .0015), ("scale", sc, .0025)):
+            if np.ptp(v, axis=0).max() < 1e-6: continue
+            i = mabiku(T, v, tol)
+            if k == "scale" and at: i = sorted(set(i) | {at - 1, at})
+            tr.append((n, k, T[i], v[i]))
+    return [dict(name="celebrate", tracks=tr)]
+
+
+# ---- 書き出し ----
+def kakidasu(path, name, parts, imgs, anims=()):
+    """gacha.py の書き出しに、親子と動きを足す。parts=[(名前, 形, 位置, 親)]"""
     G.kaku_glb(path, name, [(n, m, t) for n, m, t, _ in parts], {}, imgs)
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20 + n]); nm = [q["name"] for q in j["nodes"]]
     for i, (a, _, _, p) in enumerate(parts):
         if p: j["nodes"][nm.index(p)].setdefault("children", []).append(i); j["scenes"][0]["nodes"].remove(i)
     j["asset"]["generator"] = "aboxx-props/source/gacha_signs.py"
-    s = json.dumps(j, ensure_ascii=False, separators=(",", ":")).encode(); s += b" " * (-len(s) % 4); r = b[20 + n:]
+    B = bytearray(b[28 + n:]); an = []
+
+    def num(a, ty):
+        a = np.asarray(a, "<f4"); j["bufferViews"].append({"buffer": 0, "byteOffset": len(B), "byteLength": a.nbytes}); B.extend(a.tobytes())
+        j["accessors"].append({"bufferView": len(j["bufferViews"]) - 1, "componentType": 5126, "count": len(a), "type": ty, **({"min": [float(a.min())], "max": [float(a.max())]} if ty == "SCALAR" else {})}); return len(j["accessors"]) - 1
+    for a in anims:
+        sm = [{"input": num(t, "SCALAR"), "output": num(v, "VEC4" if k == "rotation" else "VEC3"), "interpolation": "LINEAR"} for _, k, t, v in a["tracks"]]
+        an.append({"name": a["name"], "samplers": sm, "channels": [{"sampler": i, "target": {"node": nm.index(q[0]), "path": q[1]}} for i, q in enumerate(a["tracks"])]})
+    if an: j["animations"] = an; j["buffers"][0]["byteLength"] = len(B)
+    s = json.dumps(j, ensure_ascii=False, separators=(",", ":")).encode(); s += b" " * (-len(s) % 4); r = struct.pack("<I4s", len(B), b"BIN\0") + bytes(B)
     open(path, "wb").write(struct.pack("<4sII", b"glTF", 2, 20 + len(s) + len(r)) + struct.pack("<I4s", len(s), b"JSON") + s + r)
 
 
@@ -173,7 +259,7 @@ def yaku_kanban(out, lang, px=512):
     rough = np.array([G.ROUGH.get(n, .4) for n in names] + [.5])[zi]; arm = np.dstack([.30 + .70 * ao, rough, 0 * ao]); alb = nuru(zi, names, pal)
     im = {"albedo": png(alb), "ao-roughness-metallic": png((arm * 255 + .5).astype("u1"))}; q, i = [], 0
     for n, cs, t, p in P: q.append((n, awase(cs, uv[i:i + len(cs)]), t, p)); i += len(cs)
-    kakidasu(f"{out}/{name}.glb", name, q, im)
+    kakidasu(f"{out}/{name}.glb", name, q, im, iwai(P))
     T = {n: len(m["f"]) for n, m, _, _ in q}; print(name, "三角形", sum(T.values()), T, "1mあたり%.0fpx" % k, "%.0fKB" % (os.path.getsize(f"{out}/{name}.glb") / 1024))
 
 

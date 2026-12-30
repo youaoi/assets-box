@@ -20,7 +20,7 @@
     "materials": 1,
     "skins": 0,
     "animations": 0,
-    "animations_only_for": {"gacha-block": ["roll", "turn"], "gacha-window": ["roll", "turn"], "gacha-dome": ["roll", "turn"]},
+    "animations_only_for": {"gacha-block": ["roll", "turn"], "gacha-window": ["roll", "turn"], "gacha-dome": ["roll", "turn"], "gacha-complete": ["celebrate"], "gacha-complete-en": ["celebrate"]},
     "extensions_used": []
   },
   "images": {

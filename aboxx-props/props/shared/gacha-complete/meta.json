@@ -64,7 +64,8 @@
     "Confetti7"
   ],
   "files": {
-    "gacha-complete.glb": 292208,
+    "action.json": 94,
+    "gacha-complete.glb": 349824,
     "gacha-complete_2d.json": 1237,
     "gacha-complete_albedo.png": 2352,
     "gacha-complete_ao-roughness-metallic.png": 72611,
@@ -84,7 +85,7 @@
     "gacha-complete_streamer3.png": 16896,
     "gacha-complete_streamer4.png": 17678
   },
-  "bytes": 3771171,
+  "bytes": 3828881,
   "adoption_cards": [],
   "app_status": "未採用（保管のみ）",
   "app_paths": [
