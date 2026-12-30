@@ -121,7 +121,7 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
   for (const [id, a] of [...Object.entries(ACTS), ['zataku-table', {}]]) {
     await new Promise(r => { f.onload = r; f.src = './items/' + id + '/'; });
     // この確認は時計を早回しにするので、画面の描き直しを待つ動きも、同じ時計で進める
-    f.contentWindow.requestAnimationFrame = g => f.contentWindow.setTimeout(() => g(f.contentWindow.performance.now()), 16);
+    f.contentWindow.requestAnimationFrame = g => f.contentWindow.setTimeout(() => g(f.contentWindow.performance.now()), 50);
     f.contentWindow.cancelAnimationFrame = f.contentWindow.clearTimeout;
     const d = f.contentDocument, until = async t => { for (let i = 0; i < 100 && !t(); i++) await wait(100); return t(); }, ng = t => bad.push(id + ' ' + t);
     if (!await until(() => d.getElementById('stage').dataset.state === 'ready')) { ng('始まらない'); continue; }

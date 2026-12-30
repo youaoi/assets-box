@@ -15,6 +15,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import action  # noqa: E402
 from _common import ROOT, styles  # noqa: E402
 
 PY = sys.executable
@@ -74,7 +75,7 @@ def fetch(dirs):
     """素材のフォルダを、絵もモデルも含めて手元に出す（最初の取り寄せでは除いてある）。"""
     if dirs and git("config", "--get", "core.sparseCheckout", check=False).stdout.strip() == "true":
         git("config", "core.sparseCheckoutCone", "false")
-        git("sparse-checkout", "add", *sorted(f"/{d}/**" for d in dirs))
+        git("sparse-checkout", "add", *sorted(f"/{d}/**" for d in dirs), *(f"/{p}/**" for p in action.PICTURES.values()))    # 小さい絵に貼る、差し替える絵も
 
 
 def refresh(dirs):

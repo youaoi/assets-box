@@ -28,8 +28,8 @@ def read(dp):
         return json.load(f)
 
 
-def problems(dp, root, j, folder_of):
-    """間違いの一覧。j は glb の中身、folder_of(素材名) は、その素材のフォルダ（なければ None）。"""
+def problems(dp, root, j, meta_of):
+    """間違いの一覧。j は glb の中身、meta_of(素材名) は、その素材の meta.json（なければ None）。CI は変わった素材の絵とモデルしか取り寄せないので、相手は meta.json の一覧で見る。"""
     try:
         act = read(dp)
     except ValueError as e:
@@ -77,14 +77,14 @@ def problems(dp, root, j, folder_of):
     out += [f"action.json: glb にない部品 {p}" for p in sorted((hide | set(act.get("clear", [])) | ({act["picture"]["part"]} if "picture" in act else set())) - parts)]
     out += [f"action.json: attach にない物 {s}" for s in sorted(used - set(have))] + [f"action.json: 使っていない attach {s}" for s in sorted(set(have) - used)]
     for k, x in have.items():
-        d = folder_of(x["id"])
+        m = meta_of(x["id"])
         if x["to"] not in nodes:
             out.append(f"action.json の attach.{k}: 付ける先 {x['to']} が glb にない")
-        if not d or not os.path.isfile(os.path.join(d, x["id"] + ".glb")):
+        if not m or x["id"] + ".glb" not in m["files"]:
             out.append(f"action.json の attach.{k}: 素材 {x['id']} がない")
         else:
-            out += [f"action.json の attach.{k}: 色 {s} がない" for s in x.get("skins", []) if not os.path.isfile(os.path.join(d, s + "_albedo.png"))]
-    if "picture" in act and not os.path.isfile(os.path.join(root, PICTURES[act["picture"]["from"]], act["picture"]["first"] + ".webp")):
+            out += [f"action.json の attach.{k}: 色 {s} がない" for s in x.get("skins", []) if s + "_albedo.png" not in m["files"]]
+    if "picture" in act and act["picture"]["first"] not in json.load(open(os.path.join(root, PICTURES[act["picture"]["from"]], "moto.json"), encoding="utf-8")):
         out.append(f"action.json の picture: 初めの絵 {act['picture']['first']} がない")
     if any("glow" in s for s in act.get("states", [])) and len(j.get("images", [])) and not any(i.get("name") == "emission" for i in j["images"]):
         out.append("action.json: glow は、光る絵（emission）のある素材だけに書ける")

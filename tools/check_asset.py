@@ -130,8 +130,8 @@ def check_pair(dp, meta, style, glbs, errs):
         errs.append("動きの名前が meta と違う")
 
 
-def folder_of(name):
-    return next((d for st in styles() for d, m in metas(st) if m["name"] == name), None)
+def meta_of(name):
+    return next((m for st in styles() for d, m in metas(st) if m["name"] == name), None)
 
 
 def check_glb(dp, glb, meta, style, errs, warns):
@@ -170,7 +170,7 @@ def check_glb(dp, glb, meta, style, errs, warns):
     elif len(ugoki) > lim["animations"]:
         errs.append("animation がある")
     if "categories" not in style:
-        errs.extend(action.problems(dp, ROOT, j, folder_of))
+        errs.extend(action.problems(dp, ROOT, j, meta_of))
         if ugoki and not os.path.isfile(os.path.join(dp, "action.json")):
             warns.append("動きがあるのに action.json がない（サイトで動かせない。aboxx-props/ACTIONS.md）")
     ext = set(j.get("extensionsUsed", [])) - set(lim["extensions_used"])
