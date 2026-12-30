@@ -33,15 +33,23 @@ function read() {
   style = tabs.some(b => b.dataset.style === p.get('style')) ? p.get('style') : '';
   theme = [...row()?.children || []].some(b => b.dataset.theme === p.get('theme')) ? p.get('theme') : '';
   apply(false);
-  for (const b of all('.chips:not([hidden]) [aria-pressed=true]')) if (b.dataset.style || b.dataset.theme) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+  show();
+}
+// 横に流れる列の中で、選んだボタンを見える所へ寄せる（ページの縦の位置は動かさない）
+function show() {
+  for (const b of all('.chips:not([hidden]) [aria-pressed=true]')) {
+    const r = b.parentElement, a = b.getBoundingClientRect(), o = r.getBoundingClientRect();
+    r.scrollLeft += a.left + a.width / 2 - o.left - o.width / 2;
+  }
 }
 q.addEventListener('input', () => apply());
 $('.find').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.style === undefined) theme = b.dataset.theme;
-  else if (b.dataset.style !== style) { style = b.dataset.style; theme = ''; if (row()) row().scrollLeft = 0; }
+  else if (b.dataset.style !== style) { style = b.dataset.style; theme = ''; }
   apply();
+  show();
   // 絞り込んだら、結果の先頭から見せる
   const top = $('main').getBoundingClientRect().top + scrollY - $('.find').offsetHeight;
   if (scrollY > top) scrollTo(0, top);

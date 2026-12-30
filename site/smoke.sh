@@ -9,9 +9,10 @@ for q in 'list ./' 'props ./?style=aboxx-props' 'toy items/bear/' 'prop items/za
 <!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;width:390px;height:844px}</style><iframe src="$p"></iframe><script>
 onload = () => setTimeout(() => {                     // はみ出しと、押しにくいボタンを数える
   const d = document.querySelector('iframe').contentDocument, over = d.documentElement.scrollWidth - 390;
-  const small = [...d.querySelectorAll('button')].filter(b => b.offsetWidth && (b.offsetHeight < 44 || b.scrollWidth > b.offsetWidth + 1)).map(b => b.textContent.trim());
+  const small = [...d.querySelectorAll('button')].filter(b => b.offsetWidth && (b.offsetHeight < 44 || b.scrollWidth > b.offsetWidth + 1 || b.scrollHeight > b.offsetHeight + 1)).map(b => b.textContent.trim());
   const shelf = d.querySelector('.shelf'), cols = shelf ? getComputedStyle(shelf).gridTemplateColumns.split(' ').length : 0;
-  document.body.dataset.sp = 'はみ出し' + over + 'px、狭いボタン' + small.length + '個' + small.slice(0, 5).join('/') + '、札' + cols + '列';
+  const lost = [...d.querySelectorAll('.chips [aria-pressed=true]')].filter(b => b.offsetWidth && (b.getBoundingClientRect().left < 0 || b.getBoundingClientRect().right > 390)).length;   // 選んだのに画面の外にあるボタン
+  document.body.dataset.sp = 'はみ出し' + over + 'px、狭いボタン' + small.length + '個' + small.slice(0, 5).join('/') + '、札' + cols + '列、見えない選択' + lost + '個';
 }, 3000);
 </script>
 HTML
@@ -38,7 +39,7 @@ want=$(find "$(dirname "$0")/../aboxx-props" -name meta.json -not -path '*/sourc
 echo "小物だけにすると $n / $want 点"; [ "$n" -eq "$want" ]
 for n in list props toy prop; do
   s=$(chrome --window-size=500,844 --dump-dom "$u/_sp_$n.html" | grep -o 'data-sp="[^"]*"' || true)
-  echo "幅390の $n: $s"; case $s in *はみ出し0px、狭いボタン0個*) ;; *) exit 1 ;; esac
+  echo "幅390の $n: $s"; case $s in *はみ出し0px、狭いボタン0個*見えない選択0個*) ;; *) exit 1 ;; esac
 done
 for id in bear cpu_robot zataku-table toy-tile-tray stained-lamp; do
   s=$(chrome --dump-dom "$u/items/$id/" | grep -o 'data-state="[a-z]*"' || true)
