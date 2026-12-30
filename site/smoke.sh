@@ -118,7 +118,7 @@ cat >> "$site/_sp_act.html" <<'HTML'
 <script>
 const f = document.querySelector('iframe'), wait = t => new Promise(r => setTimeout(r, t)), bad = [];
 (async () => {
-  for (const [id, a] of [...Object.entries(ACTS), ['zataku-table', {}]]) {
+  for (const [id, a] of [[location.search.slice(1), ACTS[location.search.slice(1)] || {}]]) {
     await new Promise(r => { f.onload = r; f.src = './items/' + id + '/'; });
     // この確認は時計を早回しにするので、画面の描き直しを待つ動きも、同じ時計で進める
     f.contentWindow.requestAnimationFrame = g => f.contentWindow.setTimeout(() => g(f.contentWindow.performance.now()), 50);
@@ -142,11 +142,14 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
       if (act.some(b => off(b) !== !!stop) || stop && cap.textContent !== stop) ng(a.states[i].name + ' ボタンの止まり方');
     }
   }
-  document.body.dataset.sp = bad.length ? 'NG ' + bad.join('、') : 'よし（' + Object.keys(ACTS).length + '点）';
+  document.body.dataset.sp = bad.length ? 'NG ' + bad.join('、') : 'よし';
 })();
 </script>
 HTML
-s=$(chrome --virtual-time-budget=150000 --dump-dom "$u/_sp_act.html" | grep -o 'data-sp="[^"]*"' || true); echo "動きと状態: $s"; case "$s" in 'data-sp="よし'*) ;; *) exit 1;; esac
+# 1 点ずつ別に開く。3 つずつ同時に
+act1() { r=$(chrome --user-data-dir="$(mktemp -d)" --virtual-time-budget=40000 --dump-dom "$u/_sp_act.html?$1" | grep -o 'data-sp="[^"]*"' || true); echo "動きと状態 $1: ${r:-終わらなかった}"; [ "$r" = 'data-sp="よし"' ]; }
+export -f act1 chrome; export u
+python3 -c 'import json, sys; print("\n".join([*json.loads(sys.argv[1]), "zataku-table"]))' "$acts" | xargs -P 3 -I{} bash -c 'act1 {}'
 
 # まとめて保存（zip）: まとめた物を、別の道具で開いて中身を比べる
 z=$(mktemp -d)
