@@ -2,7 +2,7 @@
 """meta.json の「実物から決まる項目」を実物に合わせて直し、古くなった Web 表示用（web/）を作り直す。
 使い方: python3 tools/refresh_meta.py [素材のフォルダか名前…] [--check]     # 省くと全部。--check は書かずに、ずれだけを知らせる（ずれがあれば終了コード 1）
 直す物   : triangles・vertices・bones・clips・parts・images・files の大きさ・bytes（glb と png を数える）、web/（スタイルに web の決まりがある物だけ。numpy と Pillow が要る）
-直さない物: 人が決める項目（title・kind・rig・slot・generator・created・採用や台帳の記録）と、ファイルの増減。
+直さない物: 人が決める項目（title・kind・rig・slot・generator・created・採用や台帳の記録）と、ファイルの増減（action.json だけは、足し引きも合わせる）。
             ファイルが足りない・余っているのは取り込みの間違いかもしれないので、合わせずに知らせる（tools/check_asset.py が NG にする）。
 この道具は決まりの検査をしない。直したあとに check_asset.py・make_catalog.py・check.py を回す。"""
 import argparse
@@ -19,6 +19,8 @@ def actual(dp, m):
     """実物から決まる項目だけを、今の meta にある物について返す。"""
     n = m["name"]
     out = {"files": {f: os.path.getsize(os.path.join(dp, f)) if os.path.isfile(os.path.join(dp, f)) else s for f, s in m["files"].items()}}
+    if os.path.isfile(os.path.join(dp, "action.json")) or "action.json" in m["files"]:    # 動きと状態の設定だけは、あれば足し、なければ外す
+        out["files"] = {f: os.path.getsize(os.path.join(dp, f)) for f in sorted({*m["files"], "action.json"}) if f != "action.json" or os.path.isfile(os.path.join(dp, f))}
     out["bytes"] = sum(out["files"].values())
     size, emb = lambda b: "%dx%d" % png_size(b), {}
     if os.path.isfile(os.path.join(dp, n + ".glb")):

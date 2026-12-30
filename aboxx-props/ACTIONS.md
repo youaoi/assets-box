@@ -73,4 +73,4 @@
 
 ## 直したあと
 
-`action.json` を足したり直したりしたら、`python3 tools/refresh_meta.py <素材名>` で `web/` を作り直し、同じコミットに入れます。無い動き・部品・素材の名前、決まりにない項目は、`tools/check_asset.py` が見つけます。
+`action.json` を足したり直したりしたら、`python3 tools/refresh_meta.py <素材名>` で `web/` と `meta.json` のファイルの一覧を直し、同じコミットに入れます。無い動き・部品・素材の名前、決まりにない項目は、`tools/check_asset.py` が見つけます。

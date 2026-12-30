@@ -79,8 +79,8 @@ def geometry(j, body):
 
 
 def asset_files(dp):
-    """素材のフォルダにある元のファイル。meta.json・action.json と、そこから作る Web 表示用（web/）は数えない。"""
-    return sorted(set(os.listdir(dp)) - {"meta.json", "action.json", "web"})
+    """素材のフォルダにある元のファイル。meta.json と、そこから作る Web 表示用（web/）は数えない。"""
+    return sorted(set(os.listdir(dp)) - {"meta.json", "web"})
 
 
 def web_source(dp):
