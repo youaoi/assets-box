@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from urllib.parse import quote, urlsplit
 
@@ -452,6 +453,40 @@ def item_page(cfg, t, items, shelf, words, v, base):
     return page(cfg, f'{name}｜{cfg["title"]}', desc, body, up, v, base, path, img, ["item.js"], "botsu" if bad else "", f"{name}｜{SHORT}", index=not bad)
 
 
+def git(*a):
+    r = subprocess.run(["git", "-C", ROOT, "-c", "core.quotepath=off", *a], capture_output=True, text=True)
+    return r.stdout.strip() if not r.returncode else ""
+
+
+def zip_part(cfg, g):
+    """台紙のページの「まとめて保存」。zip は置かず、中身の一覧だけを書く（まとめるのは assets/zip.js）。
+    取り寄せ先は、組み立てたときのコミットに固定する。あとから main が変わっても、大きさの合わない物や新旧の混ざった物にならない。"""
+    lic = f"{g['style']}/LICENSE"
+    files = [[f"{g['rel']}/{g['id']}.png", g["bytes"], f"{g['id']}.png"], [lic, os.path.getsize(os.path.join(ROOT, lic)), "LICENSE.txt"]]
+    for t in g["tai"]:
+        sakka = any("_sakka" in f for f in t["files"])
+        files += [[f"{t['rel']}/{f}", n, f"{t['id']}/{f}", *([1] if sakka and "_sakka" not in f else [])] for f, n in sorted(t["files"].items())]
+    known = set(git("ls-files", g["style"]).splitlines())
+    lost = [f[0] for f in files if known and f[0] not in known and not os.path.isfile(os.path.join(ROOT, f[0]))]
+    if lost:
+        sys.exit(f"gacha/{g['id']}: zip に入れるファイルがありません: {lost[:5]}")
+    readme = "\r\n".join([f"{g['title']}（ガチャの台紙 {g['maru']}）", "", f"{g['id']}.png  台紙（{PX}×{PX}）", *(f"{t['id']}/  {t['title']}" for t in g["tai"]), "",
+                          "ファイルの種類", "  _sakka が付く物  作家性版（縫い目などの飾り付き）。付かない物は通常版", "  .glb  3Dモデル（絵、骨、16の動き入り）。これだけで使えます", "  _base.png・_zone.png・_iro.json  色を替えるときに使う絵と値", "",
+                          "使うときの表記", "  " + credit_line(g["lic"]), "  色や形を変えたときは、「一部改変」と書き添えてください。くわしくは LICENSE.txt", "", f"https://github.com/{cfg['repository']}", ""])
+    data = {"base": f"https://raw.githubusercontent.com/{cfg['repository']}/{git('rev-parse', 'HEAD') or cfg['branch']}/", "name": f"gacha_{g['id']}", "readme": readme, "files": files}
+    size = lambda every: sum(f[1] for f in files if every or len(f) < 4)  # noqa: E731
+    about = lambda n: f"約{n / 1048576:.0f}\u00a0MB"  # noqa: E731
+    return f"""<section id="zip" class="zip" data-state="idle"><h2>まとめて保存</h2>
+<p>台紙と、載っているおもちゃ{len(g["tai"])}体のファイルを、1つの zip にまとめます。</p>
+<div class="dls"><button type="button" class="dl" data-zip="sakka"><b>作家性版だけ</b><span>ゲームで使う分<br>{about(size(False))}</span></button><button type="button" class="dl" data-zip="all"><b>全部</b><span>通常版も入る<br>{about(size(True))}</span></button></div>
+<p id="zipsay" role="status"></p>
+<progress id="zipbar" aria-label="集めた量" hidden></progress>
+<button type="button" id="zipstop" hidden>やめる</button>
+<a id="zipsave" class="dl" hidden><b>zipを保存</b></a>
+<noscript><p>まとめて保存するには、JavaScript が要ります。</p></noscript>
+<script type="application/json" id="zipdata">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script></section>"""
+
+
 def gacha_page(cfg, g, gacha, shelf, v, base):
     """台紙 1 枚のページ。大きく見て、保存して、載っているおもちゃへ行ける。"""
     up, q, path = "../../", f"?v={g['key']}", f"gacha/{g['id']}/"
@@ -465,6 +500,7 @@ def gacha_page(cfg, g, gacha, shelf, v, base):
 <div class="panel">
 <div class="name"><h1>{esc(g["title"])}</h1><p>ガチャの台紙 {esc(g["maru"])}</p></div>
 <section><h2>ファイル</h2><div class="dls"><a class="dl" href="https://github.com/{repo}/raw/{br}/{g["rel"]}/{g["id"]}.png"><b>台紙を保存</b><span>PNG {PX}×{PX}、{mb(g["bytes"])}</span></a></div></section>
+{zip_part(cfg, g)}
 <section><h2>ライセンス</h2><p>{lic_link(g["lic"])}、著者名は {esc(g["lic"]["author"])} です。使うときは次の1行を表示してください。</p>
 <p class="credit" id="credit">{esc(credit_line(g["lic"]))}</p></section>
 </div>
@@ -474,7 +510,7 @@ def gacha_page(cfg, g, gacha, shelf, v, base):
 {footer([shelf])}"""
     img = (f"{path}share.jpg{q}", 1200, 630, f'{g["title"]}のガチャの台紙') if g.get("small") else (f"{path}l.webp{q}", 1440, 1440, f'{g["title"]}のガチャの台紙')
     desc = f'木のおもちゃ「{g["title"]}」{g["maru"]}を1枚にまとめた、正方形のガチャの台紙です。{"、".join(t["title"] for t in g["tai"][:5])}など。{g["lic"]["name"]} © {g["lic"]["author"]}'
-    return page(cfg, f'{g["title"]}のガチャの台紙｜{cfg["title"]}', desc, body, up, v, base, path, img, share=f'{g["title"]}のガチャの台紙｜{SHORT}')
+    return page(cfg, f'{g["title"]}のガチャの台紙｜{cfg["title"]}', desc, body, up, v, base, path, img, ["zip.js"], share=f'{g["title"]}のガチャの台紙｜{SHORT}')
 
 
 def lost_page(cfg, v, base, has):
@@ -672,7 +708,7 @@ def main():
     os.makedirs(os.path.join(out, "items"))
     if bad:
         os.makedirs(os.path.join(out, "botsu"))
-    v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js", *("assets/" + n for n in ICONS)), words()
+    v, w = file_hash("assets/style.css", "assets/list.js", "assets/item.js", "assets/zip.js", *("assets/" + n for n in ICONS)), words()
     for t in items + bad:
         t["data"] = load(ROOT, t["rel"], "web", "web.json")
         check_web(t)

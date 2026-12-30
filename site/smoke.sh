@@ -104,3 +104,17 @@ for id in bear cpu_robot zataku-table toy-tile-tray stained-lamp; do
   s=$(chrome --dump-dom "$u/items/$id/" | grep -o 'data-state="[a-z]*"' || true)
   echo "$id の 3D: $s"; [ "$s" = 'data-state="ready"' ]
 done
+
+# まとめて保存（zip）: まとめた物を、別の道具で開いて中身を比べる
+z=$(mktemp -d)
+node --input-type=module -e '
+import { pack, crc32 } from "'"$PWD"'/site/assets/zip.js"; import fs from "fs";
+const f = (name, b) => ({ name, size: b.length, crc: crc32(b), blob: new Blob([b]) });
+fs.writeFileSync(process.argv[1], Buffer.from(await pack([f("a/台紙.txt", new TextEncoder().encode("忍びの里")), f("a/b/0.bin", new Uint8Array(70000).map((_, i) => i * 7)), f("a/kara", new Uint8Array(0))]).arrayBuffer()));' "$z/t.zip"
+python3 - "$z/t.zip" <<'P'
+import sys, zipfile
+z = zipfile.ZipFile(sys.argv[1])
+ok = z.testzip() is None and z.namelist() == ["a/台紙.txt", "a/b/0.bin", "a/kara"] and z.read("a/台紙.txt").decode() == "忍びの里" and z.read("a/b/0.bin") == bytes(i * 7 % 256 for i in range(70000))
+print("zip のまとめ方", "よし" if ok else "NG")
+sys.exit(not ok)
+P
