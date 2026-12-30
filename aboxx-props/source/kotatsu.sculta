@@ -1,3 +1,0 @@
-# コタツの天板（Sculta v0.5.1。単位 m）。布団・材質・焼き込みは kotatsu.py
-# 出し方: sculta eval --scene --out kotatsu_shape.glb kotatsu.sculta
-top = rect2d(0.84, 0.84, r=0.055, segs=8) | extrude2d(0.352, 0.388) | bevel(sharp, 0.007, segs=3)
