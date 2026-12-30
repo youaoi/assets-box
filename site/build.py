@@ -244,6 +244,9 @@ def lic_link(lic):
     return f'<a rel="license" href="{esc(lic["url"])}deed.ja">{esc(lic["name"])}</a>'
 
 
+# 保存のボタンに添える絵（自作。飾りなので読み上げない）。下向きの矢印が、受け皿に入る形。線の太さと大きさは、下のコピーの絵とそろえる
+SAVE = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M12 4v10.5M7.5 10.5L12 15l4.5-4.5M4 15.5v2A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>')
 # コピーのボタンの絵（自作）。重なった 2 枚の四角、できたときのチェック、できなかったときの「！」。どれを出すかは css が決める
 COPY = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
         '<g class="i0"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15A1.5 1.5 0 0 1 4 13.5v-7A2.5 2.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5"/></g>'
@@ -412,7 +415,7 @@ def item_page(cfg, t, items, shelf, words, v, base):
     fl, size = t["files"], dims(t)
     note = "棚の画面に置いたときの大きさです。実物の寸法ではありません。" if t["unit"] == "px" else ""
     sized = f'<section><h2>大きさ</h2><ul class="size">{"".join(f"<li>{f"<b>{esc(n)}</b>" if n else ""}{esc(x)}</li>" for n, _s, x in size)}</ul>{f"<p>{note}</p>" if note else ""}</section>' if size else ""
-    main_dl = "".join(f'<a class="dl" href="{esc(raw(f))}"><b>{lab}</b><span>{f.rsplit(".", 1)[1].upper()} {mb(fl[f])}</span></a>' for f, lab in big)
+    main_dl = "".join(f'<a class="dl sv" href="{esc(raw(f))}">{SAVE}<b>{lab}</b><span>{f.rsplit(".", 1)[1].upper()} {mb(fl[f])}</span></a>' for f, lab in big)
     rest = [f'<li><a href="{esc(raw(f))}">{esc(f)}</a> <span>{esc(name(f))}、{mb(fl[f])}</span></li>' for f in sorted(set(fl) - {f for f, _ in big})]
     more = f'<details><summary>{rest_label}（{len(rest)}個）</summary><ul class="rest">{"".join(rest)}</ul></details>' if rest else ""
     same = [x for x in items if x["style"] == t["style"] and x["group"] == t["group"]]
@@ -511,11 +514,11 @@ def zip_part(cfg, g):
     about = lambda n: f"約{n / 1048576:.0f}\u00a0MB"  # noqa: E731
     return f"""<section id="zip" class="zip" data-state="idle"><h2>まとめて保存</h2>
 <p>台紙と、載っているおもちゃ{len(g["tai"])}体のファイルを、1つの zip にまとめます。</p>
-<div class="dls"><button type="button" class="dl" data-zip="sakka"><b>作家性版だけ</b><span>ゲームで使う分<br>{about(size(False))}</span></button><button type="button" class="dl" data-zip="all"><b>全部</b><span>通常版も入る<br>{about(size(True))}</span></button></div>
+<div class="dls"><button type="button" class="dl sv" data-zip="sakka">{SAVE}<b>作家性版だけ</b><span>ゲームで使う分<br>{about(size(False))}</span></button><button type="button" class="dl sv" data-zip="all">{SAVE}<b>全部</b><span>通常版も入る<br>{about(size(True))}</span></button></div>
 <p id="zipsay" role="status"></p>
 <progress id="zipbar" aria-label="集めた量" hidden></progress>
 <button type="button" id="zipstop" hidden>やめる</button>
-<a id="zipsave" class="dl" hidden><b>zipを保存</b></a>
+<a id="zipsave" class="dl sv" hidden>{SAVE}<b>zipを保存</b></a>
 <noscript><p>まとめて保存するには、JavaScript が要ります。</p></noscript>
 <script type="application/json" id="zipdata">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script></section>"""
 
@@ -532,7 +535,7 @@ def gacha_page(cfg, g, gacha, shelf, v, base):
 <div class="sheet"><img src="l.webp{q}" alt="{esc(g["title"])}のガチャの台紙。{esc("、".join(t["title"] for t in g["tai"]))}が載っています" width="{WEB}" height="{WEB}"></div>
 <div class="panel">
 <div class="name"><h1>{esc(g["title"])}</h1><p>ガチャの台紙 {esc(g["maru"])}</p></div>
-<section><h2>ファイル</h2><div class="dls"><a class="dl" href="https://github.com/{repo}/raw/{br}/{g["rel"]}/{g["id"]}.png"><b>台紙を保存</b><span>PNG {PX}×{PX}、{mb(g["bytes"])}</span></a></div></section>
+<section><h2>ファイル</h2><div class="dls"><a class="dl sv" href="https://github.com/{repo}/raw/{br}/{g["rel"]}/{g["id"]}.png">{SAVE}<b>台紙を保存</b><span>PNG {PX}×{PX}、{mb(g["bytes"])}</span></a></div></section>
 {zip_part(cfg, g)}
 {cli_part(cfg, g["tai"], g["tai"], g)}
 <section><h2>ライセンス</h2><p>{lic_link(g["lic"])}、著者名は {esc(g["lic"]["author"])} です。使うときは次の1行を表示してください。</p>
@@ -609,6 +612,8 @@ def check_pages(out, items, base, gacha=()):
             pres, btns = re.findall(r'<pre id="([^"]+)"', s), re.findall(r'data-copy="([^"]+)"', s)     # コピーして使う文の枠には、必ずボタンが付く
             if s.count("<pre") != len(pres) or sorted(pres) != sorted(btns) or len(set(pres)) != len(pres) or (pres and "copy.js" not in s) or s.count(COPY) != len(btns) or re.search(r"<button[^>]*data-copy[^>]*>[^<]", s) or "https://creativecommons.org/licenses/by-sa/4.0/)" in re.sub(r"<pre.*?</pre>|<script.*?</script>", "", s, flags=re.S):
                 bad.append(f"{rel}: コピーして使う文に、コピーのボタンがない")
+            if len(re.findall(r'<(?:a|button)[^>]*(?:class="dl[^>]*/raw/|data-zip=|id="zipsave")[^>]*>', s)) != s.count(SAVE) or s.count(SAVE) != s.count('class="dl sv"'):
+                bad.append(f"{rel}: 保存のボタンに、保存の絵がない")
     for g in gacha:             # 台紙から載っている体へ、体と見出しから台紙へ、互いにつながっているか
         s = text(out, "gacha", g["id"], "index.html")
         bad += [f"gacha/{g['id']}: {t['id']} へのリンクがない" for t in g["tai"] if f'href="../../items/{t["id"]}/"' not in s]

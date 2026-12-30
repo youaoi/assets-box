@@ -141,6 +141,9 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .dl { display: block; background: var(--on); color: var(--on-ink); text-decoration: none; border-radius: var(--r); padding: 10px 16px; line-height: 1.45; }
 .dl b { display: block; }
 .dl span { font-size: 14px; }
+.sv { display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; align-items: center; }
+.sv svg { grid-row: 1 / span 2; }
+.sv b, .sv span { grid-column: 2; }
 button.dl { border: 0; font: inherit; text-align: left; }
 .zip .dls { margin-top: 10px; }
 .zip > .dl { margin-top: 10px; }
