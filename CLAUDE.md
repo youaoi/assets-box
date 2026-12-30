@@ -1,4 +1,4 @@
-# assets-box（ASOBI BOXX（仮）の自作素材の保管庫・作業場）
+# assets-box（ASOBI BOXX（仮）の自作素材の置き場・作業場）
 
 日本語（敬語）で、結論から答えます。
 
@@ -39,7 +39,7 @@
 
 - **外部素材・外部由来の物を置かない**（Kenney・gobkit・OpenGameArt・購入素材・写真・外部のフォントや音・cc0-props の素材そのもの。CC0 でも）。出どころが「自作」と確かに言えない物は置かず、ユーザーに報告する。
 - **秘密・個人情報・ユーザーの絶対パスを書かない**（スクリプト・meta・文書・コミットのメール）。コミットのメールは GitHub の noreply のまま。
-- **リポジトリの公開範囲を変えない。** 変えるのはユーザー（手順は `PUBLISH_CHECKLIST.md` の §6）。履歴の作り直しや force push もしない。
+- **リポジトリの公開範囲を変えない。** 変えるのはユーザー（手順は `PUBLISH_CHECKLIST.md` の §5）。履歴の作り直しや force push もしない。
 - **ライセンスを変えない。** ライセンスはスタイルごとに決める（`Potteri-wood-toys/`・`Potteri-wood-toys-lite/`・`aboxx-game-kits/`・`aboxx-props/` のどれも CC BY-SA 4.0・著者名 youaoi）。**自作の物を CC0 にしない**（ユーザーの決定 2026-12-30。`tools/check.py` が NG にする。例外は無改変の外部コード `vendor/` だけ）。全体の `LICENSE` は置かない。変えるのはユーザーの決定。
 - **課金・外部サービスの登録・秘密の登録をしない。** Git LFS を有効にしない（必要なら提案だけ。`tools/README.md` の判断を見る）。
 - **道具の本体（Blender・Sculta・Godot）を置かない。** Sculta は GPL-3.0。入手元とバージョンを書くだけ。
