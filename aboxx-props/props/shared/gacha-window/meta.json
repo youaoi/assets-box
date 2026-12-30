@@ -27,12 +27,11 @@
     "Glass"
   ],
   "files": {
-    "action.json": 813,
     "gacha-window.glb": 183204,
     "gacha-window_albedo.png": 2148,
     "gacha-window_ao-roughness-metallic.png": 63323
   },
-  "bytes": 249488,
+  "bytes": 248675,
   "adoption_cards": [],
   "app_status": "未採用（保管のみ）",
   "app_paths": [

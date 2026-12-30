@@ -300,6 +300,9 @@ def convert(src, force=False):
     data["files"] = sorted(os.listdir(tmp))
     with open(os.path.join(tmp, "web.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    t = max(os.path.getmtime(os.path.join(src, f)) for f in meta["files"])
+    for f in os.listdir(tmp):
+        os.utime(os.path.join(tmp, f), (t, t))
     shutil.rmtree(dest, ignore_errors=True)
     os.rename(tmp, dest)
     return True

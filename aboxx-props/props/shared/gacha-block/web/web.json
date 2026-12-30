@@ -1,5 +1,5 @@
 {
- "source": "f0b4ea535a75032d420388af5046b354c3543bae64bf234e9d591f7d1edc5b32",
+ "source": "df5df5cebf7ff6127db192cfc7f448ef04d733755c832c2c8f268fa8554261c4",
  "form": "pbr",
  "triangles": 3505,
  "texture": "512x512",
@@ -47,6 +47,7 @@
   "turn",
   "roll"
  ],
+ "daishi": "shinkai",
  "files": [
   "albedo-gacha-block-hakaba.webp",
   "albedo-gacha-block-junkfood.webp",

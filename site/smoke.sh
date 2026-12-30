@@ -105,48 +105,30 @@ for id in bear cpu_robot zataku-table toy-tile-tray stained-lamp; do
   echo "$id の 3D: $s"; [ "$s" = 'data-state="ready"' ]
 done
 
-# 動きと状態（action.json）のある素材の全部: ボタンが出て、続けて押しても崩れず、終わりまで動く。止める状態では動かず、戻すと動く。ない素材には何も出ない
-acts=$(cd "$(dirname "$0")/.." && python3 - <<'P'
-import glob, json, os
-print(json.dumps({p.split(os.sep)[-2]: json.load(open(p, encoding="utf-8")) for p in glob.glob("*/**/action.json", recursive=True)}, ensure_ascii=False))
-P
-)
-cat > "$site/_sp_act.html" <<HTML
-<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;width:390px;height:844px}</style><iframe></iframe><script>const ACTS = $acts;</script>
-HTML
-cat >> "$site/_sp_act.html" <<'HTML'
-<script>
+# ガチャの台: 「まわす」を続けて何度押しても 1 回だけ動き、途中でシリーズを替えても最後まで動き、もう一度まわせる
+cat > "$site/_sp_gacha.html" <<'HTML'
+<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;width:390px;height:844px}</style><iframe></iframe><script>
 const f = document.querySelector('iframe'), wait = t => new Promise(r => setTimeout(r, t)), bad = [];
 (async () => {
-  for (const [id, a] of [...Object.entries(ACTS), ['zataku-table', {}]]) {
+  for (const id of ['gacha-block', 'gacha-window', 'gacha-dome']) {
     await new Promise(r => { f.onload = r; f.src = './items/' + id + '/'; });
     // この確認は時計を早回しにするので、画面の描き直しを待つ動きも、同じ時計で進める
     f.contentWindow.requestAnimationFrame = g => f.contentWindow.setTimeout(() => g(f.contentWindow.performance.now()), 16);
-    f.contentWindow.cancelAnimationFrame = f.contentWindow.clearTimeout;
-    const d = f.contentDocument, until = async t => { for (let i = 0; i < 100 && !t(); i++) await wait(100); return t(); }, ng = t => bad.push(id + ' ' + t);
-    if (!await until(() => d.getElementById('stage').dataset.state === 'ready')) { ng('始まらない'); continue; }
-    const act = [...d.querySelectorAll('#acts button')].filter(b => !b.hidden), st = [...d.querySelectorAll('#states button')], cap = d.getElementById('cap'), off = b => b.getAttribute('aria-disabled') === 'true';
-    if (act.length !== (a.actions || []).length || st.length !== (a.states || []).length) { ng('ボタンの数'); continue; }
-    for (const [i, b] of act.entries()) {
-      const x = a.actions[i], end = () => b.textContent === x.name && !off(b);
-      b.click(); await wait(300);
-      if (x.skip ? b.textContent !== 'とばす' : !off(b)) ng(x.name + ' 押しても動かない');
-      if (x.skip) { b.click(); await wait(50); if (!end()) ng(x.name + ' 飛ばせない'); b.click(); } else { b.click(); b.click(); }
-      if (d.querySelectorAll('#ver button').length > 1) { const to = d.querySelector('#ver [aria-pressed=false]'); to.click(); if (!await until(() => to.getAttribute('aria-pressed') === 'true')) ng('途中の貼り替え'); }
-      if (!await until(end) || x.done && cap.textContent !== x.done && !d.querySelector('#ver')) ng(x.name + ' 終わらない');
-      b.click(); await wait(100); if (!await until(end)) ng(x.name + ' 2 回目');
-    }
-    for (const i of [...st.keys(), 0]) {
-      st[i].click(); if (!await until(() => st[i].getAttribute('aria-pressed') === 'true')) { ng(a.states[i].name + ' 替わらない'); continue; }
-      const stop = a.states[i].stop;
-      if (act.some(b => off(b) !== !!stop) || stop && cap.textContent !== stop) ng(a.states[i].name + ' ボタンの止まり方');
-    }
+    const d = f.contentDocument, until = async t => { for (let i = 0; i < 100 && !t(); i++) await wait(100); return t(); };
+    const b = d.getElementById('mawasu'), cap = d.getElementById('cap'), end = () => cap.textContent === 'カプセルが出ました' && !b.hasAttribute('aria-disabled');
+    if (!await until(() => d.getElementById('stage').dataset.state === 'ready') || !b || b.hidden || b.disabled) { bad.push(id + ' 始まらない'); continue; }
+    if (d.querySelectorAll('#ver button').length < 18 || d.querySelectorAll('#ver [aria-pressed=true]').length !== 1) bad.push(id + ' シリーズ');
+    b.click(); b.click(); await wait(300); b.click();
+    if (b.getAttribute('aria-disabled') !== 'true') bad.push(id + ' 押しても動かない');
+    const to = d.querySelector('#ver [aria-pressed=false]'); to.click();
+    if (!await until(() => !b.hasAttribute('aria-disabled')) || to.getAttribute('aria-pressed') !== 'true') bad.push(id + ' 途中の貼り替え');
+    b.click(); if (!await until(end)) bad.push(id + ' 2 回目（' + cap.textContent + '）');
   }
-  document.body.dataset.sp = bad.length ? 'NG ' + bad.join('、') : 'よし（' + Object.keys(ACTS).length + '点）';
+  document.body.dataset.sp = bad.length ? 'NG ' + bad.join('、') : 'まわすよし';
 })();
 </script>
 HTML
-s=$(chrome --virtual-time-budget=150000 --dump-dom "$u/_sp_act.html" | grep -o 'data-sp="[^"]*"' || true); echo "動きと状態: $s"; case "$s" in 'data-sp="よし'*) ;; *) exit 1;; esac
+s=$(chrome --virtual-time-budget=90000 --dump-dom "$u/_sp_gacha.html" | grep -o 'data-sp="[^"]*"' || true); echo "ガチャの台: $s"; [ "$s" = 'data-sp="まわすよし"' ]
 
 # まとめて保存（zip）: まとめた物を、別の道具で開いて中身を比べる
 z=$(mktemp -d)

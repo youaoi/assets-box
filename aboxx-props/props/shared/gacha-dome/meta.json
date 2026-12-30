@@ -27,12 +27,11 @@
     "Dome"
   ],
   "files": {
-    "action.json": 808,
     "gacha-dome.glb": 293748,
     "gacha-dome_albedo.png": 2132,
     "gacha-dome_ao-roughness-metallic.png": 106162
   },
-  "bytes": 402850,
+  "bytes": 402042,
   "adoption_cards": [],
   "app_status": "未採用（保管のみ）",
   "app_paths": [

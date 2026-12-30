@@ -67,7 +67,6 @@
     "Glass"
   ],
   "files": {
-    "action.json": 812,
     "gacha-block-hakaba_albedo.png": 2074,
     "gacha-block-junkfood_albedo.png": 2075,
     "gacha-block-kodai_albedo.png": 2086,
@@ -90,7 +89,7 @@
     "gacha-block_albedo.png": 2066,
     "gacha-block_ao-roughness-metallic.png": 68074
   },
-  "bytes": 293088,
+  "bytes": 292276,
   "adoption_cards": [],
   "app_status": "未採用（保管のみ）",
   "app_paths": [

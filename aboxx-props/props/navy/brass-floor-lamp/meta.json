@@ -35,14 +35,13 @@
     "brass-floor-lamp"
   ],
   "files": {
-    "action.json": 98,
     "brass-floor-lamp.glb": 511172,
     "brass-floor-lamp_albedo.png": 199309,
     "brass-floor-lamp_ao-roughness-metallic.png": 86113,
     "brass-floor-lamp_emission.png": 79634,
     "brass-floor-lamp_normal.png": 40473
   },
-  "bytes": 916799,
+  "bytes": 916701,
   "adoption_cards": [],
   "app_status": "使用中",
   "app_paths": [

@@ -1,5 +1,5 @@
 {
- "source": "b411bdd22bc5656778dfc5c2da5ea25f6e19ff0feab17de604b07e95bc9351a9",
+ "source": "481332d3380cca5bdc387e1ee3512c08d73778577bf893624c9239a966bc8cc1",
  "form": "pbr",
  "triangles": 6173,
  "texture": "512x512",
@@ -24,6 +24,9 @@
  ],
  "maps": [
   "arm"
+ ],
+ "moves": [
+  "celebrate"
  ],
  "files": [
   "albedo.webp",

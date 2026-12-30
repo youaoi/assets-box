@@ -35,14 +35,13 @@
     "stand-lamp"
   ],
   "files": {
-    "action.json": 98,
     "stand-lamp-tripod.glb": 590628,
     "stand-lamp-tripod_albedo.png": 255144,
     "stand-lamp-tripod_ao-roughness-metallic.png": 75614,
     "stand-lamp-tripod_emission.png": 120100,
     "stand-lamp-tripod_normal.png": 52394
   },
-  "bytes": 1093978,
+  "bytes": 1093880,
   "adoption_cards": [],
   "app_status": "使用中（アッシュの灯りだけ）",
   "app_paths": [

@@ -1,5 +1,5 @@
 {
- "source": "08c3eef5a8adbe437f16297f739fc2316342b5e362b30a5e1fb74e8bc0d81c46",
+ "source": "e1701046324adc59bc424aae544cbd21d958af3b64fce32c5a789682600a14e5",
  "form": "pbr",
  "triangles": 3634,
  "texture": "512x512",
@@ -29,6 +29,7 @@
   "turn",
   "roll"
  ],
+ "daishi": "junkfood",
  "files": [
   "albedo.webp",
   "arm.webp",

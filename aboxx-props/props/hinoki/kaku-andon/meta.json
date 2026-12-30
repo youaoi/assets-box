@@ -35,14 +35,13 @@
     "kaku-andon"
   ],
   "files": {
-    "action.json": 98,
     "kaku-andon.glb": 500824,
     "kaku-andon_albedo.png": 250141,
     "kaku-andon_ao-roughness-metallic.png": 95503,
     "kaku-andon_emission.png": 64596,
     "kaku-andon_normal.png": 10647
   },
-  "bytes": 921809,
+  "bytes": 921711,
   "adoption_cards": [],
   "app_status": "使用中",
   "app_paths": [

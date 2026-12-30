@@ -79,7 +79,7 @@
 4. カプセルの色は `gacha-capsule-<aka・ki・ao・mido・pin・mura・daidai>_albedo.png` で替える。
 5. 動かすのは、選んだ 1 台だけにする。カプセルも 1 個あれば足りる。
 
-動きは、カタログサイトの [横長ブロック](https://youaoi.github.io/assets-box/items/gacha-block/)・[まど上](https://youaoi.github.io/assets-box/items/gacha-window/)・[まるカプセル](https://youaoi.github.io/assets-box/items/gacha-dome/) のページで「まわす」を押すと見られます。18 シリーズの台紙と、売り切れの姿（中が空で、札を貼った台）にも切り替えられます。
+動きは、カタログサイトの [横長ブロック](https://youaoi.github.io/assets-box/items/gacha-block/)・[まど上](https://youaoi.github.io/assets-box/items/gacha-window/)・[まるカプセル](https://youaoi.github.io/assets-box/items/gacha-dome/) のページで「まわす」を押すと見られます。18 シリーズの台紙も貼り替えられます。
 
 画面の切り替え・音・振動・結果の表示は、ゲーム側で作ります。横長ブロックのカプセルは左の壁をすり抜けて入るので、**右側の斜めから口をのぞき込む角度では使わない**でください（正面と、まん中より左からは見えません）。
 

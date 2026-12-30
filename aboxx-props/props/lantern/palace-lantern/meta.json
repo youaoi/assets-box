@@ -35,14 +35,13 @@
     "palace-lantern"
   ],
   "files": {
-    "action.json": 98,
     "palace-lantern.glb": 589644,
     "palace-lantern_albedo.png": 302747,
     "palace-lantern_ao-roughness-metallic.png": 117831,
     "palace-lantern_emission.png": 18581,
     "palace-lantern_normal.png": 29040
   },
-  "bytes": 1057941,
+  "bytes": 1057843,
   "adoption_cards": [],
   "app_status": "使用中",
   "app_paths": [
