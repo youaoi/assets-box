@@ -244,9 +244,15 @@ def lic_link(lic):
     return f'<a rel="license" href="{esc(lic["url"])}deed.ja">{esc(lic["name"])}</a>'
 
 
+# コピーのボタンの絵（自作）。重なった 2 枚の四角、できたときのチェック、できなかったときの「！」。どれを出すかは css が決める
+COPY = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<g class="i0"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15A1.5 1.5 0 0 1 4 13.5v-7A2.5 2.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5"/></g>'
+        '<path class="i1" d="M5 12.5l4.7 4.7L19.5 7"/><path class="i2" d="M12 5v8.5M12 18.5v.01"/></svg>')
+
+
 def snippet(what, label, text_):
     """コピーして使う文の枠。右上にコピーのボタンが付く（assets/copy.js）。"""
-    return (f'<div class="snip"><p><b>{esc(label)}</b><button type="button" data-copy="{what}" aria-label="{esc(label)}をコピー">コピー</button><span class="said" role="status"></span></p>'
+    return (f'<div class="snip"><p><b>{esc(label)}</b><button type="button" data-copy="{what}" aria-label="{esc(label)}をコピー" title="コピー">{COPY}</button><span class="said" role="status"></span></p>'
             f'<pre id="{what}">{esc(text_)}</pre></div>')
 
 
@@ -601,7 +607,7 @@ def check_pages(out, items, base, gacha=()):
                 if meta["og:url"] + "index.html" != base + rel:
                     bad.append(f"{rel}: og:url が場所と違う {meta['og:url']}")
             pres, btns = re.findall(r'<pre id="([^"]+)"', s), re.findall(r'data-copy="([^"]+)"', s)     # コピーして使う文の枠には、必ずボタンが付く
-            if s.count("<pre") != len(pres) or sorted(pres) != sorted(btns) or len(set(pres)) != len(pres) or (pres and "copy.js" not in s) or "https://creativecommons.org/licenses/by-sa/4.0/)" in re.sub(r"<pre.*?</pre>|<script.*?</script>", "", s, flags=re.S):
+            if s.count("<pre") != len(pres) or sorted(pres) != sorted(btns) or len(set(pres)) != len(pres) or (pres and "copy.js" not in s) or s.count(COPY) != len(btns) or re.search(r"<button[^>]*data-copy[^>]*>[^<]", s) or "https://creativecommons.org/licenses/by-sa/4.0/)" in re.sub(r"<pre.*?</pre>|<script.*?</script>", "", s, flags=re.S):
                 bad.append(f"{rel}: コピーして使う文に、コピーのボタンがない")
     for g in gacha:             # 台紙から載っている体へ、体と見出しから台紙へ、互いにつながっているか
         s = text(out, "gacha", g["id"], "index.html")

@@ -125,11 +125,16 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .facts dd { font-weight: 800; font-size: 22px; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .facts small { display: block; font-size: 12px; color: var(--soft); }
 .snip { position: relative; background: var(--panel); border-radius: var(--r-s); margin: 10px 0; color: var(--ink); }
-.snip > p { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; padding: 6px 6px 6px 14px; border-bottom: 1.5px solid var(--ground); font-size: 14px; }
-.snip button { min-width: 9.4em; font-size: 14px; font-weight: 700; color: var(--on); border-color: var(--on); }
-.snip button.ok { background: var(--on); color: var(--on-ink); }
-.said { flex-basis: 100%; font-size: 13px; color: var(--soft); }
-.snip button.ok + .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.snip > p { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; padding: 3px 4px 3px 14px; border-bottom: 1.5px solid var(--ground); font-size: 14px; }
+.snip button { display: grid; place-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--on); }
+.snip button:hover { background: var(--ground); }
+.snip button[data-state=ok] { background: var(--on); color: var(--on-ink); }
+.snip button[data-state=ng] { background: #9a3b2c; color: #fff; }
+.snip svg { display: block; }
+.i1, .i2, [data-state=ok] .i0, [data-state=ng] .i0 { display: none; }
+[data-state=ok] .i1, [data-state=ng] .i2 { display: inline; }
+.said { flex-basis: 100%; padding-right: 8px; font-size: 13px; color: var(--soft); }
+.snip button[data-state=ok] + .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .snip pre { margin: 0; padding: 10px 14px 12px; font-size: 14px; line-height: 1.6; font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 15em; overflow-y: auto; }
 #cli { font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .dls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }

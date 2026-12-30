@@ -133,7 +133,7 @@ const f = document.querySelector('iframe'), wait = t => new Promise(r => setTime
     for (const b of all) {
       const pre = d.getElementById(b.dataset.copy); b.click(); await wait(50); n++;
       const r = b.getBoundingClientRect(), q = pre.getBoundingClientRect();
-      if (got !== pre.textContent || /&(amp|quot|lt|gt);/.test(got) || (b.dataset.copy === 'cli' && got.split('\n').length !== 2) || b.textContent !== 'コピーしました' || r.height < 44 || r.right > 390 || r.bottom > q.top + 1) bad.push(p + b.dataset.copy);
+      if (got !== pre.textContent || /&(amp|quot|lt|gt);/.test(got) || (b.dataset.copy === 'cli' && got.split('\n').length !== 2) || b.dataset.state !== 'ok' || b.getAttribute('aria-label') !== 'コピーしました' || b.textContent.trim() || r.width < 44 || r.height < 44 || r.right > 390 || r.bottom > q.top + 1) bad.push(p + b.dataset.copy);
     }
   }
   document.body.dataset.sp = bad.length ? 'NG ' + bad.join('、') : 'コピーよし（' + n + 'か所）';
