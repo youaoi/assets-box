@@ -136,6 +136,7 @@ summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
 .botsu .shelf .card a::before { content: "ボツ"; position: absolute; left: 8px; top: 8px; z-index: 1; }
 .botsu .shelf .card a::before, .stamp { background: var(--on); color: var(--on-ink); font-size: 13px; font-weight: 800; line-height: 1.5; padding: 1px 9px; border-radius: 7px; }
 [data-n="4"] .botsu .shelf .card a::before, [data-n="5"] .botsu .shelf .card a::before { left: 4px; top: 4px; font-size: 11px; padding: 0 5px; border-radius: 5px; }
+[data-n="5"] .botsu .shelf .card a::before { top: auto; bottom: 4px; }      /* 小さい絵では、顔にかからないように下へ */
 .botsu .card img { filter: saturate(.75); }
 .why { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; line-height: 1.5; font-weight: 500; }
 .whybox { background: var(--panel); border-radius: var(--r); padding: 16px 18px !important; margin-top: 20px; }

@@ -47,13 +47,13 @@ try {
   const d = new DOMParser().parseFromString(await (await fetch('./')).text(), 'text/html'), href = d.querySelector('link[href*="text="]').getAttribute('href');
   const t = [...new URL(href).searchParams.get('text')], faces = [...(await (await fetch(href)).text()).matchAll(/font-weight: (\d+)[^}]*?url\(([^)]+)\)/g)];
   for (const [, weight, u] of faces) document.fonts.add(await new FontFace('Sub', `url(${u})`, { weight }).load());
-  // 160px で描いて 4 分の 1 に縮めてから比べる（小さく描くと、縁の丸め方の差だけで違って見える）
+  // 160px で描いて 4 分の 1 に縮めてから比べる（小さく描くと、縁の丸め方の差だけで違って見える。縮めても 18 点ほどの差は残る。字が欠けると数百点になる）
   const make = n => { const c = Object.assign(document.createElement('canvas'), { width: n, height: n }); return c.getContext('2d', { willReadFrequently: true }); }, x = make(256), y = make(64);
   const draw = (f, w, ch) => { x.clearRect(0, 0, 256, 256); x.font = `${w} 160px "${f}", monospace`; x.fillText(ch, 32, 184); y.clearRect(0, 0, 64, 64); y.drawImage(x.canvas, 0, 0, 64, 64); return [x.measureText(ch).width, y.getImageData(0, 0, 64, 64).data]; };
   const bad = [];
   for (const w of [500, 700, 800]) {
     const got = await document.fonts.load(`${w} 40px "M PLUS Rounded 1c"`, t.join('')); if (!got.length) throw new Error('全部の字のフォントが届かない');
-    for (const ch of t) { const [a, p] = draw('M PLUS Rounded 1c', w, ch), [b, q] = draw('Sub', w, ch); let ink = 0; for (let i = 3; i < p.length; i += 4) ink += Math.abs(p[i] - q[i]) > 110; if (Math.abs(a - b) > .5 || ink > 2) bad.push([ink, ch, w, a - b]); }
+    for (const ch of t) { const [a, p] = draw('M PLUS Rounded 1c', w, ch), [b, q] = draw('Sub', w, ch); let ink = 0; for (let i = 3; i < p.length; i += 4) ink += Math.abs(p[i] - q[i]) > 110; if (Math.abs(a - b) > .5 || ink > 40) bad.push([ink, ch, w, a - b]); }
   }
   say(faces.length === 3 && !bad.length ? `字の形よし（${t.length}種類）` : `字の形が違う ${bad.length}: ` + bad.sort((a, b) => b[0] - a[0]).slice(0, 20).map(b => b[1] + b[2] + ':' + b[0]).join(' ') + ' 幅が違う ' + bad.filter(b => Math.abs(b[3]) > .5).length);
   for (const [, ch, w] of bad.slice(0, 16)) document.body.insertAdjacentHTML('beforeend', `<span style="display:inline-block;margin:6px;font:${w} 64px/1 'M PLUS Rounded 1c',monospace">${ch}<i style="font-family:Sub,monospace;font-style:normal;color:#0f766e">${ch}</i></span>`);
