@@ -64,7 +64,7 @@ python3 tools/check.py                  # 全体の点検（実物との一致�
 
 main に入ると、CI が同じ点検をし、実物から決まる物のずれを直して main に足します。だから、**push の前に `git pull`** します。直す物と、失敗にする物は、[`site/README.md`](../site/README.md) の「CI」にあります。
 
-文書の件数は手で書きません。`<!-- 自動: … -->` で囲んだ所（README のスタイルの表、木のおもちゃの `STYLE.md` のフォルダの表）は、`make_catalog.py` が書き換えます。README の絵は `python3 tools/narabi.py` で作り直します（Pillow が要ります）。
+文書の件数は手で書きません。`<!-- 自動: … -->` で囲んだ所（README のスタイルの表、木のおもちゃの `STYLE.md` のフォルダの表）は、`make_catalog.py` が書き換えます。README の絵は `python3 tools/narabi.py` で作り直します（Pillow が要ります）。サイトを共有したときの絵 `share.jpg` は、フォントの置き場を `--font` で渡したときだけ作り直します。
 
 外部の素材は、CC0 の物でも置きません。`check.py` は、CC0 のライセンスや表記が混ざると NG にします。
 

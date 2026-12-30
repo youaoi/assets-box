@@ -17,6 +17,28 @@ onload = () => setTimeout(() => {                     // はみ出しと、押�
 </script>
 HTML
 done
+# 並ぶ数の切り替え: どの幅でも、押した数だけ並び、はみ出さず、開き直しても残る
+cat > "$site/_sp_cols.html" <<'HTML'
+<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;width:390px;height:844px}</style><iframe></iframe><script>
+const f = document.querySelector('iframe'), wait = t => new Promise(r => setTimeout(r, t)), open = p => new Promise(r => { f.onload = r; f.src = p; }), bad = [];
+(async () => {
+  for (const p of ['./', './botsu/']) {
+    await open(p); if (f.contentDocument.querySelector('.cols [aria-pressed=true]')?.dataset.n !== '3') bad.push(p + ' の初め');
+    for (const w of [320, 360, 390, 430]) {
+      f.style.width = w + 'px';
+      for (const n of [2, 3, 4, 5]) {
+        const d = f.contentDocument; d.querySelector(`.cols [data-n="${n}"]`).click(); await wait(20);
+        const got = getComputedStyle(d.querySelector('.shelf')).gridTemplateColumns.split(' ').length, over = d.documentElement.scrollWidth - w;
+        if (got !== n || over > 0) bad.push(`${p} 幅${w} ${n}個→${got}個 はみ出し${over}`);
+      }
+    }
+    await open(p + '?again'); if (f.contentDocument.documentElement.dataset.n !== '5') bad.push(p + ' の開き直し');
+    f.contentWindow.localStorage.clear();
+  }
+  document.body.dataset.sp = bad.length ? bad.join('、') : '並ぶ数よし';
+})();
+</script>
+HTML
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$site" >/dev/null 2>&1 & srv=$!
 trap 'kill $srv; rm -f "$site"/_sp_*.html' EXIT
 sleep 1
@@ -41,6 +63,9 @@ for n in list props toy prop; do
   s=$(chrome --window-size=500,844 --dump-dom "$u/_sp_$n.html" | grep -o 'data-sp="[^"]*"' || true)
   echo "幅390の $n: $s"; case $s in *はみ出し0px、狭いボタン0個*見えない選択0個*) ;; *) exit 1 ;; esac
 done
+s=$(chrome --window-size=500,844 --dump-dom "$u/_sp_cols.html" | grep -o 'data-sp="[^"]*"' || true); echo "並ぶ数の切り替え: $s"; [ "$s" = 'data-sp="並ぶ数よし"' ]
+# 共有したときの絵と、使う字だけのフォント
+test -s "$site/assets/share.jpg"; grep -q 'fonts.googleapis.com[^"]*text=' "$site/index.html"; grep -q 'thumb_s.webp' "$site/index.html"
 # ボツのカタログ（ボツがあるときだけ）
 if [ -f "$site/botsu/index.html" ]; then
   chrome --window-size=1280,860 --screenshot="$shots/ボツの一覧_パソコン.png" "$u/botsu/"

@@ -42,10 +42,33 @@ function show() {
     r.scrollLeft += a.left + a.width / 2 - o.left - o.width / 2;
   }
 }
+// 並ぶ数。選んだ数は端末に残す。切り替えても、画面の真ん中で見ていた体の高さは動かさない
+const root = document.documentElement, imgs = all('main .card img');
+let num = +root.dataset.n || 3, kept;
+function mark() {
+  for (const b of all('.cols button')) b.setAttribute('aria-pressed', +b.dataset.n === num);
+  for (const i of imgs) if (!i.naturalWidth || num < 4) i.sizes = `(max-width: 560px) ${Math.round(96 / num)}vw, ${{ 2: 340, 3: 220, 4: 160, 5: 120 }[num]}px`;   // もう届いた絵は、小さくするためだけに取り直さない
+}
+function line(n) {
+  const bar = $('.find').getBoundingClientRect(), y = el => { const r = el.getBoundingClientRect(); return r.top + r.width / 2; };
+  let el = null;
+  if (bar.top <= 0 && scrollY > 0) {
+    const mid = (bar.bottom + innerHeight) / 2, far = c => Math.abs(y(c) - mid);
+    el = kept && Math.abs(kept.y - scrollY) < 2 && !kept.el.hidden ? kept.el : cards.filter(c => !c.el.hidden).map(c => c.el).reduce((a, c) => a && far(a) <= far(c) ? a : c, null);
+  }
+  const was = el && y(el);
+  root.dataset.n = num = n;
+  mark();
+  if (el) scrollBy({ top: y(el) - was, behavior: 'instant' });
+  kept = el && { el, y: scrollY };
+  try { localStorage.setItem('assets-box:cols', n); } catch { /* 保存できない環境では、この画面の間だけ効く */ }
+}
+mark();
 q.addEventListener('input', () => apply());
 $('.find').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.dataset.n) return line(+b.dataset.n);
   if (b.dataset.style === undefined) theme = b.dataset.theme;
   else if (b.dataset.style !== style) { style = b.dataset.style; theme = ''; }
   apply();

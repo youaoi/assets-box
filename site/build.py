@@ -17,9 +17,12 @@ import sys
 from urllib.parse import quote
 
 SITE = os.path.dirname(os.path.abspath(__file__))
+SHARE = os.path.join("..", ".github", "images", "share.jpg")     # 一覧を共有したときの絵。tools/narabi.py が作る
 sys.path[:0] = [SITE, os.path.join(os.path.dirname(SITE), "tools")]
 from _common import ROOT, botsu, metas, styles  # noqa: E402
 
+FONT = "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"
+SMALL = 288        # 一覧の小さい絵の幅。4・5 個並びのスマホは、こちらで足りる
 VERSIONS = [("_sakka", "作家性版"), ("", "通常版")]     # 先頭が既定（ゲームで使う方）
 SKILL_REF = os.path.join(ROOT, "Potteri-wood-toys", "skills", "potteri-wood-toys", "references")
 esc = html.escape
@@ -115,8 +118,12 @@ def mb(n):
     return f"{n / 1048576:.1f}\u00a0MB" if n >= 1000 * 1024 else f"{max(1, round(n / 1024))}\u00a0KB"
 
 
-def page(cfg, title, desc, body, up, v, image="", url="", scripts=(), cls=""):
+def page(cfg, title, desc, body, up, v, image="", url="", scripts=(), cls="", wide=False):
     og = f'<meta property="og:image" content="{esc(image)}">\n' if image else ""
+    og += '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' if image and wide else ""
+    og += f'<meta name="twitter:card" content="{"summary_large_image" if wide else "summary"}">\n' if image else ""
+    # 前に選んだ並ぶ数を、描く前に当てる（保存が使えない環境では 3 個並びのまま）
+    og += "<script>try{const n=localStorage.getItem('assets-box:cols');if(/^[2-5]$/.test(n))document.documentElement.dataset.n=n}catch{}</script>\n" if "list.js" in scripts else ""
     can = f'<link rel="canonical" href="{esc(url)}">\n<meta property="og:url" content="{esc(url)}">\n' if url else ""
     js = "".join(f'<script type="module" src="{up}assets/{s}?v={v}"></script>\n' for s in scripts)
     return f"""<!DOCTYPE html>
@@ -131,7 +138,7 @@ def page(cfg, title, desc, body, up, v, image="", url="", scripts=(), cls=""):
 {can}{og}<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="{esc(FONT)}">
 <link rel="stylesheet" href="{up}assets/style.css?v={v}">
 {js}</head>
 <body{f' class="{cls}"' if cls else ""}>
@@ -158,6 +165,21 @@ def dims(t):
     return [(p["name"], *size_words(p["size"], t["unit"])) for p in t["data"].get("parts", [])] if t["unit"] else []
 
 
+def cols():
+    """並ぶ数の切り替え。スマホの幅では選んだ数がそのまま並び、広い画面では絵の大きさが変わる（style.css の --n と --w）。"""
+    out = ""
+    for n in range(2, 6):
+        s = (26 - (n - 1) * 2) / n
+        dots = "".join(f'<rect x="{i * (s + 2):.1f}" y="{y}" width="{s:.1f}" height="8" rx="1.5"/>' for y in (0, 10) for i in range(n))
+        out += f'<button type="button" data-n="{n}" aria-pressed="{"true" if n == 3 else "false"}" aria-label="{n}個並び"><b>{n}</b><svg viewBox="0 0 26 18" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{dots}</svg></button>'
+    return f'<div class="cols" role="group" aria-label="並べる数">{out}</div>'
+
+
+def ku(s):
+    """句読点の後ろだけで折り返す。"""
+    return "".join(f"<span class=\"ku\">{esc(x)}</span>" for x in re.findall(r"[^、。]+[、。]?", s))
+
+
 def card(t, up, eager=False):
     size = dims(t)
     sub = f'<small>{esc(size[0][1])}</small>' if len(size) == 1 else ""
@@ -165,8 +187,10 @@ def card(t, up, eager=False):
     at = t.get("dir", "items")
     if at == "botsu":
         sub, key = f'<small class="why">{esc(t["botsu"]["warui"])}</small>', " ".join([key, *t["botsu"].get("kensa", []), *t["kijun"], *(t["botsu"][k] for k in ("warui", "genin", "naosu", "yoi"))])
+    src = f'{up}{at}/{t["id"]}/thumb'
+    small = f' srcset="{src}_s.webp?v={t["key"]} {SMALL}w, {src}.webp?v={t["key"]} 480w" sizes="(max-width: 560px) 32vw, 220px"' if t.get("small") else ""
     return (f'<li class="card" data-id="{t["id"]}" data-key="{esc(key)}"><a href="{up}{at}/{t["id"]}/" style="--paper:{t["paper"]}">'
-            f'<img src="{up}{at}/{t["id"]}/thumb.webp?v={t["key"]}" alt="" width="480" height="480"{"" if eager else " loading=lazy"} decoding="async">'
+            f'<img src="{up}{at}/{t["id"]}/thumb.webp?v={t["key"]}"{small} alt="" width="480" height="480"{"" if eager else " loading=lazy"} decoding="async">'
             f'<span>{esc(t["title"])}{sub}</span></a></li>')
 
 
@@ -210,12 +234,12 @@ def index_page(cfg, items, shelves, v, base, bad=0):
         secs.append(f'<div class="kind" data-style="{h["id"]}"><header><h2>{esc(h["label"])}</h2><p><a href="https://github.com/{cfg["repository"]}/tree/{cfg["branch"]}/{h["id"]}">{esc(h["id"])}</a> © {esc(h["lic"]["author"])} / {lic_link(h["lic"])}</p></header>{"".join(body)}</div>')
     body = f"""<header class="top">
 <h1>{esc(cfg["title"])}</h1>
-<p>{esc(cfg["lead"])}</p>
+<p>{ku(cfg["lead"])}</p>
 {f'<p><a href="botsu/">ボツのカタログ（{bad}点）</a></p>' if bad else ""}
 </header>
 <search class="find">
 <div class="chips tabs" role="group" aria-label="スタイル">{tabs}</div>
-<label class="q"><span class="hide">名前や種類で探す</span><input type="search" id="q" placeholder="名前や種類で探す" autocomplete="off" enterkeyhint="search"></label>
+<div class="look"><label class="q"><span class="hide">名前や種類で探す</span><input type="search" id="q" placeholder="名前や種類で探す" autocomplete="off" enterkeyhint="search"></label>{cols()}</div>
 {chips}
 </search>
 <main>
@@ -223,7 +247,7 @@ def index_page(cfg, items, shelves, v, base, bad=0):
 {chr(10).join(secs)}
 </main>
 {footer(shelves)}"""
-    return page(cfg, cfg["title"], cfg["lead"], body, "", v, base and base + f"items/{items[0]['id']}/thumb.webp", base, ["list.js"])
+    return page(cfg, cfg["title"], cfg["lead"], body, "", v, base and base + f"assets/share.jpg?v={file_hash(SHARE)}", base, ["list.js"], wide=True)
 
 
 def botsu_page(cfg, items, bad, shelves, v, base):
@@ -236,10 +260,10 @@ def botsu_page(cfg, items, bad, shelves, v, base):
     body = f"""<div class="bar"><a href="../">素材カタログ（{len(items)}点）</a></div>
 <header class="top">
 <h1>ボツのカタログ</h1>
-<p>{lead}</p>
+<p>{ku(lead)}</p>
 </header>
 <search class="find">
-<label class="q"><span class="hide">名前や理由で探す</span><input type="search" id="q" placeholder="名前や理由で探す" autocomplete="off" enterkeyhint="search"></label>
+<div class="look"><label class="q"><span class="hide">名前や理由で探す</span><input type="search" id="q" placeholder="名前や理由で探す" autocomplete="off" enterkeyhint="search"></label>{cols()}</div>
 <div class="chips" role="group" aria-label="テーマ" data-for="">{chips}</div>
 </search>
 <main>
@@ -396,6 +420,41 @@ def check_web(t):
         sys.exit(f"{t['rel']}/web/web.json: 値の形が決まりに外れています（動き・色・数・source）")
 
 
+def small_thumbs(out, ts):
+    """一覧用の小さい絵を作る（Pillow がある所だけ。ないときは、いつもの絵だけを使う）。"""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("注意: Pillow がないので、一覧用の小さい絵を作りません（4・5 個並びの読み込みが重くなる）")
+        return
+    for t in ts:
+        d = os.path.join(out, t.get("dir", "items"), t["id"])
+        with Image.open(os.path.join(d, "thumb.webp")) as im:
+            im.convert("RGBA").resize((SMALL, SMALL), Image.LANCZOS).save(os.path.join(d, "thumb_s.webp"), "webp", quality=80, alpha_quality=70, method=6)
+        t["small"] = True
+
+
+def fonts(out):
+    """使う字だけのフォントを頼む形に、全ページの読み込み先を書き換える。字は毎回、出来上がったページと画面の言葉（js）から集めるので、素材が増えても欠けない。
+    検索の欄に打つ、ほかの字は、端末の丸ゴシックで出る。"""
+    pages, use = [], {chr(c) for c in range(32, 127)} | {"\u00a0", "\u3000"}
+    for dp, _dn, fn in os.walk(out):
+        pages += [os.path.join(dp, x) for x in fn if x.endswith(".html")]
+        for x in fn:
+            if x.endswith((".html", ".js")):
+                use |= set(html.unescape(text(dp, x)))
+    use = "".join(sorted(c for c in use if c >= " "))
+    url = FONT + "&text=" + quote(use, safe="")
+    if len(url) > 15000:           # Google が 15,394 字の URL まで返すのを確かめた（2026-12-30）
+        print("注意: 使う字が多くて 1 回で頼めないので、フォントは全部の字を読む形にします")
+        return
+    for p in pages:
+        s = text(p)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(s.replace(f'href="{esc(FONT)}"', f'href="{esc(url)}"'))
+    print(f"フォントの字 {len(use)} 種類")
+
+
 def words():
     """画面の言葉は、スキルの表から読む（同じ物を 2 か所に持たない）。表が読めなければ止める。"""
     rig, paint = text(SKILL_REF, "rig.md"), text(SKILL_REF, "paint.md")
@@ -441,6 +500,7 @@ def main():
         t["paper"] = paper(t["data"].get("tone") or next(iter(t["data"]["colors"].values()))["main"])
         dest = os.path.join(out, t.get("dir", "items"), t["id"])
         shutil.copytree(os.path.join(ROOT, t["rel"], "web"), dest, ignore=shutil.ignore_patterns("web.json"))
+    small_thumbs(out, items + bad)
     base = a.base_url.rstrip("/") + "/" if a.base_url else ""
     for t in items + bad:
         with open(os.path.join(out, t.get("dir", "items"), t["id"], "index.html"), "w", encoding="utf-8") as f:
@@ -451,6 +511,8 @@ def main():
         with open(os.path.join(out, "botsu", "index.html"), "w", encoding="utf-8") as f:
             f.write(botsu_page(cfg, items, bad, shelves[:1], v, base))
     shutil.copytree(os.path.join(SITE, "assets"), os.path.join(out, "assets"))
+    shutil.copy(os.path.join(SITE, SHARE), os.path.join(out, "assets"))
+    fonts(out)
     with open(os.path.join(out, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump({"license": {h["id"]: h["lic"] for h in shelves}, "styles": [{"id": h["id"], "label": h["label"], "groups": {g: name for g, name, _ in groups_of(items, h)}} for h in shelves],
                    "items": [{"id": t["id"], "title": t["title"], "style": t["style"], "group": t["group"], "path": t["rel"],

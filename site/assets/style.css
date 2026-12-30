@@ -26,16 +26,29 @@ button:disabled { opacity: .45; cursor: default; }
 .top h1 { font-size: clamp(30px, 5vw, 48px); }
 .top p { color: var(--soft); max-width: 40em; margin-top: 6px; }
 .find { position: sticky; top: 0; z-index: 2; display: block; background: var(--ground); padding-block: 12px 10px; border-bottom: 1.5px solid var(--line); }
-.q { display: block; }
-.q input { width: 100%; max-width: 460px; height: 48px; font: inherit; color: inherit; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: 0 18px; }
+.look { display: flex; gap: 8px; }
+.q { flex: 0 1 460px; }
+.q input { width: 100%; text-overflow: ellipsis; height: 48px; font: inherit; color: inherit; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: 0 18px; }
 .q input::placeholder { color: var(--soft); opacity: 1; }
+.cols { flex: none; display: flex; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.cols button { display: grid; place-content: center; justify-items: center; width: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--soft); }
+.cols button[aria-pressed=true] { background: var(--on); color: var(--on-ink); }
+.cols button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.cols b { display: none; font-size: 16px; font-weight: 800; line-height: 1.2; }
+.cols svg { display: block; width: 26px; height: 18px; fill: currentColor; }
+.ku { display: inline-block; }
 .chips { display: flex; gap: 8px; margin: 10px calc(-1 * clamp(16px, 4vw, 56px)) 0; padding: 2px clamp(16px, 4vw, 56px); overflow-x: auto; scrollbar-width: thin; }
 .chips button { flex: none; padding: 4px 14px; font-size: 15px; white-space: nowrap; }
 .chips small { opacity: .8; margin-left: 2px; }
-main { padding-bottom: 24px; }
+main { padding-bottom: 24px; overflow-anchor: none; }
 h2 { font-size: 21px; margin-bottom: 14px; }
 .found { padding-top: 20px; color: var(--soft); }
-.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 22px 16px; }
+/* 並ぶ数。どの幅でも --n 個は並び、広い画面では --w の大きさで入るだけ並ぶ */
+:root { --n: 3; --w: 168px; --g: 16px; --gy: 22px; }
+[data-n="2"] { --n: 2; --w: 260px; }
+[data-n="4"] { --n: 4; --w: 128px; --g: 12px; --gy: 18px; }
+[data-n="5"] { --n: 5; --w: 96px; --g: 8px; --gy: 8px; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--w), (100% - (var(--n) - 1) * var(--g)) / var(--n) - .3px), 1fr)); gap: var(--gy) var(--g); }
 .card a { display: block; color: inherit; text-decoration: none; }
 .card img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--paper); border-radius: var(--r); }
 .card span { display: block; font-weight: 700; font-size: 15px; line-height: 1.45; padding: 8px 4px 0; }
@@ -46,7 +59,7 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .tabs button { padding: 6px 16px; text-align: left; line-height: 1.35; border-radius: var(--r); }
 .tabs b { display: block; font-size: 15px; font-weight: 700; }
 .tabs small { margin: 0; }
-.tabs + .q { margin-top: 6px; }
+.tabs + .look { margin-top: 6px; }
 .kind { padding-top: 34px; }
 .kind + .kind { margin-top: 40px; border-top: 1.5px solid var(--line); }
 .kind header h2 { font-size: clamp(24px, 3vw, 30px); margin: 0; }
@@ -55,6 +68,11 @@ footer { padding-block: 28px 40px; margin-top: 24px; border-top: 1.5px solid var
 .kind h3 { font-size: 19px; margin-bottom: 12px; }
 .card small { display: block; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
 .eg { user-select: all; }
+[data-n="2"] .card span { font-size: 16px; }
+[data-n="4"] .card span { font-size: 13px; padding-top: 6px; }
+[data-n="5"] .card span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* 絵だけ。名前は読み上げ用に残す */
+[data-n="5"] .card { position: relative; }
+[data-n="4"] .card img, [data-n="5"] .card img { border-radius: var(--r-s); }
 
 /* 素材 1 点のページ */
 .bar { padding: 12px clamp(16px, 4vw, 56px); }
@@ -114,6 +132,7 @@ summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
 .botsu .card a { position: relative; }
 .botsu .shelf .card a::before { content: "ボツ"; position: absolute; left: 8px; top: 8px; z-index: 1; }
 .botsu .shelf .card a::before, .stamp { background: var(--on); color: var(--on-ink); font-size: 13px; font-weight: 800; line-height: 1.5; padding: 1px 9px; border-radius: 7px; }
+[data-n="4"] .botsu .shelf .card a::before, [data-n="5"] .botsu .shelf .card a::before { left: 4px; top: 4px; font-size: 11px; padding: 0 5px; border-radius: 5px; }
 .botsu .card img { filter: saturate(.75); }
 .why { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; line-height: 1.5; font-weight: 500; }
 .whybox { background: var(--panel); border-radius: var(--r); padding: 16px 18px !important; margin-top: 20px; }
@@ -133,11 +152,23 @@ summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
 }
 @media (max-width: 560px) {
   .top { padding-top: 22px; }
-  .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
+  :root { --g: 10px; --gy: 16px; }
+  [data-n="4"] { --g: 8px; --gy: 12px; }
+  [data-n="5"] { --g: 6px; --gy: 6px; }
+  .q { flex: 1; }
+  .q input { padding: 0 4px 0 12px; }
+  .cols button { width: 40px; }
+  .cols b { display: block; }
+  .cols svg { height: 8px; }
   .card small { font-size: 12px; }
   .tabs b { font-size: 14px; }
   .card span { font-size: 13px; padding: 6px 2px 0; }
+  [data-n="2"] .card span { font-size: 15px; }
+  [data-n="4"] .card span { font-size: 12px; line-height: 1.35; padding: 4px 0 0; }
+  [data-n="4"] .card small { display: none !important; }      /* 寸法とボツの理由は、開いた先で見る */
   .card img { border-radius: var(--r-s); }
+  [data-n="4"] .card img { border-radius: 12px; }
+  [data-n="5"] .card img { border-radius: 10px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: no-preference) {
