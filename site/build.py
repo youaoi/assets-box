@@ -21,7 +21,7 @@ SITE = os.path.dirname(os.path.abspath(__file__))
 SHARE = os.path.join("..", ".github", "images", "share.jpg")     # 一覧を共有したときの絵。tools/narabi.py が作る
 sys.path[:0] = [SITE, os.path.join(os.path.dirname(SITE), "tools")]
 from _common import ROOT, botsu, metas, styles  # noqa: E402
-from gacha import PX, daishi  # noqa: E402
+from gacha import KARUI, PX, WEB, daishi  # noqa: E402
 
 FONT = "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"
 SHORT = "素材カタログ"      # ホーム画面と、共有したときの題名に付ける短い名前
@@ -231,7 +231,7 @@ def mini(g, up):
 
 def gacha_card(g, up):
     src, q = f'{up}gacha/{g["id"]}/', f'?v={g["key"]}'
-    small = f' srcset="{src}s.webp{q} 360w, {src}m.webp{q} 720w, {src}l.webp{q} 1440w" sizes="(max-width: 560px) 32vw, 220px"' if g.get("small") else ""
+    small = f' srcset="{src}s.webp{q} 360w, {src}m.webp{q} 720w, {src}l.webp{q} {WEB}w" sizes="(max-width: 560px) 32vw, 220px"' if g.get("small") else ""
     return (f'<li class="card dai" data-id="{g["id"]}" data-key="{esc(" ".join(["ガチャ 台紙", *(t["title"] for t in g["tai"])]))}"><a href="{src}"><img src="{src}{"s" if g.get("small") else "l"}.webp{q}"{small} alt="" width="360" height="360" loading=lazy decoding="async">'
             f'<span>{esc(g["title"])}<small>{esc(g["maru"])}</small></span></a></li>')
 
@@ -462,7 +462,8 @@ def zip_part(cfg, g):
     """台紙のページの「まとめて保存」。zip は置かず、中身の一覧だけを書く（まとめるのは assets/zip.js）。
     取り寄せ先は、組み立てたときのコミットに固定する。あとから main が変わっても、大きさの合わない物や新旧の混ざった物にならない。"""
     lic = f"{g['style']}/LICENSE"
-    files = [[f"{g['rel']}/{g['id']}.png", g["bytes"], f"{g['id']}.png"], [lic, os.path.getsize(os.path.join(ROOT, lic)), "LICENSE.txt"]]
+    karui = f"{g['rel']}/{KARUI}/{g['id']}.webp"
+    files = [[f"{g['rel']}/{g['id']}.png", g["bytes"], f"{g['id']}.png"], [karui, os.path.getsize(os.path.join(ROOT, karui)), f"{g['id']}_{KARUI}.webp"], [lic, os.path.getsize(os.path.join(ROOT, lic)), "LICENSE.txt"]]
     for t in g["tai"]:
         sakka = any("_sakka" in f for f in t["files"])
         files += [[f"{t['rel']}/{f}", n, f"{t['id']}/{f}", *([1] if sakka and "_sakka" not in f else [])] for f, n in sorted(t["files"].items())]
@@ -470,7 +471,7 @@ def zip_part(cfg, g):
     lost = [f[0] for f in files if known and f[0] not in known and not os.path.isfile(os.path.join(ROOT, f[0]))]
     if lost:
         sys.exit(f"gacha/{g['id']}: zip に入れるファイルがありません: {lost[:5]}")
-    readme = "\r\n".join([f"{g['title']}（ガチャの台紙 {g['maru']}）", "", f"{g['id']}.png  台紙（{PX}×{PX}）", *(f"{t['id']}/  {t['title']}" for t in g["tai"]), "",
+    readme = "\r\n".join([f"{g['title']}（ガチャの台紙 {g['maru']}）", "", f"{g['id']}.png  台紙（{PX}×{PX}）", f"{g['id']}_{KARUI}.webp  ゲームに入れる軽い台紙（{WEB}×{WEB}）", *(f"{t['id']}/  {t['title']}" for t in g["tai"]), "",
                           "ファイルの種類", "  _sakka が付く物  作家性版（縫い目などの飾り付き）。付かない物は通常版", "  .glb  3Dモデル（絵、骨、16の動き入り）。これだけで使えます", "  _base.png・_zone.png・_iro.json  色を替えるときに使う絵と値", "",
                           "使うときの表記", "  " + credit_line(g["lic"]), "  色や形を変えたときは、「一部改変」と書き添えてください。くわしくは LICENSE.txt", "", f"https://github.com/{cfg['repository']}", ""])
     data = {"base": f"https://raw.githubusercontent.com/{cfg['repository']}/{git('rev-parse', 'HEAD') or cfg['branch']}/", "name": f"gacha_{g['id']}", "readme": readme, "files": files}
@@ -496,7 +497,7 @@ def gacha_page(cfg, g, gacha, shelf, v, base):
     near = near[i:] + near[:i]
     body = f"""<header class="bar"><a href="{up}?style=gacha">ガチャの台紙の一覧</a></header>
 <main class="item gacha">
-<div class="sheet"><img src="l.webp{q}" alt="{esc(g["title"])}のガチャの台紙。{esc("、".join(t["title"] for t in g["tai"]))}が載っています" width="1440" height="1440"></div>
+<div class="sheet"><img src="l.webp{q}" alt="{esc(g["title"])}のガチャの台紙。{esc("、".join(t["title"] for t in g["tai"]))}が載っています" width="{WEB}" height="{WEB}"></div>
 <div class="panel">
 <div class="name"><h1>{esc(g["title"])}</h1><p>ガチャの台紙 {esc(g["maru"])}</p></div>
 <section><h2>ファイル</h2><div class="dls"><a class="dl" href="https://github.com/{repo}/raw/{br}/{g["rel"]}/{g["id"]}.png"><b>台紙を保存</b><span>PNG {PX}×{PX}、{mb(g["bytes"])}</span></a></div></section>
@@ -508,7 +509,7 @@ def gacha_page(cfg, g, gacha, shelf, v, base):
 <section class="near" aria-labelledby="on"><h2 id="on">載っているおもちゃ（{n}体）</h2><ul class="shelf">{"".join(card(t, up) for t in g["tai"])}</ul></section>
 {f'<section class="near" aria-labelledby="near"><h2 id="near">ほかの台紙</h2><ul class="shelf dais">{"".join(gacha_card(x, up) for x in near[:6])}</ul></section>' if near else ""}
 {footer([shelf])}"""
-    img = (f"{path}share.jpg{q}", 1200, 630, f'{g["title"]}のガチャの台紙') if g.get("small") else (f"{path}l.webp{q}", 1440, 1440, f'{g["title"]}のガチャの台紙')
+    img = (f"{path}share.jpg{q}", 1200, 630, f'{g["title"]}のガチャの台紙') if g.get("small") else (f"{path}l.webp{q}", WEB, WEB, f'{g["title"]}のガチャの台紙')
     desc = f'木のおもちゃ「{g["title"]}」{g["maru"]}を1枚にまとめた、正方形のガチャの台紙です。{"、".join(t["title"] for t in g["tai"][:5])}など。{g["lic"]["name"]} © {g["lic"]["author"]}'
     return page(cfg, f'{g["title"]}のガチャの台紙｜{cfg["title"]}', desc, body, up, v, base, path, img, ["zip.js"], share=f'{g["title"]}のガチャの台紙｜{SHORT}')
 
@@ -632,7 +633,7 @@ def pictures(out, ts, gacha=()):
         for n, px, q in (("m", 720, 78), ("s", 360, 76), ("mini", 168, 76)):
             im.resize((px, px), Image.LANCZOS).save(os.path.join(d, n + ".webp"), "webp", quality=q, method=6)
         # 共有の絵: 台紙を切らずにまん中へ置き、左右は台紙をぼかして暗くした物で埋める
-        back = ImageEnhance.Brightness(im.crop((0, 342, 1440, 1098)).resize((1200, 630)).filter(ImageFilter.GaussianBlur(28))).enhance(.7)
+        back = ImageEnhance.Brightness(im.crop((0, im.width * 19 // 80, im.width, im.width * 61 // 80)).resize((1200, 630)).filter(ImageFilter.GaussianBlur(28))).enhance(.7)
         back.paste(im.resize((630, 630), Image.LANCZOS), (285, 0))
         back.save(os.path.join(d, "share.jpg"), "jpeg", quality=84, optimize=True, progressive=True)
         g["small"] = True
@@ -718,7 +719,7 @@ def main():
         shutil.copytree(os.path.join(ROOT, t["rel"], "web"), dest, ignore=shutil.ignore_patterns("web.json"))
     for g in gacha:
         os.makedirs(os.path.join(out, "gacha", g["id"]))
-        shutil.copy(os.path.join(ROOT, g["rel"], "web", g["id"] + ".webp"), os.path.join(out, "gacha", g["id"], "l.webp"))
+        shutil.copy(os.path.join(ROOT, g["rel"], KARUI, g["id"] + ".webp"), os.path.join(out, "gacha", g["id"], "l.webp"))
     pictures(out, items + bad, gacha)
     base = a.base_url.rstrip("/") + "/" if a.base_url else ""
     for t in items + bad:

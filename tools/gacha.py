@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""ガチャの台紙（1 テーマ 1 枚の正方形の絵）を取り込み、点検する（標準ライブラリだけ。取り込みのときだけ Pillow）。
-置き場所: <スタイル>/gacha-daishi/<テーマのフォルダ名>.png（2160×2160）と、同じ名前の .json（載っている体と名前）。素材の件数・catalog.md には入れない。サイトでは「ガチャの台紙」に出る。
-使い方: python3 tools/gacha.py ireru --from <台紙の png と json があるフォルダ> [テーマ…]     # テーマを省くと全部。サイト用の軽い絵 web/<テーマ>.webp も一緒に作る
-        python3 tools/gacha.py                                                              # 点検（CI でも動く。png を取り寄せていなくても見られる）
-json: {"tai": [載っている体の ID。並び順], "namae": [台紙に書いた名前], "maru": "全10種"}。取り込むと、png の指紋（Git の番号）と license が足される。
-NG になる物: いない体や別のテーマの体が載っている、数と「全◯種」が合わない、png や軽い絵がない・古い。
+"""ガチャの台紙（1 テーマ 1 枚の正方形の絵）を点検し、軽い絵の記録を付ける（点検は標準ライブラリだけ。karuku だけ Pillow）。
+置き場所: <スタイル>/gacha-daishi/<テーマのフォルダ名>.png（2160×2160）と、同じ名前の .json（スキル potteri-gacha-daishi が一緒に出す物を、そのまま置く）、1024/<テーマ>.webp（ゲームとサイトで使う軽い絵）。素材の件数・catalog.md には入れない。サイトでは「ガチャの台紙」に出る。
+使い方: python3 tools/gacha.py                    # 点検（CI でも動く。png を取り寄せていなくても見られる）
+        python3 tools/gacha.py karuku [テーマ…]   # 台紙を置いた・描き直したあとに 1 回。軽い絵が png と同じ絵なら記録だけ、違うか無ければ作り直して、1024/moto.json に png の指紋（Git の番号）と大きさを書く
+NG になる物: いない体や別のテーマの体が載っている、数と「全◯種」が合わない、下書き、png や軽い絵がない、png を描き直したのに軽い絵が古い。
 知らせるだけの物: あとから増えた体が台紙に載っていない（台紙を描き直すまで、サイトは今の台紙を出す）、台紙のないテーマ。"""
 import argparse
 import hashlib
@@ -17,7 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import ROOT, metas, png_size, styles  # noqa: E402
 
-PX, WEB = 2160, 1440
+PX, WEB, KARUI = 2160, 1024, "1024"
 
 
 def load(p):
@@ -47,18 +46,22 @@ def daishi(style):
     cats, top, out = load(os.path.join(ROOT, style, "style.json")).get("categories") or {}, folder(style), []
     if not os.path.isdir(top):
         return out
-    git, have = tracked(style), {}
+    git, have, p = tracked(style), {}, os.path.join(top, KARUI, "moto.json")
+    moto = load(p) if os.path.isfile(p) else {}
     for dp, m in metas(style):
         have.setdefault(os.path.relpath(dp, ROOT).split(os.sep)[2], {})[m["name"]] = m["title"]
-    names = {os.path.splitext(f)[0] for f in os.listdir(top) if f.endswith((".json", ".png"))} | {os.path.basename(p)[:-4] for p in git if p.endswith(".png")}
+    names = {os.path.splitext(f)[0] for f in os.listdir(top) if f.endswith((".json", ".png"))} | {os.path.basename(p)[:-4] for p in git if p.endswith(".png") and p.count("/") == 2}
     for c in [c for c in cats if c in names] + sorted(names - set(cats)):
         j = os.path.join(top, c + ".json")
         d, ng, note = load(j) if os.path.isfile(j) else {}, [], []
-        tai, toys = d.get("tai") or [], have.get(c, {})
+        d = {**d, "tai": [t["id"] for t in d.get("omocha") or []], **moto.get(c, {})}
+        tai, toys = d["tai"], have.get(c, {})
         if c not in cats:
             ng.append("style.json の categories にないテーマ")
-        if not tai or len(tai) != len(d.get("namae") or []):
-            ng.append("json がないか、体と名前の数が合わない")
+        if not tai or len(tai) != d.get("kazu"):
+            ng.append("json がないか、体の数が合わない")
+        if (d.get("kensa") or {}).get("shitagaki"):
+            ng.append("下書きの台紙")
         if len(set(tai)) != len(tai):
             ng.append("同じ体が 2 回載っている")
         lost = [t for t in tai if t not in toys]
@@ -72,11 +75,11 @@ def daishi(style):
         if not mark:
             ng.append("png がない")
         elif mark != d.get("png"):
-            ng.append("png と、軽い絵の元が違う（python3 tools/gacha.py ireru で取り込み直す）")
+            ng.append("軽い絵の元が、今の png でない（python3 tools/gacha.py karuku を 1 回）")
         if os.path.isfile(png) and png_size(open(png, "rb").read()) != (PX, PX):
             ng.append(f"大きさが {PX}×{PX} でない")
-        if not os.path.isfile(os.path.join(top, "web", c + ".webp")) and f"{style}/gacha-daishi/web/{c}.webp" not in git:
-            ng.append("web/ の軽い絵がない")
+        if not os.path.isfile(os.path.join(top, KARUI, c + ".webp")) and f"{style}/gacha-daishi/{KARUI}/{c}.webp" not in git:
+            ng.append(f"{KARUI}/ の軽い絵がない")
         new = [toys[t] for t in toys if t not in tai]
         if new:
             note.append(f"台紙に載っていない体が {len(new)} 体: " + "、".join(new[:8]))
@@ -84,25 +87,26 @@ def daishi(style):
     return out
 
 
-def ireru(src, only, style):
-    from PIL import Image
+def karuku(only, style):
+    from PIL import Image, ImageChops
     top = folder(style)
-    os.makedirs(os.path.join(top, "web"), exist_ok=True)
-    lic = load(os.path.join(ROOT, style, load(os.path.join(ROOT, style, "style.json"))["license"]["values"]))
-    cats = load(os.path.join(ROOT, style, "style.json"))["categories"]
-    for c in only or [c for c in cats if os.path.isfile(os.path.join(src, c + ".png"))]:
-        d = load(os.path.join(src, c + ".json"))
-        if d.get("shitagaki"):
-            sys.exit(f"{c}: 下書きの台紙です")
-        with open(os.path.join(src, c + ".png"), "rb") as f, open(os.path.join(top, c + ".png"), "wb") as g:
-            g.write(f.read())
-        with Image.open(os.path.join(top, c + ".png")) as im:
-            im.convert("RGB").resize((WEB, WEB), Image.LANCZOS).save(os.path.join(top, "web", c + ".webp"), "webp", quality=82, method=6)
-        d = {"tai": d["tai"], "namae": d["namae"], "maru": d["maru"], "png": blob(os.path.join(top, c + ".png")), "bytes": os.path.getsize(os.path.join(top, c + ".png")),
-             "license": f"{lic['name']} © {lic['author']}"}
-        with open(os.path.join(top, c + ".json"), "w", encoding="utf-8") as f:
-            f.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
-        print("取り込み", c)
+    p, cats = os.path.join(top, KARUI, "moto.json"), load(os.path.join(ROOT, style, "style.json"))["categories"]
+    moto = load(p) if os.path.isfile(p) else {}
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    for c in only or [c for c in cats if os.path.isfile(os.path.join(top, c + ".png"))]:
+        png, web = os.path.join(top, c + ".png"), os.path.join(top, KARUI, c + ".webp")
+        with Image.open(png) as im:
+            small = im.convert("RGB").resize((WEB, WEB), Image.LANCZOS)
+        same = os.path.isfile(web)
+        if same:
+            with Image.open(web) as im:
+                same = im.size == small.size and max(x for _, x in ImageChops.difference(*(i.convert("RGB").resize((128, 128), Image.BOX) for i in (im, small))).getextrema()) < 24     # 縮めて比べ、圧縮のざらつきと、描き直しを見分ける
+        if not same:
+            small.save(web, "webp", quality=88, method=6)
+        moto[c] = {"png": blob(png), "bytes": os.path.getsize(png)}
+        print("記録した" if same else "軽い絵を作り直した", c)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(json.dumps({c: moto[c] for c in cats if c in moto}, ensure_ascii=False, indent=1) + "\n")
 
 
 def check():
@@ -124,11 +128,10 @@ def check():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("do", nargs="?", choices=["ireru"])
+    ap.add_argument("do", nargs="?", choices=["karuku"])
     ap.add_argument("only", nargs="*")
-    ap.add_argument("--from", dest="src")
     ap.add_argument("--style", default="Potteri-wood-toys")
     a = ap.parse_args()
     if a.do:
-        ireru(a.src or ap.error("--from が要ります"), a.only, a.style)
+        karuku(a.only, a.style)
     sys.exit(check())
