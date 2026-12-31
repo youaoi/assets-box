@@ -34,7 +34,7 @@
 - main に入ると、CI が変わった素材の `meta.json`（実物から決まる項目）・`web/`・`catalog.md`・文書の中の件数を直して main に足します。件数は手で書きません。**push の前に `git pull` します。**
 - 元のファイルを直したら、`web/` も同じコミットに入れます（取り込みの `init_toy.py`・`init_meta.py` が一緒に作る。手で直したときは `tools/refresh_meta.py <名前>`）。
 - 木のおもちゃを新しく考えるときは、絵を開かずに、題材の一覧（`Potteri-wood-toys/skills/potteri-wood-toys/references/daizai.md`。自動で更新）の近い分け方だけを読みます。
-- サイトは main に入るたびに GitHub Pages（https://youaoi.github.io/assets-box/）へ配置されます。検査に落ちた素材を main に置かない（サイトは main 全体から作る）。
+- サイトは、main に入ったときに、サイトの出力に効く変更（素材・`site/`・スタイルの設定など。文書と点検の道具だけなら飛ばす）があれば、GitHub Pages（https://youaoi.github.io/assets-box/）へ配置されます。判定は `.github/scripts/plan-deploy.sh`、しくみは `site/README.md` の CI の節です。**配置のたびに約 71 MB の artifact ができ、無料枠は 0.5 GB です**（配置のあとに CI が古い分を消します）。同じ日に何度も配置するときは、まとめて入れます。検査に落ちた素材を main に置かない（サイトは main 全体から作る）。
 
 ## やってはいけないこと
 

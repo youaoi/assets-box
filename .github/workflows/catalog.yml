@@ -9,6 +9,11 @@ on:
     paths: ['*/**', '*.md', '!.claude/**']
   public:                 # リポジトリを公開に変えたとき
   workflow_dispatch:      # 手で動かしたとき。素材を全部点検して、公開中なら配置もする
+    inputs:
+      shots:
+        description: 成功したときも、サイトの画面（スクリーンショット）を artifact に残す
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -38,8 +43,7 @@ jobs:
             /site/assets/*
       - name: 変わった素材を点検する
         run: python3 tools/ci_assets.py --base "${{ github.event.pull_request.base.sha }}"
-      - &try
-        name: サイトが変わったら、組み立てて Chrome で開いてみる
+      - name: サイトが変わったら、組み立てて Chrome で開いてみる
         id: site
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -51,13 +55,14 @@ jobs:
           python3 -m pip install -q --break-system-packages -r Potteri-wood-toys/skills/potteri-wood-toys/scripts/requirements-web.txt     # 一覧用の小さい絵を作る Pillow
           python3 site/build.py --out "$RUNNER_TEMP/site" --base-url http://127.0.0.1:8765
           bash site/smoke.sh "$RUNNER_TEMP/site" "$RUNNER_TEMP/shots"
-      - &shots
-        if: always() && steps.site.outputs.made
+      - &shots              # 成功したときは上げない（artifact は容量を食う）。見たいときは手動実行で shots を選ぶ
+        name: 点検に落ちたときだけ、サイトの画面を残す
+        if: (failure() || inputs.shots) && steps.site.outputs.made
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: サイトの画面
           path: ${{ runner.temp }}/shots
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
 
   update:
@@ -75,45 +80,55 @@ jobs:
       - name: 変わった素材を直して点検する
         run: python3 tools/ci_assets.py --base "${{ github.event.before }}" --write
 
-  open:
-    name: サイトを開いてみる（main）
+  # ここから下は main だけ。サイトの組み立ては 1 回（site）。配置（deploy）は、サイトの出力に効く変更があったときだけ。
+  plan:
+    name: 組み立てと配置が要るか決める（main）
     needs: update
-    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && needs.update.result == 'success'
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.update.result != 'failure' && needs.update.result != 'cancelled' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      deploy: ${{ steps.plan.outputs.deploy }}
     steps:
-      - *fetch
-      - *try
-      - *shots
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main        # 直前の update が足した分も含める
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github/scripts
+      - id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: bash .github/scripts/plan-deploy.sh
 
-  deploy:
-    name: カタログサイトの配置（公開中だけ）
-    needs: update
-    # 非公開の間は、この仕事ごと飛ばす（利用時間もかからない）
-    if: always() && !github.event.repository.private && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.update.result != 'failure' && needs.update.result != 'cancelled'
+  site:
+    name: サイトを組み立てて点検する（main）
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.build == '1' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    concurrency:
-      group: pages
-      cancel-in-progress: false
+    concurrency:          # 新しい push が来たら、古い組み立てはやめる（配置するのは main の最新で、古い分も含まれる）
+      group: site-build
+      cancel-in-progress: true
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      pages: read         # Pages が有効かを調べる
+    outputs:
+      uploaded: ${{ steps.up.outputs.uploaded }}
     steps:
       - name: Pages が有効か確かめる
         id: pages
+        if: needs.plan.outputs.deploy == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url > url.txt 2> err.txt; then echo "url=$(cat url.txt)" >> "$GITHUB_OUTPUT"
           elif grep -q "404" err.txt; then echo "::warning::Pages がまだ有効ではないので、配置しませんでした。Settings → Pages の Source を「GitHub Actions」にしてから、この仕事をもう一度動かしてください。"
           else cat err.txt; echo "::error::Pages の状態を確かめられませんでした（404 以外の失敗）"; exit 1; fi
-      - if: steps.pages.outputs.url
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main        # 直前の update が足した分も含める
           sparse-checkout-cone-mode: false
@@ -122,14 +137,70 @@ jobs:
             !*.glb
             !*.png
             /site/assets/*
-      - if: steps.pages.outputs.url
-        run: python3 -m pip install -q --break-system-packages -r Potteri-wood-toys/skills/potteri-wood-toys/scripts/requirements-web.txt
-      - if: steps.pages.outputs.url
-        run: python3 site/build.py --out "$RUNNER_TEMP/site" --base-url "${{ steps.pages.outputs.url }}"
-      - if: steps.pages.outputs.url
+      - run: python3 -m pip install -q --break-system-packages -r Potteri-wood-toys/skills/potteri-wood-toys/scripts/requirements-web.txt
+      - name: サイトを組み立てる（1 回だけ）
+        id: site
+        env:
+          URL: ${{ steps.pages.outputs.url }}
+        run: |
+          echo "made=1" >> "$GITHUB_OUTPUT"
+          python3 site/build.py --out "$RUNNER_TEMP/site" --base-url "${URL:-http://127.0.0.1:8765}"
+      # 配置用の artifact は、smoke が試験用のページを書き足す前に作る（試験用のページを公開しないため）
+      - name: 配置用に固める（保持は 1 日。配置したあとは掃除で消す）
+        id: pages_artifact
+        if: needs.plan.outputs.deploy == '1' && steps.pages.outputs.url
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: ${{ runner.temp }}/site
-      - if: steps.pages.outputs.url
-        id: deploy
+          retention-days: 1
+      - id: up
+        if: steps.pages_artifact.outcome == 'success'
+        run: echo "uploaded=1" >> "$GITHUB_OUTPUT"
+      # 点検に落ちても、配置は止めない（これまでと同じ。落ちた印は、この仕事が赤くなって残る）
+      - name: 組み立てたサイトを Chrome で開いてみる
+        run: bash site/smoke.sh "$RUNNER_TEMP/site" "$RUNNER_TEMP/shots"
+      - *shots
+
+  deploy:
+    name: カタログサイトの配置（公開中だけ）
+    needs: site
+    # 点検に落ちていても、固めた物があれば配置する。組み立てが途中でやめられた（新しい push に代わられた）ときは配置しない
+    if: ${{ !cancelled() && needs.site.result != 'cancelled' && needs.site.outputs.uploaded == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:          # 続けて配置が重ならないようにする。待っている間に新しい物が来たら、古い分は捨てる
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  cleanup:
+    name: 古い artifact を消す
+    needs: deploy
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write      # artifact の削除に要る
+    steps:
+      - name: 各名前の最新 1 件だけ残して、あとを消す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for name in github-pages サイトの画面; do
+            ids=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$name" -f per_page=100 --paginate \
+                    --jq '.artifacts[] | select(.expired | not) | [.created_at, .id] | @tsv' | sort -r | tail -n +2 | cut -f2)
+            n=0
+            for id in $ids; do
+              if gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --silent; then n=$((n+1)); else echo "::warning::$name の $id を消せませんでした"; fi
+            done
+            echo "$name: 古い $n 件を消しました"
+          done
